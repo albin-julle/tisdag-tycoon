@@ -113,6 +113,22 @@
   .up .tx b { font-size:15px; display:block; }
   .up button { font-family:inherit; font-weight:800; border:3px solid var(--ink); border-radius:10px; background:#fde68a; padding:6px 10px; cursor:pointer; color:var(--ink); }
   .up button:disabled { background:#e5e7eb; color:#9ca3af; border-color:#9ca3af; cursor:default; }
+  #staff { position:fixed; top:70px; right:12px; width:min(380px, calc(100% - 24px)); max-height:calc(100% - 150px); overflow:auto; background:var(--paper); border:3px solid var(--ink); border-radius:16px; padding:12px; box-shadow:0 4px 0 rgba(0,0,0,.3); display:none; z-index:5; }
+  #staff.open { display:block; }
+  #staff h3 { margin:0 0 4px; }
+  #staff .sum { font-size:13px; font-weight:700; padding:6px 8px; border-radius:8px; background:#f1f1ee; margin-bottom:4px; }
+  #staff .sum.strike { background:#fee2e2; color:#991b1b; }
+  .st-row { display:flex; gap:10px; align-items:center; padding:8px 0; border-top:2px dashed #0002; }
+  .st-row .av { width:34px; height:34px; border-radius:50%; border:3px solid var(--ink); display:flex; align-items:center; justify-content:center; font-size:16px; flex:none; }
+  .st-row .tx { flex:1; font-size:12px; line-height:1.35; }
+  .st-row .tx b { font-size:15px; }
+  .st-row .tx .role { font-weight:800; color:#6b7280; }
+  .st-row .tx .cost { display:block; font-weight:800; margin-top:2px; color:var(--ink); }
+  .st-row button { font-family:inherit; font-weight:800; border:3px solid var(--ink); border-radius:10px; background:#fde68a; padding:6px 10px; cursor:pointer; color:var(--ink); flex:none; }
+  .st-row button.quit { background:#fff; font-size:12px; padding:4px 8px; border-width:2px; }
+  .st-row button:disabled { background:#e5e7eb; color:#9ca3af; border-color:#9ca3af; cursor:default; }
+  .st-row.hired .tx b::after { content:' ✅'; }
+  .lbl.staff { background:#fffaf2ee; color:var(--ink); border:2px solid var(--ink); font-size:11px; padding:1px 6px 2px; }
   #reset { margin-top:10px; font-size:12px; background:none; border:none; text-decoration:underline; cursor:pointer; color:#6b7280; font-family:inherit; }
   #tablePanel { position:fixed; bottom:76px; left:50%; transform:translateX(-50%); width:min(440px, calc(100% - 24px)); background:var(--paper); border:3px solid var(--ink); border-radius:16px; padding:10px 12px; box-shadow:0 4px 0 rgba(0,0,0,.3); font-size:14px; }
   #tablePanel .row { margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
@@ -127,9 +143,9 @@
   #start .links { font-size:12px; margin-top:10px; text-align:center; }
   #start .links a { color:#6b7280; margin:0 6px; }
 </style>
-<script src="models.js?v=6"></script>
-<script src="lokal.js?v=6"></script>
-<script src="assets/logo.js?v=6"></script>
+<script src="models.js?v=7"></script>
+<script src="lokal.js?v=7"></script>
+<script src="assets/logo.js?v=7"></script>
 <script type="importmap">{ "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
@@ -144,7 +160,7 @@
     <div class="chip" id="stats">😊 0</div>
   </div>
   <div class="right">
-    <div class="zoom"><button class="chip" id="bookBtn">📖<span class="lt"> Maskiner</span></button><button class="chip" id="shopBtn">🛒<span class="lt"> Uppgraderingar</span></button></div>
+    <div class="zoom"><button class="chip" id="bookBtn">📖<span class="lt"> Maskiner</span></button><button class="chip" id="staffBtn">👥<span class="lt"> Personal</span></button><button class="chip" id="shopBtn">🛒<span class="lt"> Uppgraderingar</span></button></div>
     <div class="zoom"><button class="chip" id="pauseBtn" title="Pausa">⏸</button><button class="chip" id="zoomIn">＋</button><button class="chip" id="zoomOut">－</button></div>
   </div>
 </div>
@@ -153,6 +169,12 @@
   <div id="upList"></div>
   <div style="font-size:12px;margin-top:8px;color:#6b7280">Nya maskiner köper du genom att ställa dig på de streckade rutorna i maskinhallen.</div>
   <button id="reset">Börja om från noll</button>
+</div>
+<div id="staff">
+  <h3>👥 Personal</h3>
+  <div id="staffSum"></div>
+  <div id="staffList"></div>
+  <div style="font-size:12px;margin-top:8px;color:#6b7280">Lönen dras varje minut. Räcker inte pengarna strejkar personalen tills de fått betalt.</div>
 </div>
 <div id="tablePanel" style="display:none"></div>
 <div class="chip" id="hint">…</div>
@@ -171,6 +193,7 @@
       <li>Spring till rätt <b>maskin</b> i maskinhallen. Vissa jobb behöver flera steg, t.ex. tryck och sedan <b>skärmaskin</b>.</li>
       <li>Hämta det färdiga och <b>lämna till kunden</b>.</li>
       <li>Köp fler maskiner på de streckade rutorna. Du kan bära flera saker samtidigt!</li>
+      <li>Anställ <b>personal</b> under 👥 – de designar, trycker, säljer och fakturerar. Men de vill ha lön varje minut!</li>
     </ol>
     <div style="font-size:14px;color:#555"><b>Tryck</b> eller klicka där du vill gå – figuren hittar vägen själv. Tryck på en maskin eller kund för att gå dit. Zooma med två fingrar, scrollhjulet eller ＋/－. På dator funkar även WASD.</div>
     <button class="chip" id="play">Spela</button>
@@ -189,25 +212,60 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 
 const M = TryckeriModels.create(THREE);
 const L = TryckeriLokal.build(M, THREE, { game: true });
-const { box, cyl } = M;
+const { box, cyl, sph } = M;
 
 // ================== DATA ==================
 // Kategorier = vilket slags maskin ett steg kräver
-const CATS = { press: 'digitalpress', iridesse: 'Iridesse', cut: 'skärmaskin', wide: 'storformatare', flatbed: 'planprinter', heat: 'värmepress', diecut: 'Colorcut', vinyl: 'Summa' };
-// Produkter: steg (i ordning), tid per steg i sekunder och pris
+const CATS = { design: 'designdatorn', press: 'digitalpress', iridesse: 'Iridesse', cut: 'skärmaskin', wide: 'storformatare', flatbed: 'planprinter', heat: 'värmepress', diecut: 'Colorcut', vinyl: 'Summa' };
+// Avdelningar – vilken personal som sköter vilka maskiner
+const DEPT_OF = { press: 'paper', iridesse: 'paper', cut: 'paper', diecut: 'paper', wide: 'wide', flatbed: 'wide', vinyl: 'wide', heat: 'wide' };
+// Produkter: steg (i ordning), tid per steg i sekunder, pris och hur ofta ordern behöver design (0–1)
 const PRODUCTS = {
-  visitkort: { name: 'Visitkort',     icon: '📇', steps: ['press', 'cut'],    time: [3, 2],  price: 90,  info: 'Trycks på digitalpressen, många kort på varje ark. Sedan skärs arken till rätt storlek i skärmaskinen.' },
-  flyers:    { name: 'Flyers',        icon: '📄', steps: ['press', 'cut'],    time: [4, 2],  price: 110, info: 'Trycks på stora ark i digitalpressen och skärs sedan ned till A5 eller A6 i skärmaskinen.' },
-  broschyr:  { name: 'Broschyrer',    icon: '📖', steps: ['press'],           time: [6],    price: 140, info: 'Pressen trycker, falsar och häftar i ett svep – efterbehandlingen sitter direkt på Versant och Iridesse.' },
-  guldkort:  { name: 'Guldvisitkort', icon: '✨', steps: ['iridesse', 'cut'], time: [4, 2],  price: 230, info: 'Iridesse kan trycka metalliskt guld och silver i samma körning som vanliga färger. Sedan skärs korten ut.' },
-  etiketter: { name: 'Etiketter',     icon: '🏷️', steps: ['press', 'diecut'], time: [4, 3],  price: 190, info: 'Trycks på digitalpressen och skärs sedan ut i valfri form av Colorcut-skäraren.' },
-  affisch:   { name: 'Affischer',     icon: '🖼️', steps: ['wide'],            time: [6],    price: 160, info: 'Storformatsskrivarna trycker på rulle, upp till 1,6 meter brett.' },
-  banderoll: { name: 'Banderoll',     icon: '🎌', steps: ['wide'],            time: [8],    price: 240, info: 'Trycks i storformat på tålig väv eller PVC – perfekt för utomhusbruk och mässor.' },
-  dekaler:   { name: 'Dekaler',       icon: '🌟', steps: ['wide', 'vinyl'],   time: [5, 3], price: 260, info: 'Trycks på vinyl i storformatsskrivaren och konturskärs sedan i Summa-plottern.' },
-  folietext: { name: 'Folietext',     icon: '🔤', steps: ['vinyl'],           time: [4],     price: 150, info: 'Summa-plottern skär ut text och logotyper i färgad folie – till skyltfönster, bilar och väggar.' },
-  skylt:     { name: 'Skyltar',       icon: '🪧', steps: ['flatbed'],         time: [8],    price: 290, info: 'Planprintern trycker direkt på skivor som kapa, forex och akryl.' },
-  tshirt:    { name: 'T-shirts',      icon: '👕', steps: ['heat'],            time: [4],     price: 130, info: 'Ett tryck pressas fast på plagget med värme och tryck i värmepressen.' },
+  visitkort: { name: 'Visitkort',     icon: '📇', steps: ['press', 'cut'],    time: [3, 2],  price: 90,  design: 0.35, info: 'Trycks på digitalpressen, många kort på varje ark. Sedan skärs arken till rätt storlek i skärmaskinen.' },
+  flyers:    { name: 'Flyers',        icon: '📄', steps: ['press', 'cut'],    time: [4, 2],  price: 110, design: 0.45, info: 'Trycks på stora ark i digitalpressen och skärs sedan ned till A5 eller A6 i skärmaskinen.' },
+  broschyr:  { name: 'Broschyrer',    icon: '📖', steps: ['press'],           time: [6],    price: 140, design: 0.5,  info: 'Pressen trycker, falsar och häftar i ett svep – efterbehandlingen sitter direkt på Versant och Iridesse.' },
+  foldrar:   { name: 'Foldrar',       icon: '📑', steps: ['press'],           time: [5],    price: 130, design: 0.5,  info: 'Trycks och falsas direkt i pressen – två eller tre falsar så är foldern klar.' },
+  menyer:    { name: 'Menyer',        icon: '🍽️', steps: ['press', 'cut'],    time: [4, 2],  price: 150, design: 0.6,  info: 'Restaurangmenyer på tjockt papper – trycks i pressen och skärs sedan till rätt storlek.' },
+  kuvert:    { name: 'Kuvert',        icon: '✉️', steps: ['press'],           time: [3],    price: 100, design: 0.2,  info: 'Färdiga kuvert matas rakt genom digitalpressen och får logga och avsändare tryckt på sig.' },
+  ryttare:   { name: 'Bordsryttare',  icon: '🔺', steps: ['press', 'cut'],    time: [3, 2],  price: 120, design: 0.5,  info: 'Små vikta skyltar som står på borden – trycks i pressen och skärs till. Perfekt för restauranger och mässor.' },
+  guldkort:  { name: 'Guldvisitkort', icon: '✨', steps: ['iridesse', 'cut'], time: [4, 2],  price: 230, design: 0.3,  info: 'Iridesse kan trycka metalliskt guld och silver i samma körning som vanliga färger. Sedan skärs korten ut.' },
+  inbjudan:  { name: 'Inbjudningskort', icon: '💌', steps: ['iridesse', 'cut'], time: [4, 2], price: 210, design: 0.7, info: 'Med Iridesse får inbjudan guld, silver eller vitt som extrafärg – sedan skärs korten ut.' },
+  etiketter: { name: 'Etiketter',     icon: '🏷️', steps: ['press', 'diecut'], time: [4, 3],  price: 190, design: 0.4,  info: 'Trycks på digitalpressen och skärs sedan ut i valfri form av Colorcut-skäraren.' },
+  forpack:   { name: 'Förpackningar', icon: '📦', steps: ['press', 'diecut'], time: [5, 4],  price: 280, design: 0.6,  info: 'Trycks på kartong i pressen. Colorcut skär och bigar sedan ut formen så att lådan kan vikas ihop.' },
+  affisch:   { name: 'Affischer',     icon: '🖼️', steps: ['wide'],            time: [6],    price: 160, design: 0.3,  info: 'Storformatsskrivarna trycker på rulle, upp till 1,6 meter brett.' },
+  banderoll: { name: 'Banderoll',     icon: '🎌', steps: ['wide'],            time: [8],    price: 240, design: 0.4,  info: 'Trycks i storformat på tålig väv eller PVC – perfekt för utomhusbruk och mässor.' },
+  rollup:    { name: 'Roll-ups',      icon: '🧍', steps: ['wide'],            time: [6],    price: 280, design: 0.6,  info: 'Trycks i storformat på en film som rullas in i en kassett – den ställs upp på några sekunder.' },
+  vepa:      { name: 'Vepor',         icon: '🏁', steps: ['wide'],            time: [7],    price: 260, design: 0.4,  info: 'Stora tryck på PVC-väv med maljetter i kanten – för byggställningar, fasader och staket.' },
+  massvagg:  { name: 'Mässvägg',      icon: '🏛️', steps: ['wide'],            time: [11],   price: 520, design: 0.8,  info: 'Ett riktigt stort jobb: flera långa våder i storformat som blir en hel vägg i mässmontern.' },
+  dekaler:   { name: 'Dekaler',       icon: '🌟', steps: ['wide', 'vinyl'],   time: [5, 3], price: 260, design: 0.3,  info: 'Trycks på vinyl i storformatsskrivaren och konturskärs sedan i Summa-plottern.' },
+  bildekor:  { name: 'Bildekor',      icon: '🚐', steps: ['wide', 'vinyl'],   time: [6, 4], price: 380, design: 0.7,  info: 'Trycks på bilfolie i storformat och konturskärs i Summa-plottern innan den kläs på bilen.' },
+  folietext: { name: 'Folietext',     icon: '🔤', steps: ['vinyl'],           time: [4],     price: 150, design: 0.5,  info: 'Summa-plottern skär ut text och logotyper i färgad folie – till skyltfönster, bilar och väggar.' },
+  skylt:     { name: 'Skyltar',       icon: '🪧', steps: ['flatbed'],         time: [8],    price: 290, design: 0.4,  info: 'Planprintern trycker direkt på skivor som kapa, forex och akryl.' },
+  tavla:     { name: 'Tavlor',        icon: '🌄', steps: ['flatbed'],         time: [6],    price: 300, design: 0.2,  info: 'Foton och konst trycks direkt på skivan i planprintern – klart att hänga på väggen.' },
+  plexi:     { name: 'Plexiglastavla', icon: '💎', steps: ['flatbed'],        time: [7],    price: 340, design: 0.3,  info: 'Planprintern trycker direkt på baksidan av plexiglaset – det ger ett djupt, blankt tryck.' },
+  gatuprat:  { name: 'Gatupratare',   icon: '🚧', steps: ['flatbed'],         time: [6],    price: 270, design: 0.5,  info: 'Trottoarskyltar med tryck på båda sidor – planprintern trycker direkt på skivorna.' },
+  frigolit:  { name: 'Frigolitskyltar', icon: '🧊', steps: ['flatbed'],       time: [5],    price: 250, design: 0.3,  info: 'Lätta skyltar i frigolit med tryck direkt på ytan – som Tisdag-loggan i soffhörnan!' },
+  tshirt:    { name: 'T-shirts',      icon: '👕', steps: ['heat'],            time: [4],     price: 130, design: 0.3,  info: 'Ett tryck pressas fast på plagget med värme och tryck i värmepressen.' },
+  troja:     { name: 'Tröjor',        icon: '🧥', steps: ['heat'],            time: [5],     price: 170, design: 0.3,  info: 'Hoodies och collegetröjor får sitt tryck i värmepressen.' },
+  arbetsklader: { name: 'Arbetskläder', icon: '🦺', steps: ['heat'],          time: [5],     price: 200, design: 0.2,  info: 'Företagets logga pressas på arbetsjackor och västar – ett tåligt tryck som klarar tvätt.' },
+  vaska:     { name: 'Väskor',        icon: '👜', steps: ['heat'],            time: [4],     price: 150, design: 0.3,  info: 'Tygkassar och väskor får tryck i värmepressen – populärt som giveaway.' },
+  keps:      { name: 'Kepsar',        icon: '🧢', steps: ['heat'],            time: [3],     price: 120, design: 0.2,  info: 'Kepsen spänns fast över en böjd platta i värmepressen så att trycket hamnar rätt.' },
 };
+for (const p of Object.values(PRODUCTS)) p.dept = DEPT_OF[p.steps[0]];
+const DESIGN_PRICE = 90;   // design kostar extra
+const SALES_MULT = 1.5;    // säljordrar är större upplagor
+// Personalen – anställningskostnad och lön (kr per minut)
+const STAFF = {
+  fredrik: { name: 'Fredrik', role: 'Design',     icon: '🎨', dept: 'design', hire: 400, wage: 35, desk: 0, shirt: '#9b5de5', hair: '#5a3825', skin: '#f1c27d', desc: 'Gör designen på designdatorn. Utan honom måste du stå där själv – och det tar längre tid.' },
+  niklas:  { name: 'Niklas',  role: 'Papper',     icon: '📄', dept: 'paper',  hire: 500, wage: 45, home: [9.6, 12.2], shirt: '#6d9dc5', hair: '#2b1d14', skin: '#e0ac69', desc: 'Kör papperslinjen: digitalpressarna, skärmaskinerna och Colorcut. Hämtar ordrar och lämnar färdigt till kunden.' },
+  nar:     { name: 'Nar',     role: 'Papper',     icon: '📄', dept: 'paper',  hire: 500, wage: 45, home: [10.2, 13.4], shirt: '#00bbf9', hair: '#1a1a1a', skin: '#c68642', desc: 'Också papper – två på papperslinjen hinner dubbelt så mycket.' },
+  linda:   { name: 'Linda',   role: 'Ekonomi',    icon: '💼', dept: 'eco',    hire: 500, wage: 40, desk: 1, shirt: '#f15bb5', hair: '#d4a017', skin: '#ffdbac', desc: 'Skickar fakturorna på säljordrarna så att pengarna kommer in. Utan henne får du göra det själv vid ekonomidatorn.' },
+  nisse:   { name: 'Nisse',   role: 'Storformat', icon: '🖨️', dept: 'wide',   hire: 600, wage: 50, home: [3.2, 7.4], shirt: '#f9844a', hair: '#b0b0b0', skin: '#f1c27d', desc: 'Kör storformat: Epson, HP, planprintern, Summa och värmepressen.' },
+  erik:    { name: 'Erik',    role: 'Storformat', icon: '🖨️', dept: 'wide',   hire: 600, wage: 50, home: [2.4, 8.3], shirt: '#90be6d', hair: '#a52a2a', skin: '#8d5524', desc: 'Också storformat – två på storformat hinner dubbelt så mycket.' },
+  anders:  { name: 'Anders',  role: 'Sälj',       icon: '📞', dept: 'sales',  hire: 700, wage: 55, desk: 4, shirt: '#3d405b', hair: '#5a3825', skin: '#f1c27d', desc: 'Säljer in ordrar per telefon och mejl. De hamnar i orderhyllan och skickas från packbordet – men måste faktureras!' },
+  johan:   { name: 'Johan',   role: 'Sälj',       icon: '📞', dept: 'sales',  hire: 700, wage: 55, desk: 5, shirt: '#577590', hair: '#2b1d14', skin: '#e0ac69', desc: 'Säljer också – två säljare ger dubbelt så många ordrar.' },
+};
+const PAY_PERIOD = 60;  // lön betalas ut varje minut
 // Länkar till Tisdags produktsidor
 const T = 'https://tisdag.se/';
 const LINK = {
@@ -237,7 +295,9 @@ const MSITE = {
   flatbed:  { model: 'flatbed', links: ['skyltar', 'tavlor', 'plexi', 'gatupratare', 'frigolit'] },
   press:    { model: 'heatPress', links: ['tshirts', 'trojor', 'arbetsklader', 'vaskor', 'kepsar'] },
 };
-const PRODUCT_LINK = { visitkort: 'visitkort', flyers: 'flyers', broschyr: 'broschyrer', guldkort: 'visitkort', etiketter: 'etiketter', affisch: 'vepor', banderoll: 'banderoller', dekaler: 'dekaler', folietext: 'bildekor', skylt: 'skyltar', tshirt: 'tshirts' };
+const PRODUCT_LINK = { visitkort: 'visitkort', flyers: 'flyers', broschyr: 'broschyrer', foldrar: 'foldrar', menyer: 'menyer', kuvert: 'kuvert', ryttare: 'bordsryttare', guldkort: 'visitkort', etiketter: 'etiketter', forpack: 'forpackningar',
+  affisch: 'vepor', banderoll: 'banderoller', rollup: 'rollups', vepa: 'vepor', massvagg: 'massvaggar', dekaler: 'dekaler', bildekor: 'bildekor', folietext: 'bildekor',
+  skylt: 'skyltar', tavla: 'tavlor', plexi: 'plexi', gatuprat: 'gatupratare', frigolit: 'frigolit', tshirt: 'tshirts', troja: 'trojor', arbetsklader: 'arbetsklader', vaska: 'vaskor', keps: 'kepsar' };
 // Maskinplatser i lokalen (nycklar från lokal.js): vad de klarar, pris och fart
 const MINFO = {
   versant:  { cats: ['press'],             price: 0 },
@@ -252,6 +312,7 @@ const MINFO = {
   epson2:   { cats: ['wide'],              price: 350 },
   epson3:   { cats: ['wide'],              price: 350 },
   iridesse: { cats: ['press', 'iridesse'], price: 1000, speed: 0.7 },
+  design:   { cats: ['design'],            price: 0, station: true },
 };
 const UPGRADES = {
   speed:  { name: 'Snabbare tryck',      desc: 'Alla maskiner jobbar snabbare',   icon: '⚡', costs: [120, 300, 650] },
@@ -268,11 +329,11 @@ const { OZ, W } = L.dims;
 
 // ================== SAVE ==================
 const SAVE_KEY = 'tisdag-tycoon-v1';
-const freshSave = () => ({ money: 0, served: 0, stars: 0, seen: {}, owned: { versant: true, cut1: true }, up: { speed: 0, shoes: 0, coffee: 0, slot: 0, arms: 0 } });
+const freshSave = () => ({ money: 0, served: 0, stars: 0, seen: {}, owned: { versant: true, cut1: true, design: true }, up: { speed: 0, shoes: 0, coffee: 0, slot: 0, arms: 0 }, staff: {}, unbilled: [] });
 let save = freshSave();
 try {
   const s = JSON.parse(localStorage.getItem(SAVE_KEY));
-  if (s) save = { ...save, ...s, seen: { ...s.seen }, owned: { ...save.owned, ...s.owned }, up: { ...save.up, ...s.up } };
+  if (s) save = { ...save, ...s, seen: { ...s.seen }, owned: { ...save.owned, ...s.owned }, up: { ...save.up, ...s.up }, staff: { ...s.staff }, unbilled: [...(s.unbilled || [])] };
 } catch (e) {}
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
 
@@ -298,7 +359,7 @@ function resize() {
 }
 addEventListener('resize', resize); resize();
 const setZoom = z => { zoomH = clamp(z, 4.5, 15); resize(); };
-addEventListener('wheel', e => { if (e.target.closest && e.target.closest('#shop')) return; setZoom(zoomH * (1 + e.deltaY * 0.001)); }, { passive: true });
+addEventListener('wheel', e => { if (e.target.closest && e.target.closest('#shop, #staff, #orders')) return; setZoom(zoomH * (1 + e.deltaY * 0.001)); }, { passive: true });
 $('#zoomIn').onclick = () => setZoom(zoomH * 0.8);
 $('#zoomOut').onclick = () => setZoom(zoomH * 1.25);
 
@@ -367,7 +428,9 @@ function pushOut(p, r) {
 }
 
 // ================== SAKER MAN BÄR ==================
-const SHAPE = { visitkort: 'cards', guldkort: 'cards', flyers: 'stack', broschyr: 'booklet', etiketter: 'labels', affisch: 'roll', banderoll: 'roll', dekaler: 'roll', folietext: 'vinyl', skylt: 'board', tshirt: 'shirt' };
+const SHAPE = { visitkort: 'cards', guldkort: 'cards', inbjudan: 'cards', ryttare: 'cards', flyers: 'stack', kuvert: 'stack', broschyr: 'booklet', foldrar: 'booklet', menyer: 'booklet',
+  etiketter: 'labels', forpack: 'box', affisch: 'roll', banderoll: 'roll', rollup: 'roll', vepa: 'roll', massvagg: 'bigroll', dekaler: 'roll', bildekor: 'roll', folietext: 'vinyl',
+  skylt: 'board', tavla: 'board', plexi: 'board', gatuprat: 'board', frigolit: 'board', tshirt: 'shirt', troja: 'shirt', arbetsklader: 'shirt', vaska: 'bag', keps: 'cap' };
 function makeTicket(color) {
   const g = new THREE.Group();
   box(g, 0.45, 0.03, 0.6, '#ffffff', 0, 0, 0);
@@ -380,15 +443,22 @@ function makeTicket(color) {
 function makeItemMesh(item) {
   const color = item.order.color, key = item.order.product;
   if (item.step === 0) return makeTicket(color);
+  if (item.order.steps[item.step - 1] === 'design' && !isDone(item)) { // färdig design = korrektur-ark
+    const g = makeTicket(color); box(g, 0.3, 0.05, 0.22, '#c4b5fd', 0, 0.01, 0.1, false); return g;
+  }
   const g = new THREE.Group();
   switch (SHAPE[key]) {
     case 'cards':
       for (let i = 0; i < 3; i++) box(g, 0.36, 0.1, 0.24, '#ffffff', (i - 1) * 0.12, i * 0.11, 0);
-      box(g, 0.36, 0.02, 0.24, key === 'guldkort' ? '#d4af37' : color, 0.12, 0.28, 0, false); break;
+      box(g, 0.36, 0.02, 0.24, key === 'guldkort' || key === 'inbjudan' ? '#d4af37' : color, 0.12, 0.28, 0, false); break;
     case 'stack': box(g, 0.55, 0.26, 0.75, '#ffffff'); box(g, 0.5, 0.02, 0.7, color, 0, 0.14, 0, false); break;
     case 'booklet': for (let i = 0; i < 3; i++) box(g, 0.42, 0.06, 0.6, i % 2 ? '#ffffff' : color, 0, i * 0.065, 0); break;
     case 'labels': box(g, 0.5, 0.12, 0.4, '#ffffff'); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => cyl(g, 0.06, 0.06, 0.01, color, a * 0.12, 0.065, b * 0.09, false)); break;
     case 'roll': { const r = cyl(g, 0.13, 0.13, 0.95, '#ffffff'); r.rotation.z = Math.PI / 2; const b = cyl(g, 0.14, 0.14, 0.15, color, 0, 0, 0, false); b.rotation.z = Math.PI / 2; break; }
+    case 'bigroll': for (let i = 0; i < 3; i++) { const r = cyl(g, 0.11, 0.11, 1.1, i === 1 ? color : '#ffffff'); r.rotation.z = Math.PI / 2; r.position.set(0, (i % 2) * 0.17, (i - 1) * 0.13); } break;
+    case 'box': box(g, 0.5, 0.32, 0.4, '#c8a06a'); box(g, 0.51, 0.06, 0.41, color, 0, 0.08, 0, false); break;
+    case 'bag': box(g, 0.45, 0.45, 0.12, '#f5f0e6'); box(g, 0.25, 0.2, 0.13, color, 0, 0.02, 0, false); { const h = cyl(g, 0.12, 0.12, 0.03, '#f5f0e6', 0, 0.28, 0, false, 12); h.rotation.x = Math.PI / 2; } break;
+    case 'cap': for (let i = 0; i < 2; i++) { const c = sph(g, 0.17, i ? color : '#ffffff', 0, i * 0.12, 0); c.scale.set(1, 0.65, 1); box(g, 0.2, 0.025, 0.16, i ? color : '#ffffff', 0, i * 0.12 - 0.02, 0.2, false); } break;
     case 'vinyl': { const r = cyl(g, 0.1, 0.1, 0.6, color); r.rotation.z = Math.PI / 2; break; }
     case 'board': box(g, 0.8, 0.06, 0.55, color); box(g, 0.6, 0.01, 0.35, '#ffffff', 0, 0.035, 0, false); break;
     case 'shirt': for (let i = 0; i < 3; i++) box(g, 0.45, 0.08, 0.4, i === 2 ? color : '#ffffff', 0, i * 0.085, 0); break;
@@ -396,11 +466,12 @@ function makeItemMesh(item) {
   g.rotation.y = Math.PI / 4;
   return g;
 }
-const isDone = it => it.step >= PRODUCTS[it.order.product].steps.length;
-const nextCat = it => PRODUCTS[it.order.product].steps[it.step];
+const isDone = it => it.step >= it.order.steps.length;
+const nextCat = it => it.order.steps[it.step];
+const itemDept = it => PRODUCTS[it.order.product].dept;
 function itemLabel(it) {
   const p = PRODUCTS[it.order.product];
-  if (it.step === 0) return `🧾 Order: ${p.icon} ${p.name}`;
+  if (it.step === 0) return `🧾 ${it.order.sales ? 'Säljorder' : 'Order'}: ${p.icon} ${p.name}${it.order.design ? ' 🎨' : ''}`;
   if (isDone(it)) return `${p.icon} ${p.name} (klart)`;
   return `${p.icon} ${p.name} → ${CATS[nextCat(it)]}`;
 }
@@ -449,14 +520,15 @@ class Machine {
     this.col = L.colliderOf(this.group, 0.03);
     const c = Math.cos(this.col.rot), s = Math.sin(this.col.rot), f = this.col.hd + 0.55;
     this.point = new THREE.Vector3(this.col.x + f * s, 0, this.col.z + f * c);
-    this.state = 'idle'; this.item = null; this.t = 0; this.dur = 1; this.pop = 1; this.goal = false;
+    if (spot.point) this.point = spot.point;
+    this.state = 'idle'; this.item = null; this.t = 0; this.dur = 1; this.pop = 1; this.goal = false; this.claim = null;
     this.el = makeLabel('mlabel'); this.lastHtml = '';
     this.owned = !!save.owned[this.key];
     this.group.visible = this.owned;
     if (this.owned) solids.push(this.col); else this.makePad();
     this.doneAnchor = new THREE.Group(); this.doneAnchor.position.set(this.col.x, this.col.top + 0.35, this.col.z); scene.add(this.doneAnchor);
   }
-  get icons() { return Object.values(PRODUCTS).filter(p => p.steps.some(k => this.info.cats.includes(k))).map(p => p.icon).join(' '); }
+  get icons() { if (this.info.station) return '🎨 ' + this.name; return Object.values(PRODUCTS).filter(p => p.steps.some(k => this.info.cats.includes(k))).map(p => p.icon).join(' '); }
   accepts(it) { const k = nextCat(it); return !!k && this.info.cats.includes(k); }
   makePad() {
     const o = this.col, g = new THREE.Group(); g.position.set(o.x, 0.03, o.z); g.rotation.y = o.rot;
@@ -466,8 +538,10 @@ class Machine {
   }
   start(it) {
     this.item = it; this.state = 'printing'; this.t = 0;
-    this.dur = PRODUCTS[it.order.product].time[it.step] * SPEED_MULT[save.up.speed] * (this.info.speed || 1);
+    this.dur = stepTime(it) * SPEED_MULT[save.up.speed] * (this.info.speed || 1);
   }
+  // designdatorn jobbar bara om Fredrik är på plats – eller om du själv står där
+  get manned() { return !this.info.station || staffActive('fredrik') || (running && near(this.point, 1.3)); }
   finish() {
     this.item.step++; this.state = 'done';
     this.doneAnchor.clear(); this.doneAnchor.add(makeItemMesh(this.item));
@@ -504,8 +578,9 @@ class Machine {
     }
     if (this.pop < 1) { this.pop = Math.min(1, this.pop + dt / 0.45); const p = this.pop, k = 1.7; this.group.scale.setScalar(1 + (k + 1) * Math.pow(p - 1, 3) + k * Math.pow(p - 1, 2)); }
     if (this.state === 'printing') {
-      this.t += dt; this.spot.animate(time);
-      this.setHtml(`${PRODUCTS[this.item.order.product].icon} ${this.name}<div class="bar"><i></i></div>`, 'lbl mlabel');
+      const manned = this.manned;
+      if (manned) { this.t += dt; this.spot.animate(time); }
+      this.setHtml(manned ? `${PRODUCTS[this.item.order.product].icon} ${this.name}<div class="bar"><i></i></div>` : `🎨 Stå här och designa!<div class="bar"><i></i></div>`, manned ? 'lbl mlabel' : 'lbl mlabel goal');
       if (this.barEl) this.barEl.style.width = (Math.min(1, this.t / this.dur) * 100) + '%';
       if (this.t >= this.dur) this.finish();
     } else if (this.state === 'done') {
@@ -520,44 +595,94 @@ class Machine {
 }
 let running = false;
 for (const spot of L.machines) if (MINFO[spot.key]) machines.push(new Machine(spot));
+// designdatorn = Fredriks skrivbord (första bordet i kontoret)
+{ const d = L.desks[0];
+  machines.push(new Machine({ key: 'design', group: d.group, spotName: 'Designdatorn', point: new THREE.Vector3(d.x - 1.45, 0, d.z), animate() {},
+    def: { name: 'Designdatorn', desc: 'Här görs designen innan jobbet kan tryckas.' } })); }
+const designStation = machines.find(m => m.key === 'design');
+const DESIGN_TIME = () => staffActive('fredrik') ? 5 : 8;
+function stepTime(it) {
+  if (nextCat(it) === 'design') return DESIGN_TIME();
+  return PRODUCTS[it.order.product].time[it.step - (it.order.design ? 1 : 0)];
+}
 function availableProducts() {
   const cats = new Set(machines.filter(m => m.owned).flatMap(m => m.info.cats));
   return Object.keys(PRODUCTS).filter(k => PRODUCTS[k].steps.every(c => cats.has(c)));
 }
-
-// ================== AVLASTNINGSBORD ==================
-const DT = L.dropTable;
-const tableG = new THREE.Group(); tableG.position.set(DT.x, 0, DT.z); tableG.rotation.y = DT.rot; scene.add(tableG);
-box(tableG, 2.4, 0.06, 1.1, '#ecc89e', 0, 0.9, 0);
-[[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => box(tableG, 0.07, 0.87, 0.07, '#8b5e3c', sx * 1.13, 0.435, sz * 0.48));
-box(tableG, 2.2, 0.04, 0.06, '#e07a5f', 0, 0.9, 0.56, false);
-const tableCol = L.colliderOf(tableG, 0.03); solids.push(tableCol);
-const tableAnchor = new THREE.Group(); tableAnchor.position.y = 0.95; tableG.add(tableAnchor);
-const tableLabel = makeLabel('mlabel'); tableLabel.textContent = '📥 Avlastning';
-const TABLE_CAP = 4, tableItems = [];
-function renderTable() {
-  tableAnchor.clear();
-  tableItems.forEach((it, i) => { const m = makeItemMesh(it); m.position.set(-0.8 + i * 0.53, it.step === 0 ? 0.03 : 0.12, 0); if (it.step === 0) m.rotation.set(0, Math.PI / 4, 0); tableAnchor.add(m); });
+// ================== ORDRAR ==================
+const orders = [];
+let orderSeq = 0;
+const ORDER_COLORS = ['#81b29a', '#6d9dc5', '#e5989b', '#b5838d', '#9b5de5', '#00bbf9', '#f15bb5', '#90be6d', '#f9844a', '#577590', '#e07a5f', '#facc15'];
+function freeColor() { const used = [...orders.map(o => o.color), ...customers.map(c => c.color)]; return pick(ORDER_COLORS.filter(c => !used.includes(c)).concat(used.length >= ORDER_COLORS.length ? ORDER_COLORS : [])); }
+function makeOrder(product, { customer = null, sales = false, design = null, color } = {}) {
+  const p = PRODUCTS[product];
+  if (design === null) design = save.served >= 3 && Math.random() < p.design;
+  return { id: ++orderSeq, product, customer, sales, design, color: color || freeColor(),
+    steps: design ? ['design', ...p.steps] : [...p.steps],
+    price: Math.round((p.price + (design ? DESIGN_PRICE : 0)) * (sales ? SALES_MULT : 1) / 10) * 10 };
 }
-const nearTable = () => distToBox(player.position, tableCol) < 0.85;
-let tableSig = null;
-function updateTablePanel() {
-  const panel = $('#tablePanel'), on = running && nearTable();
-  const sig = on ? `${inv.map(i => i.id + ':' + i.step)}|${tableItems.map(i => i.id)}|${cap()}` : '';
-  if (sig === tableSig) return; tableSig = sig;
-  if (!on) { panel.style.display = 'none'; return; }
+function dropOrder(o) { const i = orders.indexOf(o); if (i >= 0) orders.splice(i, 1); }
+
+// ================== HYLLOR (avlastningsbord + orderhylla) ==================
+const shelves = [];
+class Shelf {
+  constructor({ key, name, icon, at, cap, build, slot, accept }) {
+    Object.assign(this, { key, name, icon, cap, slot, items: [], accept: accept || (() => true) });
+    const g = new THREE.Group(); g.position.set(at.x, 0, at.z); g.rotation.y = at.rot; scene.add(g); build(g);
+    this.col = L.colliderOf(g, 0.03); solids.push(this.col);
+    const f = this.col.hd + 0.45;
+    this.point = new THREE.Vector3(this.col.x + f * Math.sin(at.rot), 0, this.col.z + f * Math.cos(at.rot));
+    this.anchor = new THREE.Group(); g.add(this.anchor);
+    this.el = makeLabel('mlabel'); this.lastHtml = '';
+    shelves.push(this);
+  }
+  get free() { return this.items.length < this.cap; }
+  nearPlayer() { return distToBox(player.position, this.col) < 0.85; }
+  add(it) { this.items.push(it); this.render(); }
+  remove(it) { const i = this.items.indexOf(it); if (i >= 0) { this.items.splice(i, 1); this.render(); } }
+  render() { this.anchor.clear(); this.items.forEach((it, i) => { const m = makeItemMesh(it); this.slot(m, i, it); this.anchor.add(m); }); }
+  update() {
+    const h = `${this.icon} ${this.name}${this.items.length ? ` (${this.items.length})` : ''}`;
+    if (h !== this.lastHtml) { this.el.textContent = h; this.lastHtml = h; }
+    placeLabel(this.el, this.col.x, 1.85, this.col.z);
+  }
+}
+const table = new Shelf({ key: 'table', name: 'Avlastning', icon: '📥', at: L.dropTable, cap: 4,
+  build(g) {
+    box(g, 2.4, 0.06, 1.1, '#ecc89e', 0, 0.9, 0);
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => box(g, 0.07, 0.87, 0.07, '#8b5e3c', sx * 1.13, 0.435, sz * 0.48));
+    box(g, 2.2, 0.04, 0.06, '#e07a5f', 0, 0.9, 0.56, false);
+  },
+  slot(m, i, it) { m.position.set(-0.8 + i * 0.53, 0.95 + (it.step === 0 ? 0.03 : 0.12), 0); if (it.step === 0) m.rotation.set(0, Math.PI / 4, 0); } });
+const orderShelf = new Shelf({ key: 'orders', name: 'Orderhylla', icon: '🧾', at: L.orderShelf, cap: 6, accept: it => it.step === 0,
+  build(g) {
+    [-0.78, 0.78].forEach(x => box(g, 0.06, 1.5, 0.5, '#3d405b', x, 0.75, 0));
+    [0.45, 0.95].forEach(y => box(g, 1.6, 0.04, 0.5, '#e9dfcf', 0, y, 0));
+    box(g, 1.6, 0.04, 0.5, '#3d405b', 0, 1.5, 0);
+    box(g, 0.5, 0.22, 0.38, '#f1f2f4', 0.45, 1.63, 0); box(g, 0.32, 0.02, 0.2, '#ffffff', 0.45, 1.75, 0.08, false); // orderskrivare
+  },
+  slot(m, i) { m.position.set(-0.5 + (i % 3) * 0.5, i < 3 ? 0.55 : 1.05, 0); m.rotation.set(0, Math.PI / 4, 0); } });
+
+let panelSig = null;
+function updateShelfPanel() {
+  const panel = $('#tablePanel'), sh = running ? shelves.find(x => x.nearPlayer()) : null;
+  const sig = sh ? `${sh.key}|${inv.map(i => i.id + ':' + i.step)}|${sh.items.map(i => i.id)}|${cap()}` : '';
+  if (sig === panelSig) return; panelSig = sig;
+  if (!sh) { panel.style.display = 'none'; return; }
+  panel.dataset.shelf = sh.key;
   const btn = (act, i, it, dis) => `<button data-act="${act}" data-i="${i}" style="border-left:8px solid ${it.order.color}" ${dis ? 'disabled' : ''}>${act === 'down' ? '⬇' : '⬆'} ${itemLabel(it)}</button>`;
-  panel.innerHTML = `<b>📥 Avlastningsbord</b>
-    <div class="row"><span>I händerna (${inv.length}/${cap()}) – tryck för att lägga ner:</span>${inv.map((it, i) => btn('down', i, it, tableItems.length >= TABLE_CAP)).join('') || '<i>Tomt</i>'}</div>
-    <div class="row"><span>På bordet (${tableItems.length}/${TABLE_CAP}) – tryck för att ta upp:</span>${tableItems.map((it, i) => btn('up', i, it, !hasRoom())).join('') || '<i>Tomt</i>'}</div>`;
+  const downs = inv.map((it, i) => [it, i]).filter(([it]) => sh.accept(it));
+  panel.innerHTML = `<b>${sh.icon} ${sh.key === 'table' ? 'Avlastningsbord' : 'Orderhylla – här hamnar säljordrar och ordrar som personalen ska ta'}</b>
+    <div class="row"><span>I händerna (${inv.length}/${cap()}) – tryck för att lägga ner${sh.key === 'orders' ? ' (bara ordrar som inte påbörjats)' : ''}:</span>${downs.map(([it, i]) => btn('down', i, it, !sh.free)).join('') || '<i>Inget att lägga här</i>'}</div>
+    <div class="row"><span>${sh.key === 'table' ? 'På bordet' : 'I hyllan'} (${sh.items.length}/${sh.cap}) – tryck för att ta upp:</span>${sh.items.map((it, i) => btn('up', i, it, !hasRoom())).join('') || '<i>Tomt</i>'}</div>`;
   panel.style.display = '';
 }
 $('#tablePanel').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || b.disabled) return;
-  const i = +b.dataset.i;
-  if (b.dataset.act === 'down' && tableItems.length < TABLE_CAP && inv[i]) tableItems.push(inv.splice(i, 1)[0]);
-  else if (b.dataset.act === 'up' && hasRoom() && tableItems[i]) inv.push(tableItems.splice(i, 1)[0]);
-  renderInv(); renderTable();
+  const sh = shelves.find(x => x.key === $('#tablePanel').dataset.shelf), i = +b.dataset.i; if (!sh) return;
+  if (b.dataset.act === 'down' && sh.free && inv[i] && sh.accept(inv[i])) { const it = inv.splice(i, 1)[0]; it.claim = null; sh.add(it); }
+  else if (b.dataset.act === 'up' && hasRoom() && sh.items[i]) { const it = sh.items[i]; sh.remove(it); it.claim = null; inv.push(it); }
+  renderInv(); panelSig = null;
 });
 
 // ================== KUNDER ==================
@@ -572,14 +697,13 @@ const AISLE = L.entrance.aisleX, CZ = OZ - 0.85;
 const V3 = (x, z) => new THREE.Vector3(x, 0, z);
 
 class Customer {
-  constructor(slot, product) {
+  constructor(slot, product, design = null) {
     this.slot = slot; this.x = L.slots[slot];
-    const used = customers.map(c => c.color);
-    this.color = pick(SHIRTS.filter(c => !used.includes(c)));
+    this.color = freeColor();
     this.mesh = M.makePerson({ shirt: this.color, skin: pick(SKINS), hair: pick(HAIRS), pants: pick(['#3d4a6b', '#4b5563', '#6b4f3a', '#1f2937']) });
     this.mesh.position.copy(L.entrance.outside); scene.add(this.mesh);
     this.product = product || pick(availableProducts());
-    this.order = { product: this.product, color: this.color, customer: this };
+    this.order = makeOrder(this.product, { customer: this, color: this.color, design });
     this.path = [V3(W + 0.85, 2.5), V3(AISLE, 2.5), V3(AISLE, CZ), V3(this.x, CZ)];
     this.state = 'enter'; this.speed = 2.8;
     this.el = makeLabel('bubble'); this.el.style.borderColor = this.color; this.el.style.display = 'none';
@@ -589,28 +713,19 @@ class Customer {
   arrive() {
     this.state = 'waiting'; this.patienceMax = this.patience = 60 * coffeeMult();
     const p = PRODUCTS[this.product];
-    this.setBubble(`${p.icon} ${p.name}<div class="bar"><i></i></div>`); this.el.classList.add('wait');
+    this.setBubble(`${p.icon} ${p.name}${this.order.design ? ' + 🎨 design' : ''}<div class="bar"><i></i></div>`); this.el.classList.add('wait');
   }
   takeOrder() {
-    this.state = 'ordered'; this.el.classList.remove('wait');
-    const p = PRODUCTS[this.product];
-    this.patienceMax = this.patience = (p.time.reduce((a, b) => a + b, 0) * SPEED_MULT[save.up.speed] + 60 + 20 * p.steps.length) * coffeeMult();
+    this.state = 'ordered'; this.el.classList.remove('wait'); orders.push(this.order);
+    const p = PRODUCTS[this.product], o = this.order;
+    this.patienceMax = this.patience = ((p.time.reduce((a, b) => a + b, 0) + (o.design ? 10 : 0)) * SPEED_MULT[save.up.speed] + 60 + 20 * o.steps.length) * coffeeMult();
     this.setBubble(`⏳ ${p.icon}<div class="bar"><i></i></div>`);
   }
-  leave(happy) {
+  leave() {
     this.state = 'leaving'; this.el.classList.remove('wait');
-    this.setBubble('😊 Tack!');
+    this.setBubble('😊 Tack!'); dropOrder(this.order);
     slots[this.slot] = null;
     this.path = [V3(AISLE, CZ), V3(AISLE, 2.5), V3(W + 0.85, 2.5), L.entrance.outside.clone()];
-    if (!happy) {
-      save.missed++; persist(); updateHud();
-      const mine = inv.filter(it => it.order.customer === this);
-      const onTable = tableItems.filter(it => it.order.customer === this);
-      onTable.forEach(it => tableItems.splice(tableItems.indexOf(it), 1)); if (onTable.length) renderTable();
-      mine.forEach(removeItem);
-      for (const m of machines) if (m.item && m.item.order.customer === this) m.reset();
-      if (mine.length || onTable.length) toast('Kunden gick… ordern slängdes 😞');
-    }
     setTimeout(() => { this.el.style.display = 'none'; }, 1800);
   }
   update(dt) {
@@ -647,36 +762,84 @@ function updateSpawning(dt) {
   spawnTimer = Math.max(6, rand(12, 18) - owned * 0.6);
 }
 
-// ================== INTERAKTION ==================
+// ================== LEVERANS & FAKTUROR ==================
 const near = (pt, r = 1.1) => Math.hypot(player.position.x - pt.x, player.position.z - pt.z) < r;
+const PACK = L.packPoint;
+const packLabel = makeLabel('mlabel'); packLabel.textContent = '🚚 Packbord – säljordrar';
+// lämna en färdig order till kunden vid disken (du eller personalen)
+function deliverToCustomer(c, it) {
+  const o = it.order, f = clamp(c.patience / c.patienceMax, 0, 1);
+  const tip = Math.round(o.price * 0.5 * f), stars = f > 0.6 ? 5 : f > 0.3 ? 4 : f > 0 ? 3 : 2;
+  save.stars = (save.stars * save.served + stars) / (save.served + 1);
+  addMoney(o.price + tip); save.served++; persist(); updateHud();
+  floatText(`+${o.price + tip} kr ` + '⭐'.repeat(stars), c.mesh.position.x, 2.6, c.mesh.position.z);
+  c.leave();
+}
+// säljorder klar → skickas från packbordet, och en faktura väntar
+function shipSales(it, x, z) {
+  dropOrder(it.order);
+  save.unbilled.push(it.order.price); save.served++; persist(); updateHud();
+  floatText(`🚚 Skickat! 🧾`, x, 2.4, z, '#2563eb');
+  if (!save.seen._invoice && !staffActive('linda')) {
+    save.seen._invoice = true; persist();
+    showInfo(`<b>🧾 Glöm inte fakturan!</b>Säljordern är skickad till kunden – men pengarna kommer först när fakturan är skickad. Gå till <strong>ekonomidatorn</strong> i kontoret och skicka den, eller anställ <strong>Linda</strong> på ekonomi så sköter hon det.`);
+  }
+}
+const ecoDesk = L.desks[1];
+const ECO = { point: new THREE.Vector3(ecoDesk.x - 1.45, 0, ecoDesk.z), t: 0, el: makeLabel('mlabel'), lastHtml: '' };
+const INVOICE_TIME = 2.5;
+function billOne(x, z) {
+  const amt = save.unbilled.shift(); if (amt == null) return;
+  addMoney(amt); persist();
+  floatText(`🧾 +${amt} kr`, x, 2.4, z);
+}
+function updateEco(dt) {
+  const n = save.unbilled.length, linda = staffActive('linda'), me = running && n && !linda && near(ECO.point, 1.2);
+  if (n && (linda || me)) {
+    ECO.t += dt * (linda ? 1 : 1.25);
+    if (ECO.t >= INVOICE_TIME) { ECO.t = 0; billOne(ECO.point.x + 1, ECO.point.z); }
+  } else ECO.t = 0;
+  const sum = save.unbilled.reduce((a, b) => a + b, 0);
+  const h = !n ? '💼 Ekonomi' : `🧾 ${n} ${n === 1 ? 'faktura' : 'fakturor'} (${sum} kr)` + (linda || me ? '<div class="bar"><i></i></div>' : linda ? '' : '<br><small>Stå här för att fakturera</small>');
+  if (h !== ECO.lastHtml) { ECO.el.innerHTML = h; ECO.lastHtml = h; ECO.bar = ECO.el.querySelector('.bar i'); }
+  if (ECO.bar) ECO.bar.style.width = (ECO.t / INVOICE_TIME * 100) + '%';
+  ECO.el.className = 'lbl mlabel' + (n && !linda ? ' goal' : '');
+  placeLabel(ECO.el, ecoDesk.x, 1.9, ecoDesk.z);
+}
+
+// ================== INTERAKTION ==================
+const deptStaffed = dept => workers.some(w => w.def.dept === dept && w.ready);
 function interact() {
   for (const c of customers) {
     if ((c.state !== 'waiting' && c.state !== 'ordered') || !near(c.counterPoint)) continue;
     const done = inv.find(it => it.order.customer === c && isDone(it));
-    if (done) {
-      const p = PRODUCTS[c.product];
-      const f = clamp(c.patience / c.patienceMax, 0, 1);
-      const tip = Math.round(p.price * 0.5 * f), stars = f > 0.6 ? 5 : f > 0.3 ? 4 : f > 0 ? 3 : 2;
-      save.stars = (save.stars * save.served + stars) / (save.served + 1);
-      addMoney(p.price + tip); save.served++; persist(); updateHud();
-      floatText(`+${p.price + tip} kr ` + '⭐'.repeat(stars), c.mesh.position.x, 2.6, c.mesh.position.z);
-      removeItem(done); c.leave(true);
-    } else if (c.state === 'waiting') {
-      if (hasRoom()) {
-        c.takeOrder(); addItem({ order: c.order, step: 0 }); floatText(`${PRODUCTS[c.product].icon} Order!`, c.counterPoint.x, 2.2, c.counterPoint.z, '#2563eb');
+    if (done) { removeItem(done); deliverToCustomer(c, done); }
+    else if (c.state === 'waiting') {
+      const p = PRODUCTS[c.product], toShelf = !tut.active && !strike && deptStaffed(p.dept) && orderShelf.free;
+      if (toShelf || hasRoom()) {
+        c.takeOrder();
+        const it = { order: c.order, step: 0, id: ++itemSeq };
+        if (toShelf) { orderShelf.add(it); floatText(`${p.icon} → 🧾 Orderhyllan`, c.counterPoint.x, 2.2, c.counterPoint.z, '#2563eb'); }
+        else { addItem(it); floatText(`${p.icon} Order!`, c.counterPoint.x, 2.2, c.counterPoint.z, '#2563eb'); }
         if (!save.seen[c.product]) {
           save.seen[c.product] = true; persist();
-          const p = PRODUCTS[c.product];
-          showInfo(`<b>${p.icon} Nytt jobb: ${p.name}</b>${p.info}<small>Arbetsgång: ${p.steps.map(k => CATS[k]).join(' → ')} → kunden<br>${linkHtml(PRODUCT_LINK[c.product])} på tisdag.se</small>`);
+          const lk = PRODUCT_LINK[c.product];
+          showInfo(`<b>${p.icon} Nytt jobb: ${p.name}</b>${p.info}<small>Arbetsgång: ${p.steps.map(k => CATS[k]).join(' → ')} → kunden${lk ? `<br>${linkHtml(lk)} på tisdag.se` : ''}</small>`);
+        }
+        if (c.order.design && !save.seen._design) {
+          save.seen._design = true; persist();
+          showInfo(`<b>🎨 Den här kunden behöver design!</b>Innan jobbet kan tryckas måste det designas på <strong>designdatorn</strong> i kontoret. Utan designer får du stå där själv tills den är klar – anställ <strong>Fredrik</strong> så sköter han det. Design ger ${DESIGN_PRICE} kr extra.`);
         }
       }
       else warn(`Händerna är fulla (${inv.length}/${cap()}) – lämna något först!`);
     }
   }
+  // färdiga säljordrar lämnas på packbordet
+  if (near(PACK, 1.3)) for (const it of inv.filter(i => i.order.sales && isDone(i))) { removeItem(it); shipSales(it, PACK.x, PACK.z); }
   for (const m of machines) {
     if (!m.owned || !near(m.point)) continue;
     if (m.state === 'done') {
-      if (hasRoom()) addItem(m.takeOut());
+      if (hasRoom()) { const it = m.takeOut(); it.claim = null; addItem(it); }
       else warn(`Händerna är fulla (${inv.length}/${cap()}) – lämna något först!`);
     }
     if (m.state === 'idle') {
@@ -687,90 +850,290 @@ function interact() {
   }
 }
 
+// ================== PERSONAL ==================
+const workers = [];
+let strike = false, payT = PAY_PERIOD;
+const wageSum = () => Object.keys(save.staff).reduce((a, k) => a + STAFF[k].wage, 0);
+const staffActive = key => !strike && workers.some(w => w.key === key && w.ready);
+const ENTRY = V3(W - 0.7, 2.5);
+const freeMachineFor = (it, from) => machines.filter(m => m.owned && m.state === 'idle' && !m.claim && m.accepts(it))
+  .sort((a, b) => a.point.distanceTo(from) - b.point.distanceTo(from))[0];
+function deliveryPoint(it) {
+  const o = it.order;
+  if (o.sales) return PACK;
+  return o.customer && o.customer.state === 'ordered' ? o.customer.counterPoint : null;
+}
+class Worker {
+  constructor(key, walkIn) {
+    this.key = key; this.def = STAFF[key];
+    const d = this.def;
+    this.mesh = M.makePerson({ shirt: d.shirt, skin: d.skin, hair: d.hair, pants: '#3d405b' }); scene.add(this.mesh);
+    if (d.desk != null) { const k = L.desks[d.desk]; this.home = V3(k.x - 0.62, k.z); this.homeRot = Math.PI / 2; }
+    else { this.home = V3(...d.home); this.homeRot = Math.PI; }
+    this.mesh.position.copy(walkIn ? ENTRY : this.home);
+    this.el = makeLabel('mlabel staff'); this.lastHtml = '';
+    this.path = []; this.state = 'idle'; this.job = null; this.item = null; this.think = 0; this.wait = 0; this.speed = 3.4;
+    this.saleT = rand(8, 14); this.leaving = false;
+    if (walkIn) this.walkTo(this.home);
+  }
+  // på plats och redo att jobba (inte på väg in eller ut)
+  get ready() { return !this.leaving && (this.def.desk == null || this.atHome); }
+  get atHome() { return !this.path.length && Math.hypot(this.mesh.position.x - this.home.x, this.mesh.position.z - this.home.z) < 0.3; }
+  walkTo(pt) {
+    // skrivbordsstolen står inne i bordets kollisionsruta – gå sista biten rakt
+    const p = findPath(this.mesh.position, pt) || [];
+    if (!p.length || p[p.length - 1].distanceTo(pt) > 0.05) p.push(pt.clone());
+    this.path = p;
+  }
+  move(dt) {
+    let moving = false;
+    if (this.path.length) {
+      const t = this.path[0], dx = t.x - this.mesh.position.x, dz = t.z - this.mesh.position.z, dd = Math.hypot(dx, dz), step = this.speed * dt;
+      if (dd <= step) { this.mesh.position.x = t.x; this.mesh.position.z = t.z; this.path.shift(); }
+      else { this.mesh.position.x += dx / dd * step; this.mesh.position.z += dz / dd * step; turnTowards(this.mesh, dx, dz, dt); moving = true; }
+    } else if (this.atHome) { const r = this.homeRot; turnTowards(this.mesh, Math.sin(r), Math.cos(r), dt); }
+    animatePerson(this.mesh, moving, dt);
+    return !this.path.length;
+  }
+  carry(it) { this.item = it; const a = this.mesh.userData.carry; a.clear(); if (it) a.add(makeItemMesh(it)); }
+  release() {
+    if (this.job) { if (this.job.it.claim === this) this.job.it.claim = null; if (this.job.m && this.job.m.claim === this) this.job.m.claim = null; }
+    this.job = null;
+  }
+  abort() { this.release(); this.state = 'idle'; this.think = 0.3; if (this.item) this.state = 'hold'; }
+  // välj närmaste jobb i min avdelning: något färdigt i en maskin, eller en order i en hylla
+  plan() {
+    const mine = it => it && itemDept(it) === this.def.dept && !it.claim;
+    let best = null, bd = Infinity;
+    const consider = (it, src, at) => {
+      let m = null, dest = null;
+      if (isDone(it)) { dest = deliveryPoint(it); if (!dest) return; }
+      else { m = freeMachineFor(it, at); if (!m) return; }
+      const dd = this.mesh.position.distanceTo(at) + (src.m ? -3 : 0); // töm maskiner först
+      if (dd < bd) { bd = dd; best = { it, src, at, m, dest }; }
+    };
+    for (const m of machines) if (m.owned && m.state === 'done' && mine(m.item)) consider(m.item, { m }, m.point);
+    for (const sh of shelves) for (const it of sh.items) if (mine(it)) consider(it, { sh }, sh.point);
+    if (!best) return false;
+    this.job = best; best.it.claim = this; if (best.m) best.m.claim = this;
+    this.state = 'fetch'; this.walkTo(best.at); return true;
+  }
+  // lägg det jag bär i en ledig maskin eller lämna det färdiga
+  next() {
+    const it = this.item;
+    if (isDone(it)) {
+      const dest = deliveryPoint(it);
+      if (dest) { this.state = 'deliver'; this.job = { it, dest }; this.walkTo(dest); return; }
+    } else {
+      const m = (this.job && this.job.m && this.job.m.state === 'idle' && this.job.m.claim === this) ? this.job.m : freeMachineFor(it, this.mesh.position);
+      if (m) { if (this.job && this.job.m && this.job.m !== m && this.job.m.claim === this) this.job.m.claim = null; m.claim = this; this.job = { it, m }; this.state = 'toMachine'; this.walkTo(m.point); return; }
+    }
+    if (this.job && this.job.m && this.job.m.claim === this) this.job.m.claim = null;
+    this.job = null; this.state = 'hold'; this.wait = 0;
+  }
+  updateProduction(dt) {
+    const arrived = this.move(dt);
+    if (this.state === 'idle') {
+      if (!strike && (this.think -= dt) <= 0) { this.think = 0.6; if (this.plan()) return; }
+      if (arrived && !this.atHome) this.walkTo(this.home);
+    } else if (this.state === 'fetch') {
+      const { it, src } = this.job, still = src.m ? src.m.state === 'done' && src.m.item === it : src.sh.items.includes(it);
+      if (!still || it.claim !== this) { this.abort(); return; }
+      if (!arrived) return;
+      if (src.m) src.m.takeOut(); else src.sh.remove(it);
+      this.carry(it); this.next();
+    } else if (this.state === 'toMachine') {
+      const m = this.job.m;
+      if (!arrived) { if (m.state !== 'idle') this.next(); return; }
+      if (m.state === 'idle' && m.accepts(this.item)) { m.claim = null; this.item.claim = null; m.start(this.item); this.carry(null); this.job = null; this.state = 'idle'; this.think = 0.2; }
+      else this.next();
+    } else if (this.state === 'deliver') {
+      if (!arrived) return;
+      const it = this.item, o = it.order;
+      if (o.sales) shipSales(it, PACK.x, PACK.z);
+      else if (o.customer && o.customer.state === 'ordered') deliverToCustomer(o.customer, it);
+      else { table.add(it); }
+      it.claim = null; this.carry(null); this.job = null; this.state = 'idle';
+    } else if (this.state === 'hold') {
+      // väntar på en ledig maskin – efter en stund ställs saken på avlastningsbordet
+      this.wait += dt;
+      if ((this.think -= dt) <= 0) { this.think = 0.8; this.next(); if (this.state !== 'hold') return; }
+      if (this.wait > 10 && table.free) { this.item.claim = null; table.add(this.item); this.carry(null); this.state = 'idle'; }
+    }
+  }
+  updateDesk(dt) {
+    this.move(dt);
+    if (this.key === 'anders' || this.key === 'johan') {
+      if (!this.ready || strike) return;
+      const salesOpen = orders.filter(o => o.sales).length, sellers = workers.filter(w => w.def.dept === 'sales').length;
+      if (salesOpen >= 2 + sellers * 2 || !orderShelf.free || !availableProducts().length) return;
+      this.saleT -= dt;
+      if (this.saleT <= 0) { this.saleT = rand(22, 34); newSalesOrder(this); }
+    }
+  }
+  update(dt) {
+    if (this.def.dept === 'paper' || this.def.dept === 'wide') this.updateProduction(dt); else this.updateDesk(dt);
+    if (this.leaving && !this.path.length) { this.remove(); return; }
+    let st = '';
+    if (strike) st = '😠 ';
+    else if (this.key === 'fredrik' && designStation.state === 'printing') st = '🎨 ';
+    else if (this.key === 'linda' && save.unbilled.length) st = '🧾 ';
+    else if (this.def.dept === 'sales' && this.ready) st = '📞 ';
+    else if (this.item) st = '📦 ';
+    const h = `${st}${this.def.name}`;
+    if (h !== this.lastHtml) { this.el.textContent = h; this.lastHtml = h; }
+    const p = this.mesh.position; placeLabel(this.el, p.x, (this.def.desk != null && this.atHome ? 2.75 : 2.25) + (this.item ? 0.5 : 0), p.z);
+  }
+  fire() {
+    this.release();
+    if (this.item) { this.item.claim = null; table.items.push(this.item); table.render(); this.carry(null); }
+    this.leaving = true; this.state = 'leaving'; this.walkTo(ENTRY);
+  }
+  remove() { scene.remove(this.mesh); this.el.remove(); workers.splice(workers.indexOf(this), 1); }
+}
+function newSalesOrder(seller) {
+  const prods = availableProducts(), product = pick(prods);
+  const o = makeOrder(product, { sales: true, design: Math.random() < PRODUCTS[product].design });
+  orders.push(o);
+  orderShelf.add({ order: o, step: 0, id: ++itemSeq });
+  const p = seller.mesh.position;
+  floatText(`📞 Såld! ${PRODUCTS[product].icon}`, p.x, 2.6, p.z, '#2563eb');
+  if (!save.seen._sales) {
+    save.seen._sales = true; persist();
+    showInfo(`<b>📞 Första säljordern!</b>${seller.def.name} har sålt ${PRODUCTS[product].icon} ${PRODUCTS[product].name.toLowerCase()} till ett företag. Ordern ligger i <strong>orderhyllan</strong> vid avlastningsbordet. När den är klar ska den till <strong>packbordet</strong> längst ned i maskinhallen – sedan måste den <strong>faktureras</strong>.`);
+  }
+}
+function hire(key) {
+  const d = STAFF[key];
+  if (save.staff[key] || save.money < d.hire) return;
+  addMoney(-d.hire); save.staff[key] = true; persist();
+  workers.push(new Worker(key, true));
+  toast(`${d.icon} ${d.name} börjar jobba hos Tisdag! 🎉`);
+  if (strike && save.money < wageSum()) toast('Personalen strejkar fortfarande – du har inte råd med lönerna!');
+  renderStaff();
+}
+function fire(key) {
+  if (!save.staff[key]) return;
+  delete save.staff[key]; persist();
+  const w = workers.find(w => w.key === key && !w.leaving); if (w) w.fire();
+  toast(`${STAFF[key].name} har slutat.`);
+  renderStaff();
+}
+function updatePayroll(dt) {
+  const sum = wageSum();
+  if (!sum) { strike = false; payT = PAY_PERIOD; return; }
+  payT -= dt;
+  if (payT > 0) return;
+  if (save.money >= sum) {
+    addMoney(-sum); payT = PAY_PERIOD;
+    toast(strike ? `💸 Lönen betald (${sum} kr) – personalen jobbar igen!` : `💸 Löneutbetalning: −${sum} kr`);
+    strike = false;
+  } else {
+    if (!strike) { toast(`😠 Pengarna räcker inte till lönen (${sum} kr) – personalen strejkar!`); showInfo(`<b>😠 Strejk!</b>Du har inte råd att betala lönerna (${sum} kr per minut). Personalen jobbar inte förrän de fått betalt. Tjäna ihop pengarna själv – eller säg upp någon under 👥 Personal.`); }
+    strike = true; payT = 5; // försök igen om en stund
+  }
+  renderStaff();
+}
+for (const k of Object.keys(STAFF)) if (save.staff[k]) workers.push(new Worker(k, false));
+
 // mål-ringar på golvet + markerade maskiner
 const ringGeo = new THREE.RingGeometry(0.55, 0.75, 32);
-const rings = Array.from({ length: 12 }, () => {
+const rings = Array.from({ length: 16 }, () => {
   const r = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: '#facc15', transparent: true, opacity: 0.85 }));
   r.rotation.x = -Math.PI / 2; r.position.y = 0.04; r.visible = false; scene.add(r); return r;
 });
-const tableGoal = new THREE.Vector3();
 function updateGoals(time) {
   const goals = new Set();
   machines.forEach(m => m.goal = false);
   for (const it of inv) {
-    if (isDone(it)) goals.add(it.order.customer.counterPoint);
+    if (isDone(it)) { const d = deliveryPoint(it); if (d) goals.add(d); }
     else machines.filter(m => m.owned && m.state === 'idle' && m.accepts(it)).forEach(m => { goals.add(m.point); m.goal = true; });
   }
+  if (designStation.state === 'printing' && !designStation.manned) goals.add(designStation.point);
+  if (save.unbilled.length && !staffActive('linda')) goals.add(ECO.point);
   if (hasRoom()) {
     customers.filter(c => c.state === 'waiting').forEach(c => goals.add(c.counterPoint));
-    machines.filter(m => m.owned && m.state === 'done').forEach(m => goals.add(m.point));
-    if (tableItems.length) { tableGoal.set(tableCol.x + 1.0, 0, tableCol.z); goals.add(tableGoal); }
+    machines.filter(m => m.owned && m.state === 'done' && !m.claim).forEach(m => goals.add(m.point));
+    for (const sh of shelves) if (sh.items.some(it => !it.claim && !deptStaffed(itemDept(it)))) goals.add(sh.point);
   }
-  const list = [...goals], s = 1 + Math.sin(time * 6) * 0.08;
-  rings.forEach((r, i) => { const g = list[i]; r.visible = !!g; if (g) { r.position.x = g.x; r.position.z = g.z; r.scale.setScalar(s); } });
+  const list = [...goals], sc = 1 + Math.sin(time * 6) * 0.08;
+  rings.forEach((r, i) => { const g = list[i]; r.visible = !!g; if (g) { r.position.x = g.x; r.position.z = g.z; r.scale.setScalar(sc); } });
 }
 let lastHint = '';
 function updateHint() {
   let t;
   const done = inv.find(isDone);
   const work = inv.find(it => !isDone(it) && machines.some(m => m.owned && m.state === 'idle' && m.accepts(it)));
-  if (done) t = `Lämna ${PRODUCTS[done.order.product].icon} ${PRODUCTS[done.order.product].name.toLowerCase()} till kunden vid disken!`;
+  const P = it => PRODUCTS[it.order.product];
+  if (done) t = done.order.sales ? `Ställ ${P(done).icon} ${P(done).name.toLowerCase()} på packbordet längst ned i maskinhallen!` : `Lämna ${P(done).icon} ${P(done).name.toLowerCase()} till kunden vid disken!`;
+  else if (designStation.state === 'printing' && !designStation.manned) t = '🎨 Stå vid designdatorn i kontoret tills designen är klar (eller anställ Fredrik)';
   else if (work) {
     const m = machines.filter(m => m.owned && m.state === 'idle' && m.accepts(work))
       .sort((a, b) => a.point.distanceTo(player.position) - b.point.distanceTo(player.position))[0];
-    const p = PRODUCTS[work.order.product];
-    t = work.step === 0 ? `Gå till ${m.name} med ordern (${p.icon} ${p.name})` : `${p.icon} ${p.name} ska vidare till ${m.name}`;
-  } else if (hasRoom() && machines.some(m => m.state === 'done')) t = `Hämta från ${machines.find(m => m.state === 'done').name}!`;
+    t = work.step === 0 ? `Gå till ${m.name} med ordern (${P(work).icon} ${P(work).name})` : `${P(work).icon} ${P(work).name} ska vidare till ${m.name}`;
+  } else if (hasRoom() && machines.some(m => m.state === 'done' && !m.claim)) t = `Hämta från ${machines.find(m => m.state === 'done' && !m.claim).name}!`;
   else if (hasRoom() && customers.some(c => c.state === 'waiting')) t = 'En kund väntar vid disken – ta ordern';
-  else if (hasRoom() && tableItems.length) t = 'Du har saker kvar på avlastningsbordet';
+  else if (hasRoom() && orderShelf.items.some(it => !it.claim && !deptStaffed(itemDept(it)))) t = 'Det ligger ordrar i orderhyllan – hämta dem!';
+  else if (hasRoom() && table.items.some(it => !it.claim)) t = 'Du har saker kvar på avlastningsbordet';
+  else if (save.unbilled.length && !staffActive('linda')) t = `🧾 ${save.unbilled.length} fakturor väntar – skicka dem vid ekonomidatorn i kontoret`;
   else if (inv.length) t = 'Maskinerna du behöver är upptagna – vänta lite (eller lägg ifrån dig på avlastningsbordet)';
-  else if (machines.some(m => m.state === 'printing')) t = 'Maskinerna jobbar… ta nästa kund under tiden!';
+  else if (strike) t = '😠 Personalen strejkar – tjäna ihop till lönerna!';
+  else if (machines.some(m => m.state === 'printing') || workers.some(w => w.item)) t = 'Det jobbas för fullt… ta nästa kund under tiden!';
   else t = 'Väntar på kunder…';
   if (t !== lastHint) { $('#hint').textContent = t; lastHint = t; }
 }
 
 // ================== ORDERLISTA ==================
-const STEP_SHORT = { press: '🖨 Tryck', iridesse: '✨ Iridesse', cut: '✂ Skär', wide: '🖨 Storformat', flatbed: '🪧 Planprinter', heat: '👕 Värmepress', diecut: '✂ Colorcut', vinyl: '✂ Summa' };
+const STEP_SHORT = { design: '🎨 Design', press: '🖨 Tryck', iridesse: '✨ Iridesse', cut: '✂ Skär', wide: '🖨 Storformat', flatbed: '🪧 Planprinter', heat: '👕 Värmepress', diecut: '✂ Colorcut', vinyl: '✂ Summa' };
 let ordersSig = '';
-function orderInfo(c) {
-  const p = PRODUCTS[c.product];
-  if (c.state === 'waiting' || c.state === 'enter') return { p, step: -1, text: '🧍 Väntar vid disken – ta ordern', go: true, point: c.counterPoint };
-  let it = inv.find(i => i.order.customer === c), where = 'hand', m = null;
-  if (!it) { m = machines.find(mm => mm.item && mm.item.order.customer === c); if (m) { it = m.item; where = 'machine'; } }
-  if (!it) { it = tableItems.find(i => i.order.customer === c); where = 'table'; }
-  if (!it) return { p, step: p.steps.length, text: '…', point: c.counterPoint };
-  const done = isDone(it);
+function locate(o) {
+  let it = inv.find(i => i.order === o); if (it) return { it, where: 'hand' };
+  for (const w of workers) if (w.item && w.item.order === o) return { it: w.item, where: 'worker', w };
+  for (const m of machines) if (m.item && m.item.order === o) return { it: m.item, where: 'machine', m };
+  for (const sh of shelves) { it = sh.items.find(i => i.order === o); if (it) return { it, where: 'shelf', sh }; }
+  return null;
+}
+function orderInfo(o) {
+  const p = PRODUCTS[o.product], c = o.customer;
+  if (c && (c.state === 'waiting' || c.state === 'enter')) return { p, step: -1, text: '🧍 Väntar vid disken – ta ordern', go: true, point: c.counterPoint };
+  const L0 = locate(o);
+  if (!L0) return { p, step: o.steps.length, text: '…', point: c && c.counterPoint };
+  const { it, where } = L0, done = isDone(it), claimer = it.claim && it.claim.def ? it.claim.def.name : null;
   if (where === 'hand') {
-    if (done) return { p, step: it.step, text: '📦 Lämna till kunden!', go: true, point: c.counterPoint };
+    if (done) return o.sales ? { p, step: it.step, text: '🚚 Ställ på packbordet!', go: true, point: PACK } : { p, step: it.step, text: '📦 Lämna till kunden!', go: true, point: c.counterPoint };
     const target = machines.filter(mm => mm.owned && mm.accepts(it)).sort((a, b) => (a.state === 'idle' ? 0 : 1) - (b.state === 'idle' ? 0 : 1) || a.point.distanceTo(player.position) - b.point.distanceTo(player.position))[0];
     return { p, step: it.step, text: `🎒 I famnen – gå till ${target ? target.name : CATS[nextCat(it)]}`, go: true, point: target && target.point };
   }
+  if (where === 'worker') return { p, step: it.step, active: true, text: `👷 ${L0.w.def.name} ${done ? (o.sales ? 'packar och skickar' : 'lämnar till kunden') : 'bär den till ' + (L0.w.job && L0.w.job.m ? L0.w.job.m.name : 'nästa maskin')}`, point: L0.w.mesh.position };
   if (where === 'machine') {
-    if (m.state === 'done') return { p, step: it.step, text: `✅ Klar i ${m.name} – hämta!`, go: true, point: m.point };
+    const m = L0.m;
+    if (m.state === 'done') return { p, step: it.step, text: claimer ? `✅ Klar i ${m.name} – ${claimer} hämtar` : `✅ Klar i ${m.name} – hämta!`, go: !claimer, point: m.point };
+    if (!m.manned) return { p, step: it.step, text: '🎨 Stå vid designdatorn!', go: true, point: m.point };
     return { p, step: it.step, active: true, text: `⏳ ${m.name} jobbar…`, prog: m, point: m.point };
   }
-  return { p, step: it.step, text: '📥 På avlastningsbordet', go: true, point: new THREE.Vector3(tableCol.x + 1, 0, tableCol.z) };
+  return { p, step: it.step, text: `${L0.sh.icon} I ${L0.sh.key === 'table' ? 'avlastningsbordet' : 'orderhyllan'}${claimer ? ` – ${claimer} hämtar` : ''}`, go: !claimer, point: L0.sh.point };
 }
 function updateOrders() {
-  const list = customers.filter(c => c.state !== 'leaving' && c.state !== 'enter');
-  const infos = list.map(c => [c, orderInfo(c)]);
-  const sig = infos.map(([c, o]) => `${c.color}|${o.step}|${o.text}`).join('§');
+  const list = [...customers.filter(c => c.state === 'waiting').map(c => c.order), ...orders];
+  const infos = list.map(o => [o, orderInfo(o)]);
+  const n = save.unbilled.length;
+  const sig = n + '#' + infos.map(([o, i]) => `${o.id}|${i.step}|${i.text}`).join('§');
   $('#oCount').textContent = infos.length ? `(${infos.length})` : '';
   if (sig !== ordersSig) {
     ordersSig = sig;
-    $('#oList').innerHTML = infos.length ? infos.map(([c, o], i) => {
-      const n = o.p.steps.length;
-      const mark = j => j < o.step ? '✓' : j === o.step ? '▶' : '○';
-      const steps = o.p.steps.map((k, j) => `<span class="${j < o.step ? 'ok' : j === o.step ? 'now' : ''}">${mark(j)} ${STEP_SHORT[k]}</span>`).join('') +
-        `<span class="${o.step >= n ? 'now' : ''}">${o.step >= n ? '▶' : '○'} 📦 Till kunden</span>`;
-      return `<div class="ord" data-i="${i}"><div class="dot" style="background:${c.color}"></div><div class="t">${o.p.icon} ${o.p.name}</div><div class="steps">${steps}</div><div class="st ${o.go ? 'go' : ''}">${o.text}</div>${o.prog ? '<div class="pb"><i></i></div>' : ''}</div>`;
-    }).join('') : '<div class="empty">Inga ordrar just nu – väntar på kunder…</div>';
-    $('#oList').dataset.points = '';
-    ordersPoints = infos.map(([, o]) => o.point);
+    const bill = n ? `<div class="ord bill" data-i="bill"><div class="dot" style="background:#facc15"></div><div class="t">🧾 ${n} ${n === 1 ? 'faktura' : 'fakturor'} att skicka</div><div class="st ${staffActive('linda') ? '' : 'go'}">${staffActive('linda') ? '💼 Linda fakturerar…' : 'Gå till ekonomidatorn i kontoret'}</div></div>` : '';
+    $('#oList').innerHTML = bill + (infos.length ? infos.map(([o, inf], i) => {
+      const ns = o.steps.length;
+      const mark = j => j < inf.step ? '✓' : j === inf.step ? '▶' : '○';
+      const steps = o.steps.map((k, j) => `<span class="${j < inf.step ? 'ok' : j === inf.step ? 'now' : ''}">${mark(j)} ${STEP_SHORT[k]}</span>`).join('') +
+        `<span class="${inf.step >= ns ? 'now' : ''}">${inf.step >= ns ? '▶' : '○'} ${o.sales ? '🚚 Packbordet' : '📦 Till kunden'}</span>`;
+      return `<div class="ord" data-i="${i}"><div class="dot" style="background:${o.color}"></div><div class="t">${o.sales ? '📞 ' : ''}${inf.p.icon} ${inf.p.name}${o.design ? ' 🎨' : ''} <small>${o.price} kr</small></div><div class="steps">${steps}</div><div class="st ${inf.go ? 'go' : ''}">${inf.text}</div>${inf.prog ? '<div class="pb"><i></i></div>' : ''}</div>`;
+    }).join('') : (n ? '' : '<div class="empty">Inga ordrar just nu – väntar på kunder…</div>'));
+    ordersPoints = infos.map(([, inf]) => inf.point);
   }
   // uppdatera förloppsstaplar varje bildruta
-  const bars = $('#oList').querySelectorAll('.ord');
-  infos.forEach(([, o], i) => { if (o.prog && bars[i]) { const b = bars[i].querySelector('.pb i'); if (b) b.style.width = Math.min(100, o.prog.t / o.prog.dur * 100) + '%'; } });
+  const bars = $('#oList').querySelectorAll('.ord:not(.bill)');
+  infos.forEach(([, inf], i) => { if (inf.prog && bars[i]) { const b = bars[i].querySelector('.pb i'); if (b) b.style.width = Math.min(100, inf.prog.t / inf.prog.dur * 100) + '%'; } });
 }
 let ordersPoints = [];
 if (MOBILE) $('#orders').classList.add('collapsed');
@@ -778,7 +1141,7 @@ $('#oHead').onclick = () => $('#orders').classList.toggle('collapsed');
 // klicka på en order = gå dit
 $('#oList').addEventListener('click', e => {
   const row = e.target.closest('.ord'); if (!row || !running) return;
-  const pt = ordersPoints[+row.dataset.i]; if (!pt) return;
+  const pt = row.dataset.i === 'bill' ? ECO.point : ordersPoints[+row.dataset.i]; if (!pt) return;
   goTo(pt);
 });
 
@@ -820,7 +1183,7 @@ function showTutStep() {
   $('#gNext').style.display = st.final ? '' : 'none';
   $('#gSkip').style.display = st.final ? 'none' : '';
   if (tut.i === 1 && !tut.customer) { // guidens kund kommer in
-    const s = 0, c = new Customer(s, 'visitkort'); slots[s] = c; customers.push(c); tut.customer = c;
+    const s = 0, c = new Customer(s, 'visitkort', false); slots[s] = c; customers.push(c); tut.customer = c;
   }
 }
 function endTutorial() {
@@ -850,7 +1213,7 @@ function openBook(key) {
 function closeBook() { $('#book').style.display = 'none'; running = wasRunning && !paused; }
 function renderBook(key) {
   bookSel = key;
-  $('#bList').innerHTML = machines.map(m => `<button data-k="${m.key}" class="${m.key === key ? 'on' : ''}"><span>${m.name}</span><small>${m.owned ? '✅' : m.info.price + ' kr'}</small></button>`).join('');
+  $('#bList').innerHTML = machines.filter(m => MSITE[m.key]).map(m => `<button data-k="${m.key}" class="${m.key === key ? 'on' : ''}"><span>${m.name}</span><small>${m.owned ? '✅' : m.info.price + ' kr'}</small></button>`).join('');
   const m = machines.find(m => m.key === key), d = m.spot.def, site = MSITE[key];
   const games = Object.values(PRODUCTS).filter(p => p.steps.some(k => m.info.cats.includes(k)));
   $('#bDetail').innerHTML = `<h3>${d.name}</h3>
@@ -868,8 +1231,10 @@ $('#book').addEventListener('click', e => { if (e.target.id === 'book') closeBoo
 // ================== UI ==================
 function updateHud() {
   $('#money').textContent = `💰 ${save.money} kr`;
-  $('#stats').innerHTML = `😊 ${save.served} &nbsp; ⭐ ${save.served ? save.stars.toFixed(1) : '–'} &nbsp; 🎒 ${inv.length}/${cap()}`;
+  $('#stats').innerHTML = `😊 ${save.served} &nbsp; ⭐ ${save.served ? save.stars.toFixed(1) : '–'} &nbsp; 🎒 ${inv.length}/${cap()}` +
+    (save.unbilled.length ? ` &nbsp; 🧾 ${save.unbilled.length}` : '') + (strike ? ' &nbsp; 😠 Strejk' : '');
   if ($('#shop').classList.contains('open')) renderShop();
+  if ($('#staff').classList.contains('open') && typeof workers !== 'undefined') renderStaff();
 }
 function addMoney(n) {
   save.money += n; persist(); updateHud();
@@ -892,7 +1257,33 @@ function buyUpgrade(key) {
   if (cost == null || save.money < cost) return;
   save.up[key]++; addMoney(-cost); toast(`${u.icon} ${u.name} köpt!`);
 }
-$('#shopBtn').onclick = () => { $('#shop').classList.toggle('open'); renderShop(); };
+$('#shopBtn').onclick = () => { $('#staff').classList.remove('open'); $('#shop').classList.toggle('open'); renderShop(); };
+$('#staffBtn').onclick = () => { $('#shop').classList.remove('open'); $('#staff').classList.toggle('open'); renderStaff(); };
+function renderStaff() {
+  if (!$('#staff').classList.contains('open')) return;
+  const cats = new Set(machines.filter(m => m.owned).flatMap(m => m.info.cats));
+  const has = { paper: true, wide: ['wide', 'flatbed', 'vinyl', 'heat'].some(c => cats.has(c)) };
+  $('#staffList').innerHTML = Object.entries(STAFF).map(([k, d]) => {
+    const on = !!save.staff[k];
+    const note = d.dept === 'wide' && !has.wide ? '<br><i>Du har inga storformatsmaskiner än.</i>' : '';
+    const btn = on ? `<button class="quit" data-fire="${k}">Säg upp</button>` : `<button data-hire="${k}" ${save.money < d.hire ? 'disabled' : ''}>${d.hire} kr</button>`;
+    return `<div class="st-row ${on ? 'hired' : ''}"><div class="av" style="background:${d.shirt}">${d.icon}</div><div class="tx"><b>${d.name}</b> <span class="role">· ${d.role}</span><br>${d.desc}${note}<span class="cost">Lön: ${d.wage} kr/min</span></div>${btn}</div>`;
+  }).join('');
+  updateStaffClock(true);
+}
+let staffClockSig = '';
+function updateStaffClock(force) {
+  const sum = wageSum(), sig = `${sum}|${Math.ceil(payT)}|${strike}|${save.money >= sum}`;
+  if (!force && sig === staffClockSig) return; staffClockSig = sig;
+  const el = $('#staffSum');
+  el.className = 'sum' + (strike ? ' strike' : '');
+  el.innerHTML = !sum ? 'Inga anställda än – du gör allt själv!' : strike ? `😠 Strejk! Lönerna (${sum} kr) betalas så fort du har råd.` : `💸 Löner: ${sum} kr/min · nästa utbetalning om ${Math.max(0, Math.ceil(payT))} s`;
+}
+$('#staffList').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  if (b.dataset.hire) hire(b.dataset.hire);
+  else if (b.dataset.fire && confirm(`Säga upp ${STAFF[b.dataset.fire].name}?`)) fire(b.dataset.fire);
+});
 $('#reset').onclick = () => { if (confirm('Vill du verkligen börja om? Alla pengar och maskiner försvinner.')) { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} location.reload(); } };
 if (save.served > 0 || save.money > 0) $('#play').textContent = 'Fortsätt';
 $('#play').onclick = () => {
@@ -998,8 +1389,8 @@ function snapTarget(hit) {
     else if (distToBox(hit, m.col) < 0.3) cands.push([new THREE.Vector3(m.col.x, 0, m.col.z), 99]);
   });
   customers.forEach(c => { if (c.state === 'waiting' || c.state === 'ordered') { cands.push([c.counterPoint, 1.6]); cands.push([c.counterPoint, 1.2, c.mesh.position]); } });
-  cands.push([new THREE.Vector3(tableCol.x + 1.0, 0, tableCol.z), 1.4]);
-  if (distToBox(hit, tableCol) < 0.3) cands.push([new THREE.Vector3(tableCol.x + 1.0, 0, tableCol.z), 99]);
+  for (const sh of shelves) { cands.push([sh.point, 1.4]); if (distToBox(hit, sh.col) < 0.3) cands.push([sh.point, 99]); }
+  cands.push([ECO.point, 1.3], [PACK, 1.6]);
   let best = null, bd = Infinity;
   for (const [pt, rad, from] of cands) {
     const d = Math.hypot(hit.x - (from || pt).x, hit.z - (from || pt).z);
@@ -1017,7 +1408,7 @@ function groundHit(e) {
 const touches = new Map(); let pinch = null, lastDrag = 0;
 renderer.domElement.addEventListener('pointerdown', e => {
   touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
-  $('#shop').classList.remove('open');
+  $('#shop').classList.remove('open'); $('#staff').classList.remove('open');
   if (touches.size === 2) { const [a, b] = [...touches.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: zoomH }; pointerDown = false; return; }
   if (!running) return;
   pointerDown = true;
@@ -1060,15 +1451,18 @@ function updatePlayer(dt) {
 
 // ================== LOOP ==================
 const clock = new THREE.Clock();
+const TIME_SCALE = +(new URLSearchParams(location.search).get('fart') || 1); // för test: ?fart=4
 const camTarget = player.position.clone();
 function loop() {
   requestAnimationFrame(loop);
-  const dt = Math.min(clock.getDelta(), 0.05), time = clock.elapsedTime;
+  const dt = Math.min(clock.getDelta(), 0.05) * TIME_SCALE, time = clock.elapsedTime;
   if (running) {
     updatePlayer(dt);
-    updateTablePanel();
+    updateShelfPanel();
     updateSpawning(dt);
+    updatePayroll(dt);
     for (const c of [...customers]) c.update(dt);
+    for (const w of [...workers]) w.update(dt);
     interact();
     updateGoals(time);
     if (tut.active) updateTutorial(dt, time); else updateHint();
@@ -1077,14 +1471,17 @@ function loop() {
   for (const m of machines) m.update(running ? dt : 0, time);
   camTarget.lerp(player.position, Math.min(1, dt * 5));
   camera.position.copy(camTarget).add(CAM_OFF); camera.lookAt(camTarget);
-  placeLabel(tableLabel, tableCol.x, 1.8, tableCol.z);
+  shelves.forEach(sh => sh.update());
+  updateEco(running ? dt : 0);
+  placeLabel(packLabel, PACK.x, 2.0, PACK.z - 0.9);
+  if ($('#staff').classList.contains('open')) updateStaffClock();
   renderer.render(scene, camera);
 }
 camera.position.copy(camTarget).add(CAM_OFF); camera.lookAt(camTarget);
 buildNav();
 loop();
 // för felsökning i konsolen
-window.__game = { save, machines, customers, inv, player, L, loop, goTo, findPath, NAV, isFree, cellOf };
+window.__game = { save, machines, customers, inv, player, L, loop, goTo, findPath, NAV, isFree, cellOf, workers, orders, shelves, hire, fire, addMoney, newSalesOrder, get strike() { return strike; }, setPay: t => { payT = t; } };
 </script>
 </body>
 </html>

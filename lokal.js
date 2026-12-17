@@ -153,7 +153,8 @@
     // ---------- Kontor: 2 rader om 4 längs med rummet, en i mitten och en mot högra väggen ----------
     label('Kontor', 15.7, 2.4, OZ + 1.6);
     const deskZ = [OZ + 2.4, OZ + 3.9, OZ + 5.4, OZ + 6.9];
-    [15.6, W - 0.46].forEach((x, r) => deskZ.forEach((z, i) => FURN.desk(root, x, z, -Math.PI / 2, ['#e07a5f', '#81b29a', '#6d9dc5', '#f2cc8f'][(i + r) % 4])));
+    const desks = [];   // [rad 1 uppifrån och ned, rad 2 uppifrån och ned] – stolen sitter på vänster sida (-x)
+    [15.6, W - 0.46].forEach((x, r) => deskZ.forEach((z, i) => desks.push({ x, z, group: FURN.desk(root, x, z, -Math.PI / 2, ['#e07a5f', '#81b29a', '#6d9dc5', '#f2cc8f'][(i + r) % 4]) })));
     // soffhörna längst ned
     const LX = (OX + W) / 2;
     FURN.rug(root, LX, D - 1.6, 4.2, 2.9);
@@ -225,7 +226,7 @@
     root.children.forEach(o => { if (o.isGroup && o.userData.furniture) solid(o); });
 
     return {
-      group: root, labels, people, machines, colliders, signSpot,
+      group: root, labels, people, machines, colliders, signSpot, desks,
       colliderOf: (obj, pad) => colliderOf(THREE, obj, pad),
       center: new THREE.Vector3(W / 2, 0, (TOP + D) / 2), size: { w: W, d: D - TOP },
       bounds: { x1: 0.3, x2: W - 0.3, z1: TOP + 0.3, z2: D - 0.3 },
@@ -236,6 +237,8 @@
       counterZ: OZ,
       playerStart: new THREE.Vector3(15.5, 0, OZ + 1.1),
       dropTable: { x: 11.4, z: OZ + 5.2, rot: Math.PI / 2 },
+      orderShelf: { x: 11.4, z: OZ + 7.6, rot: Math.PI / 2 },
+      packPoint: new THREE.Vector3(3.3, 0, D - 1.95),
     };
   }
   window.TryckeriLokal = { build };
