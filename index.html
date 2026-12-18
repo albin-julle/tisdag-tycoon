@@ -134,6 +134,47 @@
   .st-row button:disabled { background:#e5e7eb; color:#9ca3af; border-color:#9ca3af; cursor:default; }
   .st-row.hired .tx b::after { content:'Anställd'; margin-left:6px; font-size:11px; padding:1px 6px; border-radius:6px; background:#dcfce7; color:#166534; vertical-align:2px; }
   .lbl.staff { background:#fffaf2ee; color:var(--ink); border:2px solid var(--ink); font-size:11px; padding:1px 6px 2px; }
+  #mini { position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:#1b1f2799; z-index:8; padding:12px; touch-action:none; }
+  #mini.open { display:flex; }
+  #mini .mcard { position:relative; background:var(--paper); border:4px solid var(--ink); border-radius:20px; padding:16px 18px 18px; width:min(440px, 100%); box-shadow:0 6px 0 rgba(0,0,0,.35); text-align:center; }
+  #mini .mcard.shake { animation: shake .35s; }
+  @keyframes shake { 20%, 60% { translate:-8px 0; } 40%, 80% { translate:8px 0; } }
+  #mini h3 { margin:0 0 2px; font-size:20px; }
+  #mini .mtext { margin:0 0 12px; font-size:14px; color:#4b4038; min-height:20px; }
+  #mini .mtext.ok { color:#166534; font-weight:800; }
+  #mini .mtext.bad { color:#b91c1c; font-weight:800; }
+  #miniClose { position:absolute; top:8px; right:10px; border:none; background:none; font-size:20px; cursor:pointer; color:var(--ink); }
+  #mini .mbtn { font-family:inherit; font-weight:900; font-size:18px; border:3px solid var(--ink); border-radius:14px; background:#fde68a; padding:10px 22px; cursor:pointer; color:var(--ink); box-shadow:0 3px 0 rgba(0,0,0,.3); touch-action:none; }
+  #mini .mbtn:active, #mini .mbtn.down { translate:0 2px; box-shadow:0 1px 0 rgba(0,0,0,.3); }
+  #mini .mbtn:disabled { background:#e5e7eb; color:#9ca3af; border-color:#9ca3af; box-shadow:none; }
+  /* färgkalibrering */
+  .cmyk { display:flex; justify-content:center; gap:18px; }
+  .cmyk .trk { position:relative; width:46px; height:190px; border:3px solid var(--ink); border-radius:12px; background:#f1f1ee; cursor:pointer; touch-action:none; }
+  .cmyk .band { position:absolute; left:3px; right:3px; height:26px; border-radius:6px; border:2px dashed var(--ink); background:#ffffffaa; }
+  .cmyk .knob { position:absolute; left:-9px; right:-9px; height:22px; border:3px solid var(--ink); border-radius:8px; margin-top:-11px; box-shadow:0 2px 0 rgba(0,0,0,.3); }
+  .cmyk .knob.in { outline:3px solid #16a34a; outline-offset:2px; }
+  .cmyk .lab { font-weight:900; margin-top:6px; }
+  /* skärmaskin */
+  .sheet { position:relative; width:280px; height:200px; margin:0 auto 12px; background:#fff; border:3px solid var(--ink); border-radius:6px; overflow:hidden; touch-action:none; cursor:pointer; }
+  .sheet .cl { position:absolute; left:0; right:0; border-top:3px dashed #9ca3af; }
+  .sheet .cl.now { border-top-color:#2563eb; }
+  .sheet .cl.cut { border-top:3px solid var(--ink); }
+  .sheet .blade { position:absolute; left:-4px; right:-4px; height:4px; margin-top:-2px; background:#ef4444; box-shadow:0 0 0 2px #fff, 0 0 10px #ef4444; }
+  /* värmepress */
+  .heat { width:280px; height:34px; margin:0 auto 14px; border:3px solid var(--ink); border-radius:10px; background:#f1f1ee; position:relative; overflow:hidden; }
+  .heat .zone { position:absolute; top:0; bottom:0; background:#bbf7d0; border-left:2px solid #16a34a; border-right:2px solid #16a34a; }
+  .heat .fill { position:absolute; left:0; top:0; bottom:0; width:0; background:linear-gradient(90deg,#fde68a,#f97316,#dc2626); opacity:.85; }
+  /* design */
+  .dcanvas { position:relative; width:300px; height:190px; margin:0 auto 10px; touch-action:none; }
+  .dcard { position:absolute; left:20px; top:8px; width:260px; height:130px; background:#fff; border:3px solid var(--ink); border-radius:8px; }
+  .dtarget { position:absolute; width:84px; height:44px; border:3px dashed #9ca3af; border-radius:8px; }
+  .dlogo { position:absolute; width:84px; height:44px; border:3px solid var(--ink); border-radius:8px; background:#3d405b; color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; cursor:grab; touch-action:none; box-shadow:0 3px 0 rgba(0,0,0,.3); }
+  .swatches { display:flex; justify-content:center; gap:10px; margin-top:6px; }
+  .swatches button { width:46px; height:46px; border-radius:50%; border:3px solid var(--ink); cursor:pointer; }
+  /* faktura */
+  .invoice { width:290px; margin:0 auto 12px; background:#fff; border:3px solid var(--ink); border-radius:6px; padding:10px 14px; text-align:left; font-size:13px; }
+  .invoice .row { display:flex; justify-content:space-between; border-bottom:1px solid #e5e7eb; padding:3px 0; }
+  .invoice canvas { display:block; width:100%; height:70px; margin-top:8px; border-bottom:3px solid var(--ink); background:repeating-linear-gradient(90deg,#fff 0 12px,#fafaf7 12px 24px); touch-action:none; cursor:crosshair; }
   #reset { margin-top:10px; font-size:12px; background:none; border:none; text-decoration:underline; cursor:pointer; color:#6b7280; font-family:inherit; }
   #tablePanel { position:fixed; bottom:76px; left:50%; transform:translateX(-50%); width:min(440px, calc(100% - 24px)); background:var(--paper); border:3px solid var(--ink); border-radius:16px; padding:10px 12px; box-shadow:0 4px 0 rgba(0,0,0,.3); font-size:14px; }
   #tablePanel .row { margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
@@ -182,6 +223,7 @@
   <div style="font-size:12px;margin-top:8px;color:#6b7280">Lönen dras varje minut. Räcker inte pengarna strejkar personalen tills de fått betalt.</div>
 </div>
 <div id="tablePanel" style="display:none"></div>
+<div id="mini"><div class="mcard"><button id="miniClose" aria-label="Stäng">✕</button><h3 id="miniTitle"></h3><p class="mtext" id="miniText"></p><div id="miniArea"></div></div></div>
 <div class="chip" id="hint">…</div>
 <div id="toast"></div>
 <div id="orders"><div class="ohead" id="oHead">Ordrar <span id="oCount"></span><span class="tog">▾</span></div><div id="oList"></div></div>
@@ -540,12 +582,12 @@ class Machine {
     m.rotation.x = -Math.PI / 2; g.add(m); scene.add(g);
     this.pad = g; this.padBox = { ...o, hw: o.hw + 0.15, hd: o.hd + 0.15 }; this.fill = 0;
   }
-  start(it) {
+  start(it, mult = 1) {
     this.item = it; this.state = 'printing'; this.t = 0;
-    this.dur = stepTime(it) * SPEED_MULT[save.up.speed] * (this.info.speed || 1);
+    this.dur = stepTime(it) * SPEED_MULT[save.up.speed] * (this.info.speed || 1) * mult;
   }
   // designdatorn jobbar bara om Fredrik är på plats – eller om du själv står där
-  get manned() { return !this.info.station || staffActive('fredrik') || (running && near(this.point, 1.3)); }
+  get manned() { return !this.info.station || staffActive('fredrik'); }
   finish() {
     this.item.step++; this.state = 'done';
     this.doneAnchor.clear(); this.doneAnchor.add(makeItemMesh(this.item));
@@ -584,7 +626,7 @@ class Machine {
     if (this.state === 'printing') {
       const manned = this.manned;
       if (manned) { this.t += dt; this.spot.animate(time); }
-      this.setHtml(manned ? `${this.name}<div class="bar"><i></i></div>` : `Stå här och designa!<div class="bar"><i></i></div>`, manned ? 'lbl mlabel' : 'lbl mlabel goal');
+      this.setHtml(manned ? `${this.name}<div class="bar"><i></i></div>` : `Gör designen här!`, manned ? 'lbl mlabel' : 'lbl mlabel goal');
       if (this.barEl) this.barEl.style.width = (Math.min(1, this.t / this.dur) * 100) + '%';
       if (this.t >= this.dur) this.finish();
     } else if (this.state === 'done') {
@@ -786,7 +828,7 @@ function shipSales(it, x, z) {
   floatText('Skickat!', x, 2.4, z, '#2563eb');
   if (!save.seen._invoice && !staffActive('linda')) {
     save.seen._invoice = true; persist();
-    showInfo(`<b>Glöm inte fakturan!</b>Säljordern är skickad till kunden – men pengarna kommer först när fakturan är skickad. Gå till <strong>ekonomidatorn</strong> i kontoret och skicka den, eller anställ <strong>Linda</strong> på ekonomi så sköter hon det.`);
+    showInfo(`<b>Glöm inte fakturan!</b>Säljordern är skickad till kunden – men pengarna kommer först när fakturan är skickad. Gå till <strong>ekonomidatorn</strong> i kontoret, signera och skicka den, eller anställ <strong>Linda</strong> på ekonomi så sköter hon det.`);
   }
 }
 const ecoDesk = L.desks[1];
@@ -798,18 +840,181 @@ function billOne(x, z) {
   floatText(`Faktura +${amt} kr`, x, 2.4, z);
 }
 function updateEco(dt) {
-  const n = save.unbilled.length, linda = staffActive('linda'), me = running && n && !linda && near(ECO.point, 1.2);
-  if (n && (linda || me)) {
-    ECO.t += dt * (linda ? 1 : 1.25);
+  const n = save.unbilled.length, linda = staffActive('linda');
+  if (n && linda) {
+    ECO.t += dt;
     if (ECO.t >= INVOICE_TIME) { ECO.t = 0; billOne(ECO.point.x + 1, ECO.point.z); }
   } else ECO.t = 0;
   const sum = save.unbilled.reduce((a, b) => a + b, 0);
-  const h = !n ? 'Ekonomi' : `${n} ${n === 1 ? 'faktura' : 'fakturor'} (${sum} kr)` + (linda || me ? '<div class="bar"><i></i></div>' : linda ? '' : '<br><small>Stå här för att fakturera</small>');
+  const h = !n ? 'Ekonomi' : `${n} ${n === 1 ? 'faktura' : 'fakturor'} (${sum} kr)` + (linda ? '<div class="bar"><i></i></div>' : '<br><small>Gå hit och signera</small>');
   if (h !== ECO.lastHtml) { ECO.el.innerHTML = h; ECO.lastHtml = h; ECO.bar = ECO.el.querySelector('.bar i'); }
   if (ECO.bar) ECO.bar.style.width = (ECO.t / INVOICE_TIME * 100) + '%';
   ECO.el.className = 'lbl mlabel' + (n && !linda ? ' goal' : '');
   placeLabel(ECO.el, ecoDesk.x, 1.9, ecoDesk.z);
 }
+
+// ================== MINISPEL ==================
+// Små uppgifter vid stationerna. Klarar man uppgiften går maskinen dubbelt så fort. Personalen gör dem automatiskt.
+const MINI_KIND = { versant: 'press', iridesse: 'press', cut1: 'cut', cut2: 'cut', press: 'heat' };
+const MINI_FAST = 0.5;
+const Mini = {
+  open: false, cleanup: null, snooze: null,
+  start(kind, ctx, onDone) {
+    const G = MINIGAMES[kind];
+    this.open = true; this.kind = kind; this.point = ctx.point; this.onDone = onDone;
+    $('#miniTitle').textContent = G.title; this.say(G.text);
+    const area = $('#miniArea'); area.innerHTML = '';
+    $('#mini').classList.add('open'); path = [];
+    this.cleanup = G.build(area, ctx, () => this.win(), msg => this.fail(msg));
+  },
+  say(t, cls = '') { const el = $('#miniText'); el.textContent = t; el.className = 'mtext ' + cls; },
+  fail(msg) { this.say(msg, 'bad'); const c = $('#mini .mcard'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); },
+  win() {
+    this.say('Klart!', 'ok');
+    const cb = this.onDone; this.onDone = null;
+    setTimeout(() => { this.close(true); cb && cb(); }, 450);
+  },
+  close(done) {
+    if (!this.open) return;
+    if (this.cleanup) this.cleanup(); this.cleanup = null;
+    $('#mini').classList.remove('open'); this.open = false; this.onDone = null;
+    if (!done) this.snooze = this.point; // öppna inte igen förrän man gått därifrån
+  },
+};
+$('#miniClose').onclick = () => Mini.close(false);
+addEventListener('keydown', e => { if (e.code === 'Escape' && Mini.open) Mini.close(false); });
+// dra med pekaren inuti ett element – ger position 0..1 i x och y
+function dragIn(el, fn, end) {
+  const at = e => { const r = el.getBoundingClientRect(); fn(clamp((e.clientX - r.left) / r.width, 0, 1), clamp((e.clientY - r.top) / r.height, 0, 1), e); };
+  const down = e => { e.preventDefault(); el.setPointerCapture(e.pointerId); el._drag = true; at(e); };
+  const move = e => { if (el._drag) at(e); };
+  const up = e => { if (!el._drag) return; el._drag = false; if (end) end(e); };
+  el.addEventListener('pointerdown', down); el.addEventListener('pointermove', move);
+  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+}
+const MINIGAMES = {
+  press: {
+    title: 'Färgkalibrering', text: 'Dra varje färg till den streckade rutan.',
+    build(area, ctx, win) {
+      const chans = [['C', '#00aeef'], ['M', '#ec008c'], ['Y', '#ffd200'], ['K', '#2b2118']];
+      const wrap = document.createElement('div'); wrap.className = 'cmyk'; area.appendChild(wrap);
+      const st = chans.map(([n, col]) => {
+        const target = rand(0.15, 0.85); let v = target > 0.5 ? rand(0.02, 0.3) : rand(0.7, 0.98);
+        const box = document.createElement('div');
+        box.innerHTML = `<div class="trk"><div class="band" style="top:calc(${target * 100}% - 13px)"></div><div class="knob" style="background:${col}"></div></div><div class="lab">${n}</div>`;
+        wrap.appendChild(box);
+        const trk = box.querySelector('.trk'), knob = box.querySelector('.knob'), o = { target, v, knob };
+        const draw = () => { knob.style.top = (o.v * 100) + '%'; knob.classList.toggle('in', Math.abs(o.v - target) < 0.06); };
+        draw();
+        dragIn(trk, (x, y) => { o.v = y; draw(); }, () => { if (st.every(q => Math.abs(q.v - q.target) < 0.06)) win(); });
+        return o;
+      });
+    },
+  },
+  cut: {
+    title: 'Skär rakt', text: 'Tryck på Skär! när kniven är på den blå linjen. Tre snitt.',
+    build(area, ctx, win, fail) {
+      area.innerHTML = `<div class="sheet"></div><button class="mbtn">Skär!</button>`;
+      const sheet = area.querySelector('.sheet'), H = 200;
+      const ys = [0.25, 0.5, 0.75].map(f => Math.round(f * H + rand(-14, 14)));
+      const lines = ys.map(y => { const l = document.createElement('div'); l.className = 'cl'; l.style.top = y + 'px'; sheet.appendChild(l); return l; });
+      const blade = document.createElement('div'); blade.className = 'blade'; sheet.appendChild(blade);
+      let i = 0, pos = 10, dir = 1, speed = 135, raf, last = performance.now(), done = false;
+      lines[0].classList.add('now');
+      const tick = now => {
+        const dt = Math.min(0.05, (now - last) / 1000); last = now;
+        pos += dir * speed * dt; if (pos > H - 6) { pos = H - 6; dir = -1; } if (pos < 6) { pos = 6; dir = 1; }
+        blade.style.top = pos + 'px'; raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+      const chop = e => {
+        e.preventDefault(); if (done) return;
+        if (Math.abs(pos - ys[i]) <= 14) {
+          lines[i].classList.remove('now'); lines[i].classList.add('cut'); i++; speed += 30;
+          if (i >= ys.length) { done = true; cancelAnimationFrame(raf); win(); } else { lines[i].classList.add('now'); Mini.say(`Snyggt! ${ys.length - i} snitt kvar.`); }
+        } else fail('Snett! Vänta tills kniven är på linjen.');
+      };
+      area.querySelector('.mbtn').addEventListener('pointerdown', chop);
+      sheet.addEventListener('pointerdown', chop);
+      return () => cancelAnimationFrame(raf);
+    },
+  },
+  heat: {
+    title: 'Pressa lagom', text: 'Håll inne knappen och släpp när värmen är i det gröna fältet.',
+    build(area, ctx, win, fail) {
+      const z0 = rand(0.5, 0.72), z1 = z0 + 0.16;
+      area.innerHTML = `<div class="heat"><div class="zone" style="left:${z0 * 100}%;width:${(z1 - z0) * 100}%"></div><div class="fill"></div></div><button class="mbtn">Håll inne</button>`;
+      const fill = area.querySelector('.fill'), btn = area.querySelector('.mbtn');
+      let v = 0, holding = false, raf, last = performance.now(), done = false;
+      const tick = now => {
+        const dt = Math.min(0.05, (now - last) / 1000); last = now;
+        if (holding) { v += dt * 0.55; if (v >= 1) { holding = false; btn.classList.remove('down'); v = 0; fail('Bränt! Släpp tidigare.'); } }
+        fill.style.width = (v * 100) + '%'; raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+      btn.addEventListener('pointerdown', e => { e.preventDefault(); if (done) return; btn.setPointerCapture(e.pointerId); holding = true; v = 0; btn.classList.add('down'); Mini.say('Värmer…'); });
+      const release = () => {
+        if (!holding) return; holding = false; btn.classList.remove('down');
+        if (v >= z0 && v <= z1) { done = true; win(); } else { fail(v < z0 ? 'För kort – trycket fastnar inte.' : 'För länge!'); v = 0; }
+      };
+      btn.addEventListener('pointerup', release); btn.addEventListener('pointercancel', release);
+      return () => cancelAnimationFrame(raf);
+    },
+  },
+  design: {
+    title: 'Placera loggan', text: 'Dra loggan till den streckade rutan på trycket.',
+    build(area, ctx, win, fail) {
+      const color = ctx.order.color;
+      area.innerHTML = `<div class="dcanvas"><div class="dcard"></div><div class="dtarget"></div><div class="dlogo">LOGGA</div></div><div class="swatches" style="display:none"></div>`;
+      const cv = area.querySelector('.dcanvas'), tg = area.querySelector('.dtarget'), logo = area.querySelector('.dlogo'), sw = area.querySelector('.swatches');
+      const tx = 20 + rand(14, 260 - 84 - 14), ty = 8 + rand(12, 130 - 44 - 12);
+      tg.style.left = tx + 'px'; tg.style.top = ty + 'px';
+      let lx = 8, ly = 142, grab = null, placed = false;
+      const put = () => { logo.style.left = lx + 'px'; logo.style.top = ly + 'px'; };
+      put();
+      logo.addEventListener('pointerdown', e => {
+        if (placed) return; e.preventDefault(); logo.setPointerCapture(e.pointerId);
+        const r = cv.getBoundingClientRect(); grab = { dx: e.clientX - r.left - lx, dy: e.clientY - r.top - ly };
+      });
+      logo.addEventListener('pointermove', e => {
+        if (!grab) return; const r = cv.getBoundingClientRect();
+        lx = clamp(e.clientX - r.left - grab.dx, 0, 300 - 84); ly = clamp(e.clientY - r.top - grab.dy, 0, 190 - 44); put();
+      });
+      const drop = () => {
+        if (!grab) return; grab = null;
+        if (Math.abs(lx - tx) < 16 && Math.abs(ly - ty) < 16) {
+          placed = true; lx = tx; ly = ty; put(); tg.style.borderColor = '#16a34a'; logo.style.cursor = 'default';
+          Mini.say('Bra! Välj kundens färg på loggan.');
+          const opts = [color, ...ORDER_COLORS.filter(c => c !== color).sort(() => Math.random() - 0.5).slice(0, 3)].sort(() => Math.random() - 0.5);
+          sw.innerHTML = `<div style="width:100%;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px">Kundens färg: <span style="display:inline-block;width:22px;height:22px;border-radius:6px;border:2px solid var(--ink);background:${color}"></span></div>` +
+            opts.map(c => `<button data-c="${c}" style="background:${c}" aria-label="Färg"></button>`).join('');
+          sw.style.display = 'flex'; sw.style.flexWrap = 'wrap';
+        } else if (ly < 140) fail('Inte riktigt – lägg den i rutan.');
+      };
+      logo.addEventListener('pointerup', drop); logo.addEventListener('pointercancel', drop);
+      sw.addEventListener('click', e => {
+        const b = e.target.closest('button'); if (!b) return;
+        if (b.dataset.c === color) { logo.style.background = color; win(); } else fail('Fel färg – titta på kundens färg.');
+      });
+    },
+  },
+  invoice: {
+    title: 'Signera fakturan', text: 'Skriv under längs linjen och skicka fakturan.',
+    build(area, ctx, win, fail) {
+      area.innerHTML = `<div class="invoice"><b>Faktura</b><div class="row"><span>Till</span><span>Företagskund</span></div><div class="row"><span>Belopp</span><b>${ctx.amount} kr</b></div><div class="row"><span>Betalas inom</span><span>30 dagar</span></div><canvas width="560" height="140"></canvas></div><button class="mbtn" disabled>Skicka</button>`;
+      const c = area.querySelector('canvas'), g = c.getContext('2d'), btn = area.querySelector('.mbtn');
+      g.lineWidth = 5; g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = '#1e3a8a';
+      const hit = new Set(); let prev = null;
+      dragIn(c, (x, y, e) => {
+        const p = [x * c.width, y * c.height];
+        if (prev && e.type === 'pointermove') { g.beginPath(); g.moveTo(...prev); g.lineTo(...p); g.stroke(); }
+        prev = p; hit.add(Math.floor(x * 20));
+        if (hit.size >= 14) btn.disabled = false;
+      }, () => { prev = null; if (btn.disabled) Mini.say('Skriv hela namnet – längs hela linjen.'); });
+      btn.addEventListener('click', () => { if (!btn.disabled) win(); });
+    },
+  },
+};
 
 // ================== INTERAKTION ==================
 const deptStaffed = dept => workers.some(w => w.def.dept === dept && w.ready);
@@ -832,7 +1037,7 @@ function interact() {
         }
         if (c.order.design && !save.seen._design) {
           save.seen._design = true; persist();
-          showInfo(`<b>Den här kunden behöver design!</b>Innan jobbet kan tryckas måste det designas på <strong>designdatorn</strong> i kontoret. Utan designer får du stå där själv tills den är klar – anställ <strong>Fredrik</strong> så sköter han det. Design ger ${DESIGN_PRICE} kr extra.`);
+          showInfo(`<b>Den här kunden behöver design!</b>Innan jobbet kan tryckas måste det designas på <strong>designdatorn</strong> i kontoret. Utan designer gör du designen själv – dra loggan på plats och välj rätt färg. Anställ <strong>Fredrik</strong> så sköter han det. Design ger ${DESIGN_PRICE} kr extra.`);
         }
       }
       else warn(`Händerna är fulla (${inv.length}/${cap()}) – lämna något först!`);
@@ -840,16 +1045,43 @@ function interact() {
   }
   // färdiga säljordrar lämnas på packbordet
   if (near(PACK, 1.3)) for (const it of inv.filter(i => i.order.sales && isDone(i))) { removeItem(it); shipSales(it, PACK.x, PACK.z); }
+  // fakturor: signera själv vid ekonomidatorn (om inte Linda gör det)
+  if (save.unbilled.length && !staffActive('linda') && near(ECO.point, 1.2) && Mini.snooze !== ECO.point) {
+    Mini.start('invoice', { point: ECO.point, amount: save.unbilled[0] }, () => billOne(ECO.point.x + 1, ECO.point.z));
+    return;
+  }
   for (const m of machines) {
     if (!m.owned || !near(m.point)) continue;
+    const kind = MINI_KIND[m.key], snoozed = Mini.snooze === m.point;
+    // personalen har lämnat ett jobb på designdatorn men Fredrik finns inte – gör designen själv
+    if (m.info.station && m.state === 'printing' && !m.manned && !snoozed) {
+      Mini.start('design', { point: m.point, order: m.item.order }, () => { if (m.state === 'printing') m.t = m.dur; });
+      return;
+    }
     if (m.state === 'done') {
       if (hasRoom()) { const it = m.takeOut(); it.claim = null; addItem(it); }
       else warn(`Händerna är fulla (${inv.length}/${cap()}) – lämna något först!`);
     }
     if (m.state === 'idle') {
       const it = inv.find(i => m.accepts(i));
-      if (it) { removeItem(it); m.start(it); }
-      else { const other = inv.find(i => !isDone(i)); if (other) warn(`${m.name} kan inte göra det – ${itemLabel(other)}`); }
+      if (it && m.info.station && !m.manned) {
+        // ingen designer – du gör designen själv direkt vid datorn
+        if (snoozed) continue;
+        Mini.start('design', { point: m.point, order: it.order }, () => {
+          if (!inv.includes(it)) return;
+          it.step++; renderInv(); floatText('Design klar!', m.point.x, 2.2, m.point.z, '#7c3aed');
+        });
+        return;
+      }
+      if (it && kind && !snoozed) {
+        Mini.start(kind, { point: m.point, order: it.order }, () => {
+          if (!inv.includes(it) || m.state !== 'idle') return toast(`${m.name} hann bli upptagen`);
+          removeItem(it); m.start(it, MINI_FAST); floatText('Dubbel fart!', m.point.x, 2.4, m.point.z, '#2563eb');
+        });
+        return;
+      }
+      if (it && !kind) { removeItem(it); m.start(it); }
+      else if (!it) { const other = inv.find(i => !isDone(i)); if (other) warn(`${m.name} kan inte göra det – ${itemLabel(other)}`); }
     }
   }
 }
@@ -1069,7 +1301,7 @@ function updateHint() {
   const work = inv.find(it => !isDone(it) && machines.some(m => m.owned && m.state === 'idle' && m.accepts(it)));
   const P = it => PRODUCTS[it.order.product];
   if (done) t = done.order.sales ? `Ställ ${P(done).name.toLowerCase()} på packbordet längst ned i maskinhallen!` : `Lämna ${P(done).name.toLowerCase()} till kunden vid disken!`;
-  else if (designStation.state === 'printing' && !designStation.manned) t = 'Stå vid designdatorn i kontoret tills designen är klar (eller anställ Fredrik)';
+  else if (designStation.state === 'printing' && !designStation.manned) t = 'Gå till designdatorn i kontoret och gör designen (eller anställ Fredrik)';
   else if (work) {
     const m = machines.filter(m => m.owned && m.state === 'idle' && m.accepts(work))
       .sort((a, b) => a.point.distanceTo(player.position) - b.point.distanceTo(player.position))[0];
@@ -1078,7 +1310,7 @@ function updateHint() {
   else if (hasRoom() && customers.some(c => c.state === 'waiting')) t = 'En kund väntar vid disken – ta ordern';
   else if (hasRoom() && orderShelf.items.some(it => !it.claim && !deptStaffed(itemDept(it)))) t = 'Det ligger ordrar i orderhyllan – hämta dem!';
   else if (hasRoom() && table.items.some(it => !it.claim)) t = 'Du har saker kvar på avlastningsbordet';
-  else if (save.unbilled.length && !staffActive('linda')) t = `${save.unbilled.length} fakturor väntar – skicka dem vid ekonomidatorn i kontoret`;
+  else if (save.unbilled.length && !staffActive('linda')) t = `${save.unbilled.length} fakturor väntar – signera dem vid ekonomidatorn i kontoret`;
   else if (inv.length) t = 'Maskinerna du behöver är upptagna – vänta lite (eller lägg ifrån dig på avlastningsbordet)';
   else if (strike) t = 'Personalen strejkar – tjäna ihop till lönerna!';
   else if (machines.some(m => m.state === 'printing') || workers.some(w => w.item)) t = 'Det jobbas för fullt… ta nästa kund under tiden!';
@@ -1111,7 +1343,7 @@ function orderInfo(o) {
   if (where === 'machine') {
     const m = L0.m;
     if (m.state === 'done') return { p, step: it.step, text: claimer ? `Klar i ${m.name} – ${claimer} hämtar` : `Klar i ${m.name} – hämta!`, go: !claimer, point: m.point };
-    if (!m.manned) return { p, step: it.step, text: 'Stå vid designdatorn!', go: true, point: m.point };
+    if (!m.manned) return { p, step: it.step, text: 'Gör designen vid designdatorn!', go: true, point: m.point };
     return { p, step: it.step, active: true, text: `${m.name} jobbar…`, prog: m, point: m.point };
   }
   return { p, step: it.step, text: `I ${L0.sh.key === 'table' ? 'avlastningsbordet' : 'orderhyllan'}${claimer ? ` – ${claimer} hämtar` : ''}`, go: !claimer, point: L0.sh.point };
@@ -1161,11 +1393,11 @@ const TUT = [
     done: () => tut.moved > 2.5 },
   { text: 'En kund har kommit in genom entrén. Gå fram till <b>disken</b> och ta emot beställningen.',
     target: () => tut.customer && tut.customer.counterPoint, done: () => tut.customer && tut.customer.state !== 'enter' && tut.customer.state !== 'waiting' },
-  { text: 'Kunden vill ha visitkort! Visitkort trycks på vår <b>Versant 280</b>. Spring ut i maskinhallen – genom dörren i kontoret.',
+  { text: 'Kunden vill ha visitkort! Visitkort trycks på vår <b>Versant 280</b>. Spring ut i maskinhallen – genom dörren i kontoret. Vid maskinen får du <b>kalibrera färgerna</b>.',
     target: () => mVersant().point, done: () => mVersant().state !== 'idle' || inv.some(i => i.step > 0) },
   { text: 'Versant trycker visitkorten – många kort på varje ark. Vänta tills den är klar och <b>hämta trycket</b>.',
     target: () => mVersant().point, done: () => inv.some(i => i.step >= 1) },
-  { text: 'Arken ska skäras till rätt storlek. Gå till <b>skärmaskinen</b> vid den sneda väggen.',
+  { text: 'Arken ska skäras till rätt storlek. Gå till <b>skärmaskinen</b> vid den sneda väggen och skär rakt.',
     target: () => mCut().point, done: () => mCut().state !== 'idle' || inv.some(isDone) },
   { text: 'Skärmaskinen jobbar. <b>Hämta de färdiga visitkorten</b> när den är klar.',
     target: () => mCut().point, done: () => inv.some(isDone) },
@@ -1462,13 +1694,14 @@ function loop() {
   requestAnimationFrame(loop);
   const dt = Math.min(clock.getDelta(), 0.05) * TIME_SCALE, time = clock.elapsedTime;
   if (running) {
-    updatePlayer(dt);
+    if (Mini.snooze && !near(Mini.snooze, 1.6)) Mini.snooze = null;
+    if (!Mini.open) updatePlayer(dt);
     updateShelfPanel();
     updateSpawning(dt);
     updatePayroll(dt);
     for (const c of [...customers]) c.update(dt);
     for (const w of [...workers]) w.update(dt);
-    interact();
+    if (!Mini.open) interact();
     updateGoals(time);
     if (tut.active) updateTutorial(dt, time); else updateHint();
     updateOrders();
@@ -1486,7 +1719,7 @@ camera.position.copy(camTarget).add(CAM_OFF); camera.lookAt(camTarget);
 buildNav();
 loop();
 // för felsökning i konsolen
-window.__game = { save, machines, customers, inv, player, L, loop, goTo, findPath, NAV, isFree, cellOf, workers, orders, shelves, hire, fire, addMoney, newSalesOrder, get strike() { return strike; }, setPay: t => { payT = t; } };
+window.__game = { save, machines, customers, inv, player, L, loop, goTo, findPath, NAV, isFree, cellOf, workers, orders, shelves, hire, fire, addMoney, newSalesOrder, Mini, addItem, makeOrder, get strike() { return strike; }, setPay: t => { payT = t; } };
 </script>
 </body>
 </html>
