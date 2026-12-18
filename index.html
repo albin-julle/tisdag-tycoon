@@ -14,15 +14,17 @@
   .bubble { background:var(--paper); border:3px solid var(--ink); border-radius:14px; padding:4px 10px 6px; font-weight:700; font-size:15px; box-shadow:0 3px 0 rgba(0,0,0,.25); text-align:center; }
   .bubble .bar, .mlabel .bar, .pad .bar { height:6px; background:#0002; border-radius:3px; margin-top:4px; overflow:hidden; min-width:60px; }
   .bubble .bar i, .mlabel .bar i, .pad .bar i { display:block; height:100%; width:100%; background:#4ade80; border-radius:3px; }
-  .bubble.wait { animation: pop .6s ease-in-out infinite alternate; }
+  .bubble.wait { animation: bob .55s ease-in-out infinite alternate; }
+  .bubble.bored { background:#fee2e2; border-color:#b91c1c !important; }
   .mlabel { background:#2b2118dd; color:#fff; border-radius:10px; padding:3px 8px 4px; font-size:13px; font-weight:700; text-align:center; }
   .mlabel.goal { background:#facc15; color:var(--ink); border:2px solid var(--ink); }
-  .mlabel.done { background:#3b82f6; animation: pop .5s ease-in-out infinite alternate; }
+  .mlabel.done { background:#3b82f6; animation: bob .5s ease-in-out infinite alternate; }
   .pad { background:#fffaf2ee; border:3px dashed var(--ink); border-radius:10px; padding:4px 10px; font-weight:800; font-size:13px; text-align:center; }
   .pad.poor { color:#b91c1c; }
   .float { font-weight:900; font-size:22px; color:#16a34a; text-shadow:0 2px 0 #fff, 0 0 6px #fff; animation: rise 1.3s ease-out forwards; }
   @keyframes rise { from { opacity:1; margin-top:0; } to { opacity:0; margin-top:-70px; } }
-  @keyframes pop { from { scale:1; } to { scale:1.08; } }
+  /* studsar upp och ned – translate läggs ovanpå etikettens egen placering */
+  @keyframes bob { from { translate:0 0; } to { translate:0 -7px; } }
   #hud { position:fixed; top:12px; left:12px; right:12px; display:flex; justify-content:space-between; align-items:flex-start; pointer-events:none; gap:8px; }
   .chip { background:var(--paper); border:3px solid var(--ink); border-radius:14px; padding:6px 14px; font-weight:800; font-size:18px; box-shadow:0 3px 0 rgba(0,0,0,.3); pointer-events:auto; }
   #money.bump { animation: bump .3s; }
@@ -31,7 +33,9 @@
   .right { display:flex; flex-direction:column; align-items:flex-end; gap:6px; }
   .zoom { display:flex; gap:6px; }
   .zoom button { font-size:16px; padding:4px 10px; }
-  button.chip { cursor:pointer; font-family:inherit; color:var(--ink); }
+  button.chip { cursor:pointer; font-family:inherit; color:var(--ink); display:inline-flex; align-items:center; gap:6px; }
+  .ic { width:18px; height:18px; flex:none; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+  #pauseBtn .ic { fill:currentColor; stroke:none; }
   button.chip:active { transform:translateY(2px); box-shadow:0 1px 0 rgba(0,0,0,.3); }
   #hint { position:fixed; bottom:16px; left:50%; transform:translateX(-50%); max-width:calc(100% - 32px); text-align:center; font-size:16px; pointer-events:none; white-space:normal; }
   #toast { position:fixed; top:80px; left:50%; transform:translateX(-50%); background:var(--ink); color:#fff; padding:8px 16px; border-radius:12px; font-weight:700; opacity:0; transition:opacity .3s; pointer-events:none; max-width:calc(100% - 32px); text-align:center; }
@@ -44,7 +48,9 @@
   .ord .dot { position:absolute; left:0; top:9px; width:6px; height:calc(100% - 14px); border-radius:3px; }
   .ord .t { font-weight:800; }
   .ord .steps { display:flex; flex-direction:column; gap:2px; margin:4px 0; }
-  .ord .steps span { font-size:12px; font-weight:700; padding:2px 8px; border-radius:6px; background:#f1f1ee; color:#6b7280; }
+  .ord .steps span { font-size:12px; font-weight:700; padding:2px 8px; border-radius:6px; background:#f1f1ee; color:#6b7280; display:flex; align-items:center; gap:6px; }
+  .ord .steps span::before { content:''; width:7px; height:7px; border-radius:50%; border:2px solid currentColor; flex:none; }
+  .ord .steps span.ok::before, .ord .steps span.now::before { background:currentColor; }
   .ord .steps span.ok { background:#dcfce7; color:#166534; }
   .ord .steps span.now { background:#fde68a; color:#78350f; }
   .ord .st { font-size:12px; font-weight:700; }
@@ -108,7 +114,6 @@
   #shop.open { display:block; }
   #shop h3 { margin:0 0 8px; }
   .up { display:flex; gap:10px; align-items:center; padding:8px 0; border-top:2px dashed #0002; }
-  .up .ic { font-size:28px; }
   .up .tx { flex:1; font-size:13px; }
   .up .tx b { font-size:15px; display:block; }
   .up button { font-family:inherit; font-weight:800; border:3px solid var(--ink); border-radius:10px; background:#fde68a; padding:6px 10px; cursor:pointer; color:var(--ink); }
@@ -127,7 +132,7 @@
   .st-row button { font-family:inherit; font-weight:800; border:3px solid var(--ink); border-radius:10px; background:#fde68a; padding:6px 10px; cursor:pointer; color:var(--ink); flex:none; }
   .st-row button.quit { background:#fff; font-size:12px; padding:4px 8px; border-width:2px; }
   .st-row button:disabled { background:#e5e7eb; color:#9ca3af; border-color:#9ca3af; cursor:default; }
-  .st-row.hired .tx b::after { content:' ✅'; }
+  .st-row.hired .tx b::after { content:'Anställd'; margin-left:6px; font-size:11px; padding:1px 6px; border-radius:6px; background:#dcfce7; color:#166534; vertical-align:2px; }
   .lbl.staff { background:#fffaf2ee; color:var(--ink); border:2px solid var(--ink); font-size:11px; padding:1px 6px 2px; }
   #reset { margin-top:10px; font-size:12px; background:none; border:none; text-decoration:underline; cursor:pointer; color:#6b7280; font-family:inherit; }
   #tablePanel { position:fixed; bottom:76px; left:50%; transform:translateX(-50%); width:min(440px, calc(100% - 24px)); background:var(--paper); border:3px solid var(--ink); border-radius:16px; padding:10px 12px; box-shadow:0 4px 0 rgba(0,0,0,.3); font-size:14px; }
@@ -156,22 +161,22 @@
 <div id="labels"></div>
 <div id="hud">
   <div>
-    <div class="chip" id="money">💰 0 kr</div>
-    <div class="chip" id="stats">😊 0</div>
+    <div class="chip" id="money">0 kr</div>
+    <div class="chip" id="stats"></div>
   </div>
   <div class="right">
-    <div class="zoom"><button class="chip" id="bookBtn">📖<span class="lt"> Maskiner</span></button><button class="chip" id="staffBtn">👥<span class="lt"> Personal</span></button><button class="chip" id="shopBtn">🛒<span class="lt"> Uppgraderingar</span></button></div>
-    <div class="zoom"><button class="chip" id="pauseBtn" title="Pausa">⏸</button><button class="chip" id="zoomIn">＋</button><button class="chip" id="zoomOut">－</button></div>
+    <div class="zoom"><button class="chip" id="bookBtn" title="Maskiner"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg><span class="lt">Maskiner</span></button><button class="chip" id="staffBtn" title="Personal"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.2 5 2.6 5 5.8"/></svg><span class="lt">Personal</span></button><button class="chip" id="shopBtn" title="Uppgraderingar"><svg class="ic" viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 11h10.6L20.5 7H7"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><span class="lt">Uppgraderingar</span></button></div>
+    <div class="zoom"><button class="chip" id="pauseBtn" title="Pausa"></button><button class="chip" id="zoomIn">＋</button><button class="chip" id="zoomOut">－</button></div>
   </div>
 </div>
 <div id="shop">
-  <h3>🛒 Uppgraderingar</h3>
+  <h3>Uppgraderingar</h3>
   <div id="upList"></div>
   <div style="font-size:12px;margin-top:8px;color:#6b7280">Nya maskiner köper du genom att ställa dig på de streckade rutorna i maskinhallen.</div>
   <button id="reset">Börja om från noll</button>
 </div>
 <div id="staff">
-  <h3>👥 Personal</h3>
+  <h3>Personal</h3>
   <div id="staffSum"></div>
   <div id="staffList"></div>
   <div style="font-size:12px;margin-top:8px;color:#6b7280">Lönen dras varje minut. Räcker inte pengarna strejkar personalen tills de fått betalt.</div>
@@ -179,21 +184,21 @@
 <div id="tablePanel" style="display:none"></div>
 <div class="chip" id="hint">…</div>
 <div id="toast"></div>
-<div id="orders"><div class="ohead" id="oHead">📋 Ordrar <span id="oCount"></span><span class="tog">▾</span></div><div id="oList"></div></div>
-<div id="guide" style="display:none"><div class="gstep" id="gStep"></div><div id="gText"></div><div class="gbtns"><button id="gSkip">Hoppa över guiden</button><button id="gNext" style="display:none">Kör! 🚀</button></div></div>
-<div id="book" style="display:none"><div class="bcard"><button id="bookClose" aria-label="Stäng">✕</button><h2>📖 Maskinboken</h2><p class="bintro">Det här är maskinerna i vår maskinhall – vad de gör och vilka av våra produkter som tillverkas på dem.</p><div class="bwrap"><div id="bList"></div><div id="bDetail"></div></div></div></div>
+<div id="orders"><div class="ohead" id="oHead">Ordrar <span id="oCount"></span><span class="tog">▾</span></div><div id="oList"></div></div>
+<div id="guide" style="display:none"><div class="gstep" id="gStep"></div><div id="gText"></div><div class="gbtns"><button id="gSkip">Hoppa över guiden</button><button id="gNext" style="display:none">Kör!</button></div></div>
+<div id="book" style="display:none"><div class="bcard"><button id="bookClose" aria-label="Stäng">✕</button><h2>Maskinboken</h2><p class="bintro">Det här är maskinerna i vår maskinhall – vad de gör och vilka av våra produkter som tillverkas på dem.</p><div class="bwrap"><div id="bList"></div><div id="bDetail"></div></div></div></div>
 <div id="info" class="card" style="display:none"><button id="infoClose" aria-label="Stäng">✕</button><div id="infoBody"></div></div>
-<div id="paused" style="display:none"><div class="card">⏸ Pausat<br><small>Tryck på ▶ för att fortsätta</small></div></div>
+<div id="paused" style="display:none"><div class="card">Pausat<br><small>Tryck på spela-knappen för att fortsätta</small></div></div>
 <div id="start">
   <div class="card">
-    <h1>🖨️ Tisdag Tycoon</h1>
+    <h1>Tisdag Tycoon</h1>
     <div>Driv tryckeriet – från första visitkortet till hela maskinparken!</div>
     <ol>
       <li>Ta kundens order vid <b>disken</b>.</li>
       <li>Spring till rätt <b>maskin</b> i maskinhallen. Vissa jobb behöver flera steg, t.ex. tryck och sedan <b>skärmaskin</b>.</li>
       <li>Hämta det färdiga och <b>lämna till kunden</b>.</li>
       <li>Köp fler maskiner på de streckade rutorna. Du kan bära flera saker samtidigt!</li>
-      <li>Anställ <b>personal</b> under 👥 – de designar, trycker, säljer och fakturerar. Men de vill ha lön varje minut!</li>
+      <li>Anställ <b>personal</b> under Personal – de designar, trycker, säljer och fakturerar. Men de vill ha lön varje minut!</li>
     </ol>
     <div style="font-size:14px;color:#555"><b>Tryck</b> eller klicka där du vill gå – figuren hittar vägen själv. Tryck på en maskin eller kund för att gå dit. Zooma med två fingrar, scrollhjulet eller ＋/－. På dator funkar även WASD.</div>
     <button class="chip" id="play">Spela</button>
@@ -221,49 +226,49 @@ const CATS = { design: 'designdatorn', press: 'digitalpress', iridesse: 'Iridess
 const DEPT_OF = { press: 'paper', iridesse: 'paper', cut: 'paper', diecut: 'paper', wide: 'wide', flatbed: 'wide', vinyl: 'wide', heat: 'wide' };
 // Produkter: steg (i ordning), tid per steg i sekunder, pris och hur ofta ordern behöver design (0–1)
 const PRODUCTS = {
-  visitkort: { name: 'Visitkort',     icon: '📇', steps: ['press', 'cut'],    time: [3, 2],  price: 90,  design: 0.35, info: 'Trycks på digitalpressen, många kort på varje ark. Sedan skärs arken till rätt storlek i skärmaskinen.' },
-  flyers:    { name: 'Flyers',        icon: '📄', steps: ['press', 'cut'],    time: [4, 2],  price: 110, design: 0.45, info: 'Trycks på stora ark i digitalpressen och skärs sedan ned till A5 eller A6 i skärmaskinen.' },
-  broschyr:  { name: 'Broschyrer',    icon: '📖', steps: ['press'],           time: [6],    price: 140, design: 0.5,  info: 'Pressen trycker, falsar och häftar i ett svep – efterbehandlingen sitter direkt på Versant och Iridesse.' },
-  foldrar:   { name: 'Foldrar',       icon: '📑', steps: ['press'],           time: [5],    price: 130, design: 0.5,  info: 'Trycks och falsas direkt i pressen – två eller tre falsar så är foldern klar.' },
-  menyer:    { name: 'Menyer',        icon: '🍽️', steps: ['press', 'cut'],    time: [4, 2],  price: 150, design: 0.6,  info: 'Restaurangmenyer på tjockt papper – trycks i pressen och skärs sedan till rätt storlek.' },
-  kuvert:    { name: 'Kuvert',        icon: '✉️', steps: ['press'],           time: [3],    price: 100, design: 0.2,  info: 'Färdiga kuvert matas rakt genom digitalpressen och får logga och avsändare tryckt på sig.' },
-  ryttare:   { name: 'Bordsryttare',  icon: '🔺', steps: ['press', 'cut'],    time: [3, 2],  price: 120, design: 0.5,  info: 'Små vikta skyltar som står på borden – trycks i pressen och skärs till. Perfekt för restauranger och mässor.' },
-  guldkort:  { name: 'Guldvisitkort', icon: '✨', steps: ['iridesse', 'cut'], time: [4, 2],  price: 230, design: 0.3,  info: 'Iridesse kan trycka metalliskt guld och silver i samma körning som vanliga färger. Sedan skärs korten ut.' },
-  inbjudan:  { name: 'Inbjudningskort', icon: '💌', steps: ['iridesse', 'cut'], time: [4, 2], price: 210, design: 0.7, info: 'Med Iridesse får inbjudan guld, silver eller vitt som extrafärg – sedan skärs korten ut.' },
-  etiketter: { name: 'Etiketter',     icon: '🏷️', steps: ['press', 'diecut'], time: [4, 3],  price: 190, design: 0.4,  info: 'Trycks på digitalpressen och skärs sedan ut i valfri form av Colorcut-skäraren.' },
-  forpack:   { name: 'Förpackningar', icon: '📦', steps: ['press', 'diecut'], time: [5, 4],  price: 280, design: 0.6,  info: 'Trycks på kartong i pressen. Colorcut skär och bigar sedan ut formen så att lådan kan vikas ihop.' },
-  affisch:   { name: 'Affischer',     icon: '🖼️', steps: ['wide'],            time: [6],    price: 160, design: 0.3,  info: 'Storformatsskrivarna trycker på rulle, upp till 1,6 meter brett.' },
-  banderoll: { name: 'Banderoll',     icon: '🎌', steps: ['wide'],            time: [8],    price: 240, design: 0.4,  info: 'Trycks i storformat på tålig väv eller PVC – perfekt för utomhusbruk och mässor.' },
-  rollup:    { name: 'Roll-ups',      icon: '🧍', steps: ['wide'],            time: [6],    price: 280, design: 0.6,  info: 'Trycks i storformat på en film som rullas in i en kassett – den ställs upp på några sekunder.' },
-  vepa:      { name: 'Vepor',         icon: '🏁', steps: ['wide'],            time: [7],    price: 260, design: 0.4,  info: 'Stora tryck på PVC-väv med maljetter i kanten – för byggställningar, fasader och staket.' },
-  massvagg:  { name: 'Mässvägg',      icon: '🏛️', steps: ['wide'],            time: [11],   price: 520, design: 0.8,  info: 'Ett riktigt stort jobb: flera långa våder i storformat som blir en hel vägg i mässmontern.' },
-  dekaler:   { name: 'Dekaler',       icon: '🌟', steps: ['wide', 'vinyl'],   time: [5, 3], price: 260, design: 0.3,  info: 'Trycks på vinyl i storformatsskrivaren och konturskärs sedan i Summa-plottern.' },
-  bildekor:  { name: 'Bildekor',      icon: '🚐', steps: ['wide', 'vinyl'],   time: [6, 4], price: 380, design: 0.7,  info: 'Trycks på bilfolie i storformat och konturskärs i Summa-plottern innan den kläs på bilen.' },
-  folietext: { name: 'Folietext',     icon: '🔤', steps: ['vinyl'],           time: [4],     price: 150, design: 0.5,  info: 'Summa-plottern skär ut text och logotyper i färgad folie – till skyltfönster, bilar och väggar.' },
-  skylt:     { name: 'Skyltar',       icon: '🪧', steps: ['flatbed'],         time: [8],    price: 290, design: 0.4,  info: 'Planprintern trycker direkt på skivor som kapa, forex och akryl.' },
-  tavla:     { name: 'Tavlor',        icon: '🌄', steps: ['flatbed'],         time: [6],    price: 300, design: 0.2,  info: 'Foton och konst trycks direkt på skivan i planprintern – klart att hänga på väggen.' },
-  plexi:     { name: 'Plexiglastavla', icon: '💎', steps: ['flatbed'],        time: [7],    price: 340, design: 0.3,  info: 'Planprintern trycker direkt på baksidan av plexiglaset – det ger ett djupt, blankt tryck.' },
-  gatuprat:  { name: 'Gatupratare',   icon: '🚧', steps: ['flatbed'],         time: [6],    price: 270, design: 0.5,  info: 'Trottoarskyltar med tryck på båda sidor – planprintern trycker direkt på skivorna.' },
-  frigolit:  { name: 'Frigolitskyltar', icon: '🧊', steps: ['flatbed'],       time: [5],    price: 250, design: 0.3,  info: 'Lätta skyltar i frigolit med tryck direkt på ytan – som Tisdag-loggan i soffhörnan!' },
-  tshirt:    { name: 'T-shirts',      icon: '👕', steps: ['heat'],            time: [4],     price: 130, design: 0.3,  info: 'Ett tryck pressas fast på plagget med värme och tryck i värmepressen.' },
-  troja:     { name: 'Tröjor',        icon: '🧥', steps: ['heat'],            time: [5],     price: 170, design: 0.3,  info: 'Hoodies och collegetröjor får sitt tryck i värmepressen.' },
-  arbetsklader: { name: 'Arbetskläder', icon: '🦺', steps: ['heat'],          time: [5],     price: 200, design: 0.2,  info: 'Företagets logga pressas på arbetsjackor och västar – ett tåligt tryck som klarar tvätt.' },
-  vaska:     { name: 'Väskor',        icon: '👜', steps: ['heat'],            time: [4],     price: 150, design: 0.3,  info: 'Tygkassar och väskor får tryck i värmepressen – populärt som giveaway.' },
-  keps:      { name: 'Kepsar',        icon: '🧢', steps: ['heat'],            time: [3],     price: 120, design: 0.2,  info: 'Kepsen spänns fast över en böjd platta i värmepressen så att trycket hamnar rätt.' },
+  visitkort: { name: 'Visitkort',     steps: ['press', 'cut'],    time: [3, 2],  price: 90,  design: 0.35, info: 'Trycks på digitalpressen, många kort på varje ark. Sedan skärs arken till rätt storlek i skärmaskinen.' },
+  flyers:    { name: 'Flyers',        steps: ['press', 'cut'],    time: [4, 2],  price: 110, design: 0.45, info: 'Trycks på stora ark i digitalpressen och skärs sedan ned till A5 eller A6 i skärmaskinen.' },
+  broschyr:  { name: 'Broschyrer',    steps: ['press'],           time: [6],    price: 140, design: 0.5,  info: 'Pressen trycker, falsar och häftar i ett svep – efterbehandlingen sitter direkt på Versant och Iridesse.' },
+  foldrar:   { name: 'Foldrar',       steps: ['press'],           time: [5],    price: 130, design: 0.5,  info: 'Trycks och falsas direkt i pressen – två eller tre falsar så är foldern klar.' },
+  menyer:    { name: 'Menyer',        steps: ['press', 'cut'],    time: [4, 2],  price: 150, design: 0.6,  info: 'Restaurangmenyer på tjockt papper – trycks i pressen och skärs sedan till rätt storlek.' },
+  kuvert:    { name: 'Kuvert',        steps: ['press'],           time: [3],    price: 100, design: 0.2,  info: 'Färdiga kuvert matas rakt genom digitalpressen och får logga och avsändare tryckt på sig.' },
+  ryttare:   { name: 'Bordsryttare',  steps: ['press', 'cut'],    time: [3, 2],  price: 120, design: 0.5,  info: 'Små vikta skyltar som står på borden – trycks i pressen och skärs till. Perfekt för restauranger och mässor.' },
+  guldkort:  { name: 'Guldvisitkort', steps: ['iridesse', 'cut'], time: [4, 2],  price: 230, design: 0.3,  info: 'Iridesse kan trycka metalliskt guld och silver i samma körning som vanliga färger. Sedan skärs korten ut.' },
+  inbjudan:  { name: 'Inbjudningskort', steps: ['iridesse', 'cut'], time: [4, 2], price: 210, design: 0.7, info: 'Med Iridesse får inbjudan guld, silver eller vitt som extrafärg – sedan skärs korten ut.' },
+  etiketter: { name: 'Etiketter',     steps: ['press', 'diecut'], time: [4, 3],  price: 190, design: 0.4,  info: 'Trycks på digitalpressen och skärs sedan ut i valfri form av Colorcut-skäraren.' },
+  forpack:   { name: 'Förpackningar', steps: ['press', 'diecut'], time: [5, 4],  price: 280, design: 0.6,  info: 'Trycks på kartong i pressen. Colorcut skär och bigar sedan ut formen så att lådan kan vikas ihop.' },
+  affisch:   { name: 'Affischer',     steps: ['wide'],            time: [6],    price: 160, design: 0.3,  info: 'Storformatsskrivarna trycker på rulle, upp till 1,6 meter brett.' },
+  banderoll: { name: 'Banderoll',     steps: ['wide'],            time: [8],    price: 240, design: 0.4,  info: 'Trycks i storformat på tålig väv eller PVC – perfekt för utomhusbruk och mässor.' },
+  rollup:    { name: 'Roll-ups',      steps: ['wide'],            time: [6],    price: 280, design: 0.6,  info: 'Trycks i storformat på en film som rullas in i en kassett – den ställs upp på några sekunder.' },
+  vepa:      { name: 'Vepor',         steps: ['wide'],            time: [7],    price: 260, design: 0.4,  info: 'Stora tryck på PVC-väv med maljetter i kanten – för byggställningar, fasader och staket.' },
+  massvagg:  { name: 'Mässvägg',      steps: ['wide'],            time: [11],   price: 520, design: 0.8,  info: 'Ett riktigt stort jobb: flera långa våder i storformat som blir en hel vägg i mässmontern.' },
+  dekaler:   { name: 'Dekaler',       steps: ['wide', 'vinyl'],   time: [5, 3], price: 260, design: 0.3,  info: 'Trycks på vinyl i storformatsskrivaren och konturskärs sedan i Summa-plottern.' },
+  bildekor:  { name: 'Bildekor',      steps: ['wide', 'vinyl'],   time: [6, 4], price: 380, design: 0.7,  info: 'Trycks på bilfolie i storformat och konturskärs i Summa-plottern innan den kläs på bilen.' },
+  folietext: { name: 'Folietext',     steps: ['vinyl'],           time: [4],     price: 150, design: 0.5,  info: 'Summa-plottern skär ut text och logotyper i färgad folie – till skyltfönster, bilar och väggar.' },
+  skylt:     { name: 'Skyltar',       steps: ['flatbed'],         time: [8],    price: 290, design: 0.4,  info: 'Planprintern trycker direkt på skivor som kapa, forex och akryl.' },
+  tavla:     { name: 'Tavlor',        steps: ['flatbed'],         time: [6],    price: 300, design: 0.2,  info: 'Foton och konst trycks direkt på skivan i planprintern – klart att hänga på väggen.' },
+  plexi:     { name: 'Plexiglastavla', steps: ['flatbed'],        time: [7],    price: 340, design: 0.3,  info: 'Planprintern trycker direkt på baksidan av plexiglaset – det ger ett djupt, blankt tryck.' },
+  gatuprat:  { name: 'Gatupratare',   steps: ['flatbed'],         time: [6],    price: 270, design: 0.5,  info: 'Trottoarskyltar med tryck på båda sidor – planprintern trycker direkt på skivorna.' },
+  frigolit:  { name: 'Frigolitskyltar', steps: ['flatbed'],       time: [5],    price: 250, design: 0.3,  info: 'Lätta skyltar i frigolit med tryck direkt på ytan – som Tisdag-loggan i soffhörnan!' },
+  tshirt:    { name: 'T-shirts',      steps: ['heat'],            time: [4],     price: 130, design: 0.3,  info: 'Ett tryck pressas fast på plagget med värme och tryck i värmepressen.' },
+  troja:     { name: 'Tröjor',        steps: ['heat'],            time: [5],     price: 170, design: 0.3,  info: 'Hoodies och collegetröjor får sitt tryck i värmepressen.' },
+  arbetsklader: { name: 'Arbetskläder', steps: ['heat'],          time: [5],     price: 200, design: 0.2,  info: 'Företagets logga pressas på arbetsjackor och västar – ett tåligt tryck som klarar tvätt.' },
+  vaska:     { name: 'Väskor',        steps: ['heat'],            time: [4],     price: 150, design: 0.3,  info: 'Tygkassar och väskor får tryck i värmepressen – populärt som giveaway.' },
+  keps:      { name: 'Kepsar',        steps: ['heat'],            time: [3],     price: 120, design: 0.2,  info: 'Kepsen spänns fast över en böjd platta i värmepressen så att trycket hamnar rätt.' },
 };
 for (const p of Object.values(PRODUCTS)) p.dept = DEPT_OF[p.steps[0]];
 const DESIGN_PRICE = 90;   // design kostar extra
 const SALES_MULT = 1.5;    // säljordrar är större upplagor
 // Personalen – anställningskostnad och lön (kr per minut)
 const STAFF = {
-  fredrik: { name: 'Fredrik', role: 'Design',     icon: '🎨', dept: 'design', hire: 400, wage: 35, desk: 0, shirt: '#9b5de5', hair: '#5a3825', skin: '#f1c27d', desc: 'Gör designen på designdatorn. Utan honom måste du stå där själv – och det tar längre tid.' },
-  niklas:  { name: 'Niklas',  role: 'Papper',     icon: '📄', dept: 'paper',  hire: 500, wage: 45, home: [9.6, 12.2], shirt: '#6d9dc5', hair: '#2b1d14', skin: '#e0ac69', desc: 'Kör papperslinjen: digitalpressarna, skärmaskinerna och Colorcut. Hämtar ordrar och lämnar färdigt till kunden.' },
-  nar:     { name: 'Nar',     role: 'Papper',     icon: '📄', dept: 'paper',  hire: 500, wage: 45, home: [10.2, 13.4], shirt: '#00bbf9', hair: '#1a1a1a', skin: '#c68642', desc: 'Också papper – två på papperslinjen hinner dubbelt så mycket.' },
-  linda:   { name: 'Linda',   role: 'Ekonomi',    icon: '💼', dept: 'eco',    hire: 500, wage: 40, desk: 1, shirt: '#f15bb5', hair: '#d4a017', skin: '#ffdbac', desc: 'Skickar fakturorna på säljordrarna så att pengarna kommer in. Utan henne får du göra det själv vid ekonomidatorn.' },
-  nisse:   { name: 'Nisse',   role: 'Storformat', icon: '🖨️', dept: 'wide',   hire: 600, wage: 50, home: [3.2, 7.4], shirt: '#f9844a', hair: '#b0b0b0', skin: '#f1c27d', desc: 'Kör storformat: Epson, HP, planprintern, Summa och värmepressen.' },
-  erik:    { name: 'Erik',    role: 'Storformat', icon: '🖨️', dept: 'wide',   hire: 600, wage: 50, home: [2.4, 8.3], shirt: '#90be6d', hair: '#a52a2a', skin: '#8d5524', desc: 'Också storformat – två på storformat hinner dubbelt så mycket.' },
-  anders:  { name: 'Anders',  role: 'Sälj',       icon: '📞', dept: 'sales',  hire: 700, wage: 55, desk: 4, shirt: '#3d405b', hair: '#5a3825', skin: '#f1c27d', desc: 'Säljer in ordrar per telefon och mejl. De hamnar i orderhyllan och skickas från packbordet – men måste faktureras!' },
-  johan:   { name: 'Johan',   role: 'Sälj',       icon: '📞', dept: 'sales',  hire: 700, wage: 55, desk: 5, shirt: '#577590', hair: '#2b1d14', skin: '#e0ac69', desc: 'Säljer också – två säljare ger dubbelt så många ordrar.' },
+  fredrik: { name: 'Fredrik', role: 'Design',     dept: 'design', hire: 400, wage: 35, desk: 0, shirt: '#9b5de5', hair: '#5a3825', skin: '#f1c27d', desc: 'Gör designen på designdatorn. Utan honom måste du stå där själv – och det tar längre tid.' },
+  niklas:  { name: 'Niklas',  role: 'Papper',     dept: 'paper',  hire: 500, wage: 45, home: [9.6, 12.2], shirt: '#6d9dc5', hair: '#2b1d14', skin: '#e0ac69', desc: 'Kör papperslinjen: digitalpressarna, skärmaskinerna och Colorcut. Hämtar ordrar och lämnar färdigt till kunden.' },
+  nar:     { name: 'Nar',     role: 'Papper',     dept: 'paper',  hire: 500, wage: 45, home: [10.2, 13.4], shirt: '#00bbf9', hair: '#1a1a1a', skin: '#c68642', desc: 'Också papper – två på papperslinjen hinner dubbelt så mycket.' },
+  linda:   { name: 'Linda',   role: 'Ekonomi',    dept: 'eco',    hire: 500, wage: 40, desk: 1, shirt: '#f15bb5', hair: '#d4a017', skin: '#ffdbac', desc: 'Skickar fakturorna på säljordrarna så att pengarna kommer in. Utan henne får du göra det själv vid ekonomidatorn.' },
+  nisse:   { name: 'Nisse',   role: 'Storformat', dept: 'wide',   hire: 600, wage: 50, home: [3.2, 7.4], shirt: '#f9844a', hair: '#b0b0b0', skin: '#f1c27d', desc: 'Kör storformat: Epson, HP, planprintern, Summa och värmepressen.' },
+  erik:    { name: 'Erik',    role: 'Storformat', dept: 'wide',   hire: 600, wage: 50, home: [2.4, 8.3], shirt: '#90be6d', hair: '#a52a2a', skin: '#8d5524', desc: 'Också storformat – två på storformat hinner dubbelt så mycket.' },
+  anders:  { name: 'Anders',  role: 'Sälj',       dept: 'sales',  hire: 700, wage: 55, desk: 4, shirt: '#3d405b', hair: '#5a3825', skin: '#f1c27d', desc: 'Säljer in ordrar per telefon och mejl. De hamnar i orderhyllan och skickas från packbordet – men måste faktureras!' },
+  johan:   { name: 'Johan',   role: 'Sälj',       dept: 'sales',  hire: 700, wage: 55, desk: 5, shirt: '#577590', hair: '#2b1d14', skin: '#e0ac69', desc: 'Säljer också – två säljare ger dubbelt så många ordrar.' },
 };
 const PAY_PERIOD = 60;  // lön betalas ut varje minut
 // Länkar till Tisdags produktsidor
@@ -315,11 +320,11 @@ const MINFO = {
   design:   { cats: ['design'],            price: 0, station: true },
 };
 const UPGRADES = {
-  speed:  { name: 'Snabbare tryck',      desc: 'Alla maskiner jobbar snabbare',   icon: '⚡', costs: [120, 300, 650] },
-  shoes:  { name: 'Sköna skor',          desc: 'Du springer snabbare',            icon: '👟', costs: [80, 220] },
-  arms:   { name: 'Större famn',         desc: 'Bär fler saker samtidigt',        icon: '💪', costs: [120, 350] },
-  coffee: { name: 'Kaffe till kunderna', desc: 'Kunderna får mer tålamod',        icon: '☕', costs: [150] },
-  slot:   { name: 'Extra kassaplats',    desc: 'En kund till kan stå vid disken', icon: '🧾', costs: [300] },
+  speed:  { name: 'Snabbare tryck',      desc: 'Alla maskiner jobbar snabbare',   costs: [120, 300, 650] },
+  shoes:  { name: 'Sköna skor',          desc: 'Du springer snabbare',            costs: [80, 220] },
+  arms:   { name: 'Större famn',         desc: 'Bär fler saker samtidigt',        costs: [120, 350] },
+  coffee: { name: 'Kaffe till kunderna', desc: 'Kunderna får mer tålamod',        costs: [150] },
+  slot:   { name: 'Extra kassaplats',    desc: 'En kund till kan stå vid disken', costs: [300] },
 };
 const SPEED_MULT = [1, 0.8, 0.65, 0.5];
 const SHOE_SPEED = [5.4, 6.4, 7.4];
@@ -471,9 +476,9 @@ const nextCat = it => it.order.steps[it.step];
 const itemDept = it => PRODUCTS[it.order.product].dept;
 function itemLabel(it) {
   const p = PRODUCTS[it.order.product];
-  if (it.step === 0) return `🧾 ${it.order.sales ? 'Säljorder' : 'Order'}: ${p.icon} ${p.name}${it.order.design ? ' 🎨' : ''}`;
-  if (isDone(it)) return `${p.icon} ${p.name} (klart)`;
-  return `${p.icon} ${p.name} → ${CATS[nextCat(it)]}`;
+  if (it.step === 0) return `${it.order.sales ? 'Säljorder' : 'Order'}: ${p.name}${it.order.design ? ' + design' : ''}`;
+  if (isDone(it)) return `${p.name} (klart)`;
+  return `${p.name} → ${CATS[nextCat(it)]}`;
 }
 
 // ================== SPELAREN ==================
@@ -528,7 +533,6 @@ class Machine {
     if (this.owned) solids.push(this.col); else this.makePad();
     this.doneAnchor = new THREE.Group(); this.doneAnchor.position.set(this.col.x, this.col.top + 0.35, this.col.z); scene.add(this.doneAnchor);
   }
-  get icons() { if (this.info.station) return '🎨 ' + this.name; return Object.values(PRODUCTS).filter(p => p.steps.some(k => this.info.cats.includes(k))).map(p => p.icon).join(' '); }
   accepts(it) { const k = nextCat(it); return !!k && this.info.cats.includes(k); }
   makePad() {
     const o = this.col, g = new THREE.Group(); g.position.set(o.x, 0.03, o.z); g.rotation.y = o.rot;
@@ -555,10 +559,10 @@ class Machine {
     this.owned = true; this.group.visible = true; this.pop = 0;
     scene.remove(this.pad); this.pad = null; this.lastHtml = '';
     solids.push(this.col); pushOut(player.position, PLAYER_R); buildNav();
-    const fresh = availableProducts().filter(k => !before.includes(k)).map(k => PRODUCTS[k].icon + ' ' + PRODUCTS[k].name);
-    toast(`${this.name} köpt! 🎉`);
-    showInfo(`<b>🎉 ${this.spot.def.name}</b>${this.spot.def.desc}` + (fresh.length ? `<small>Nya jobb: ${fresh.join(', ')}</small>` : '') + `<small>Läs mer i 📖 Maskinboken</small>`);
-    floatText('🎉', this.col.x, this.col.top + 0.8, this.col.z);
+    const fresh = availableProducts().filter(k => !before.includes(k)).map(k => PRODUCTS[k].name);
+    toast(`${this.name} köpt!`);
+    showInfo(`<b>${this.spot.def.name}</b>${this.spot.def.desc}` + (fresh.length ? `<small>Nya jobb: ${fresh.join(', ')}</small>` : '') + `<small>Läs mer i Maskinboken</small>`);
+    floatText('Köpt!', this.col.x, this.col.top + 0.8, this.col.z);
   }
   setHtml(h, cls) {
     if (h !== this.lastHtml) { this.el.innerHTML = h; this.lastHtml = h; this.barEl = this.el.querySelector('.bar i'); }
@@ -570,7 +574,7 @@ class Machine {
       const price = this.info.price, [lx, lz] = toLocal(player.position, this.padBox);
       const on = running && Math.abs(lx) < this.padBox.hw && Math.abs(lz) < this.padBox.hd, rich = save.money >= price;
       if (on && rich) this.fill += dt; else this.fill = Math.max(0, this.fill - dt * 2);
-      this.setHtml(`🛒 ${this.name}<br>${price} kr` + (on && !rich ? `<br><small>Du behöver ${price - save.money} kr till</small>` : '') +
+      this.setHtml(`Köp ${this.name}<br>${price} kr` + (on && !rich ? `<br><small>Du behöver ${price - save.money} kr till</small>` : '') +
         (this.fill > 0 ? `<div class="bar"><i style="width:${Math.min(100, Math.round(this.fill * 100))}%;background:#16a34a"></i></div>` : ''), 'lbl pad' + (rich ? '' : ' poor'));
       placeLabel(this.el, o.x, 0.5, o.z);
       if (this.fill >= 1) this.buy();
@@ -580,15 +584,15 @@ class Machine {
     if (this.state === 'printing') {
       const manned = this.manned;
       if (manned) { this.t += dt; this.spot.animate(time); }
-      this.setHtml(manned ? `${PRODUCTS[this.item.order.product].icon} ${this.name}<div class="bar"><i></i></div>` : `🎨 Stå här och designa!<div class="bar"><i></i></div>`, manned ? 'lbl mlabel' : 'lbl mlabel goal');
+      this.setHtml(manned ? `${this.name}<div class="bar"><i></i></div>` : `Stå här och designa!<div class="bar"><i></i></div>`, manned ? 'lbl mlabel' : 'lbl mlabel goal');
       if (this.barEl) this.barEl.style.width = (Math.min(1, this.t / this.dur) * 100) + '%';
       if (this.t >= this.dur) this.finish();
     } else if (this.state === 'done') {
-      this.setHtml(`✅ Klar – hämta!`, 'lbl mlabel done');
+      this.setHtml(`Klar – hämta!`, 'lbl mlabel done');
       this.doneAnchor.position.y = o.top + 0.35 + Math.abs(Math.sin(time * 4)) * 0.12;
       this.doneAnchor.rotation.y += dt;
     } else {
-      this.setHtml(this.goal ? `👉 ${this.name}` : this.icons, this.goal ? 'lbl mlabel goal' : 'lbl mlabel');
+      this.setHtml(this.name, this.goal ? 'lbl mlabel goal' : 'lbl mlabel');
     }
     placeLabel(this.el, o.x, o.top + 0.3, o.z);
   }
@@ -626,8 +630,8 @@ function dropOrder(o) { const i = orders.indexOf(o); if (i >= 0) orders.splice(i
 // ================== HYLLOR (avlastningsbord + orderhylla) ==================
 const shelves = [];
 class Shelf {
-  constructor({ key, name, icon, at, cap, build, slot, accept }) {
-    Object.assign(this, { key, name, icon, cap, slot, items: [], accept: accept || (() => true) });
+  constructor({ key, name, at, cap, build, slot, accept }) {
+    Object.assign(this, { key, name, cap, slot, items: [], accept: accept || (() => true) });
     const g = new THREE.Group(); g.position.set(at.x, 0, at.z); g.rotation.y = at.rot; scene.add(g); build(g);
     this.col = L.colliderOf(g, 0.03); solids.push(this.col);
     const f = this.col.hd + 0.45;
@@ -642,19 +646,19 @@ class Shelf {
   remove(it) { const i = this.items.indexOf(it); if (i >= 0) { this.items.splice(i, 1); this.render(); } }
   render() { this.anchor.clear(); this.items.forEach((it, i) => { const m = makeItemMesh(it); this.slot(m, i, it); this.anchor.add(m); }); }
   update() {
-    const h = `${this.icon} ${this.name}${this.items.length ? ` (${this.items.length})` : ''}`;
+    const h = `${this.name}${this.items.length ? ` (${this.items.length})` : ''}`;
     if (h !== this.lastHtml) { this.el.textContent = h; this.lastHtml = h; }
     placeLabel(this.el, this.col.x, 1.85, this.col.z);
   }
 }
-const table = new Shelf({ key: 'table', name: 'Avlastning', icon: '📥', at: L.dropTable, cap: 4,
+const table = new Shelf({ key: 'table', name: 'Avlastning', at: L.dropTable, cap: 4,
   build(g) {
     box(g, 2.4, 0.06, 1.1, '#ecc89e', 0, 0.9, 0);
     [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => box(g, 0.07, 0.87, 0.07, '#8b5e3c', sx * 1.13, 0.435, sz * 0.48));
     box(g, 2.2, 0.04, 0.06, '#e07a5f', 0, 0.9, 0.56, false);
   },
   slot(m, i, it) { m.position.set(-0.8 + i * 0.53, 0.95 + (it.step === 0 ? 0.03 : 0.12), 0); if (it.step === 0) m.rotation.set(0, Math.PI / 4, 0); } });
-const orderShelf = new Shelf({ key: 'orders', name: 'Orderhylla', icon: '🧾', at: L.orderShelf, cap: 6, accept: it => it.step === 0,
+const orderShelf = new Shelf({ key: 'orders', name: 'Orderhylla', at: L.orderShelf, cap: 6, accept: it => it.step === 0,
   build(g) {
     [-0.78, 0.78].forEach(x => box(g, 0.06, 1.5, 0.5, '#3d405b', x, 0.75, 0));
     [0.45, 0.95].forEach(y => box(g, 1.6, 0.04, 0.5, '#e9dfcf', 0, y, 0));
@@ -670,9 +674,9 @@ function updateShelfPanel() {
   if (sig === panelSig) return; panelSig = sig;
   if (!sh) { panel.style.display = 'none'; return; }
   panel.dataset.shelf = sh.key;
-  const btn = (act, i, it, dis) => `<button data-act="${act}" data-i="${i}" style="border-left:8px solid ${it.order.color}" ${dis ? 'disabled' : ''}>${act === 'down' ? '⬇' : '⬆'} ${itemLabel(it)}</button>`;
+  const btn = (act, i, it, dis) => `<button data-act="${act}" data-i="${i}" style="border-left:8px solid ${it.order.color}" ${dis ? 'disabled' : ''}>${itemLabel(it)}</button>`;
   const downs = inv.map((it, i) => [it, i]).filter(([it]) => sh.accept(it));
-  panel.innerHTML = `<b>${sh.icon} ${sh.key === 'table' ? 'Avlastningsbord' : 'Orderhylla – här hamnar säljordrar och ordrar som personalen ska ta'}</b>
+  panel.innerHTML = `<b>${sh.key === 'table' ? 'Avlastningsbord' : 'Orderhylla – här hamnar säljordrar och ordrar som personalen ska ta'}</b>
     <div class="row"><span>I händerna (${inv.length}/${cap()}) – tryck för att lägga ner${sh.key === 'orders' ? ' (bara ordrar som inte påbörjats)' : ''}:</span>${downs.map(([it, i]) => btn('down', i, it, !sh.free)).join('') || '<i>Inget att lägga här</i>'}</div>
     <div class="row"><span>${sh.key === 'table' ? 'På bordet' : 'I hyllan'} (${sh.items.length}/${sh.cap}) – tryck för att ta upp:</span>${sh.items.map((it, i) => btn('up', i, it, !hasRoom())).join('') || '<i>Tomt</i>'}</div>`;
   panel.style.display = '';
@@ -713,17 +717,17 @@ class Customer {
   arrive() {
     this.state = 'waiting'; this.patienceMax = this.patience = 60 * coffeeMult();
     const p = PRODUCTS[this.product];
-    this.setBubble(`${p.icon} ${p.name}${this.order.design ? ' + 🎨 design' : ''}<div class="bar"><i></i></div>`); this.el.classList.add('wait');
+    this.setBubble(`${p.name}${this.order.design ? ' + design' : ''}<div class="bar"><i></i></div>`); this.el.classList.add('wait');
   }
   takeOrder() {
     this.state = 'ordered'; this.el.classList.remove('wait'); orders.push(this.order);
     const p = PRODUCTS[this.product], o = this.order;
     this.patienceMax = this.patience = ((p.time.reduce((a, b) => a + b, 0) + (o.design ? 10 : 0)) * SPEED_MULT[save.up.speed] + 60 + 20 * o.steps.length) * coffeeMult();
-    this.setBubble(`⏳ ${p.icon}<div class="bar"><i></i></div>`);
+    this.setBubble(`${p.name}<div class="bar"><i></i></div>`);
   }
   leave() {
     this.state = 'leaving'; this.el.classList.remove('wait');
-    this.setBubble('😊 Tack!'); dropOrder(this.order);
+    this.setBubble('Tack!'); this.el.classList.remove('bored'); dropOrder(this.order);
     slots[this.slot] = null;
     this.path = [V3(AISLE, CZ), V3(AISLE, 2.5), V3(W + 0.85, 2.5), L.entrance.outside.clone()];
     setTimeout(() => { this.el.style.display = 'none'; }, 1800);
@@ -745,7 +749,7 @@ class Customer {
       const f = clamp(this.patience / this.patienceMax, 0, 1);
       if (this.barEl) { this.barEl.style.width = (f * 100) + '%'; this.barEl.style.background = f > 0.5 ? '#4ade80' : f > 0.25 ? '#facc15' : '#ef4444'; }
       // kunderna går aldrig – de blir bara lite mindre nöjda (mindre dricks och färre stjärnor)
-      if (this.patience <= 0 && !this.bored) { this.bored = true; this.el.innerHTML = this.el.innerHTML.replace(/^[^<]*/, m => '🥱 ' + m); this.barEl = this.el.querySelector('.bar i'); }
+      if (this.patience <= 0 && !this.bored) { this.bored = true; this.el.classList.add('bored'); }
     }
     const p = this.mesh.position; placeLabel(this.el, p.x, 2.15, p.z);
   }
@@ -765,24 +769,24 @@ function updateSpawning(dt) {
 // ================== LEVERANS & FAKTUROR ==================
 const near = (pt, r = 1.1) => Math.hypot(player.position.x - pt.x, player.position.z - pt.z) < r;
 const PACK = L.packPoint;
-const packLabel = makeLabel('mlabel'); packLabel.textContent = '🚚 Packbord – säljordrar';
+const packLabel = makeLabel('mlabel'); packLabel.textContent = 'Packbord – säljordrar';
 // lämna en färdig order till kunden vid disken (du eller personalen)
 function deliverToCustomer(c, it) {
   const o = it.order, f = clamp(c.patience / c.patienceMax, 0, 1);
   const tip = Math.round(o.price * 0.5 * f), stars = f > 0.6 ? 5 : f > 0.3 ? 4 : f > 0 ? 3 : 2;
   save.stars = (save.stars * save.served + stars) / (save.served + 1);
   addMoney(o.price + tip); save.served++; persist(); updateHud();
-  floatText(`+${o.price + tip} kr ` + '⭐'.repeat(stars), c.mesh.position.x, 2.6, c.mesh.position.z);
+  floatText(`+${o.price + tip} kr`, c.mesh.position.x, 2.6, c.mesh.position.z);
   c.leave();
 }
 // säljorder klar → skickas från packbordet, och en faktura väntar
 function shipSales(it, x, z) {
   dropOrder(it.order);
   save.unbilled.push(it.order.price); save.served++; persist(); updateHud();
-  floatText(`🚚 Skickat! 🧾`, x, 2.4, z, '#2563eb');
+  floatText('Skickat!', x, 2.4, z, '#2563eb');
   if (!save.seen._invoice && !staffActive('linda')) {
     save.seen._invoice = true; persist();
-    showInfo(`<b>🧾 Glöm inte fakturan!</b>Säljordern är skickad till kunden – men pengarna kommer först när fakturan är skickad. Gå till <strong>ekonomidatorn</strong> i kontoret och skicka den, eller anställ <strong>Linda</strong> på ekonomi så sköter hon det.`);
+    showInfo(`<b>Glöm inte fakturan!</b>Säljordern är skickad till kunden – men pengarna kommer först när fakturan är skickad. Gå till <strong>ekonomidatorn</strong> i kontoret och skicka den, eller anställ <strong>Linda</strong> på ekonomi så sköter hon det.`);
   }
 }
 const ecoDesk = L.desks[1];
@@ -791,7 +795,7 @@ const INVOICE_TIME = 2.5;
 function billOne(x, z) {
   const amt = save.unbilled.shift(); if (amt == null) return;
   addMoney(amt); persist();
-  floatText(`🧾 +${amt} kr`, x, 2.4, z);
+  floatText(`Faktura +${amt} kr`, x, 2.4, z);
 }
 function updateEco(dt) {
   const n = save.unbilled.length, linda = staffActive('linda'), me = running && n && !linda && near(ECO.point, 1.2);
@@ -800,7 +804,7 @@ function updateEco(dt) {
     if (ECO.t >= INVOICE_TIME) { ECO.t = 0; billOne(ECO.point.x + 1, ECO.point.z); }
   } else ECO.t = 0;
   const sum = save.unbilled.reduce((a, b) => a + b, 0);
-  const h = !n ? '💼 Ekonomi' : `🧾 ${n} ${n === 1 ? 'faktura' : 'fakturor'} (${sum} kr)` + (linda || me ? '<div class="bar"><i></i></div>' : linda ? '' : '<br><small>Stå här för att fakturera</small>');
+  const h = !n ? 'Ekonomi' : `${n} ${n === 1 ? 'faktura' : 'fakturor'} (${sum} kr)` + (linda || me ? '<div class="bar"><i></i></div>' : linda ? '' : '<br><small>Stå här för att fakturera</small>');
   if (h !== ECO.lastHtml) { ECO.el.innerHTML = h; ECO.lastHtml = h; ECO.bar = ECO.el.querySelector('.bar i'); }
   if (ECO.bar) ECO.bar.style.width = (ECO.t / INVOICE_TIME * 100) + '%';
   ECO.el.className = 'lbl mlabel' + (n && !linda ? ' goal' : '');
@@ -819,16 +823,16 @@ function interact() {
       if (toShelf || hasRoom()) {
         c.takeOrder();
         const it = { order: c.order, step: 0, id: ++itemSeq };
-        if (toShelf) { orderShelf.add(it); floatText(`${p.icon} → 🧾 Orderhyllan`, c.counterPoint.x, 2.2, c.counterPoint.z, '#2563eb'); }
-        else { addItem(it); floatText(`${p.icon} Order!`, c.counterPoint.x, 2.2, c.counterPoint.z, '#2563eb'); }
+        if (toShelf) { orderShelf.add(it); floatText('Till orderhyllan', c.counterPoint.x, 2.2, c.counterPoint.z, '#2563eb'); }
+        else { addItem(it); floatText('Order!', c.counterPoint.x, 2.2, c.counterPoint.z, '#2563eb'); }
         if (!save.seen[c.product]) {
           save.seen[c.product] = true; persist();
           const lk = PRODUCT_LINK[c.product];
-          showInfo(`<b>${p.icon} Nytt jobb: ${p.name}</b>${p.info}<small>Arbetsgång: ${p.steps.map(k => CATS[k]).join(' → ')} → kunden${lk ? `<br>${linkHtml(lk)} på tisdag.se` : ''}</small>`);
+          showInfo(`<b>Nytt jobb: ${p.name}</b>${p.info}<small>Arbetsgång: ${p.steps.map(k => CATS[k]).join(' → ')} → kunden${lk ? `<br>${linkHtml(lk)} på tisdag.se` : ''}</small>`);
         }
         if (c.order.design && !save.seen._design) {
           save.seen._design = true; persist();
-          showInfo(`<b>🎨 Den här kunden behöver design!</b>Innan jobbet kan tryckas måste det designas på <strong>designdatorn</strong> i kontoret. Utan designer får du stå där själv tills den är klar – anställ <strong>Fredrik</strong> så sköter han det. Design ger ${DESIGN_PRICE} kr extra.`);
+          showInfo(`<b>Den här kunden behöver design!</b>Innan jobbet kan tryckas måste det designas på <strong>designdatorn</strong> i kontoret. Utan designer får du stå där själv tills den är klar – anställ <strong>Fredrik</strong> så sköter han det. Design ger ${DESIGN_PRICE} kr extra.`);
         }
       }
       else warn(`Händerna är fulla (${inv.length}/${cap()}) – lämna något först!`);
@@ -975,12 +979,11 @@ class Worker {
     if (this.def.dept === 'paper' || this.def.dept === 'wide') this.updateProduction(dt); else this.updateDesk(dt);
     if (this.leaving && !this.path.length) { this.remove(); return; }
     let st = '';
-    if (strike) st = '😠 ';
-    else if (this.key === 'fredrik' && designStation.state === 'printing') st = '🎨 ';
-    else if (this.key === 'linda' && save.unbilled.length) st = '🧾 ';
-    else if (this.def.dept === 'sales' && this.ready) st = '📞 ';
-    else if (this.item) st = '📦 ';
-    const h = `${st}${this.def.name}`;
+    if (strike) st = ' · strejkar';
+    else if (this.key === 'fredrik' && designStation.state === 'printing') st = ' · designar';
+    else if (this.key === 'linda' && save.unbilled.length) st = ' · fakturerar';
+    else if (this.def.dept === 'sales' && this.ready) st = ' · säljer';
+    const h = `${this.def.name}${st}`;
     if (h !== this.lastHtml) { this.el.textContent = h; this.lastHtml = h; }
     const p = this.mesh.position; placeLabel(this.el, p.x, (this.def.desk != null && this.atHome ? 2.75 : 2.25) + (this.item ? 0.5 : 0), p.z);
   }
@@ -997,10 +1000,10 @@ function newSalesOrder(seller) {
   orders.push(o);
   orderShelf.add({ order: o, step: 0, id: ++itemSeq });
   const p = seller.mesh.position;
-  floatText(`📞 Såld! ${PRODUCTS[product].icon}`, p.x, 2.6, p.z, '#2563eb');
+  floatText(`Såld: ${PRODUCTS[product].name}`, p.x, 2.6, p.z, '#2563eb');
   if (!save.seen._sales) {
     save.seen._sales = true; persist();
-    showInfo(`<b>📞 Första säljordern!</b>${seller.def.name} har sålt ${PRODUCTS[product].icon} ${PRODUCTS[product].name.toLowerCase()} till ett företag. Ordern ligger i <strong>orderhyllan</strong> vid avlastningsbordet. När den är klar ska den till <strong>packbordet</strong> längst ned i maskinhallen – sedan måste den <strong>faktureras</strong>.`);
+    showInfo(`<b>Första säljordern!</b>${seller.def.name} har sålt ${PRODUCTS[product].name.toLowerCase()} till ett företag. Ordern ligger i <strong>orderhyllan</strong> vid avlastningsbordet. När den är klar ska den till <strong>packbordet</strong> längst ned i maskinhallen – sedan måste den <strong>faktureras</strong>.`);
   }
 }
 function hire(key) {
@@ -1008,7 +1011,7 @@ function hire(key) {
   if (save.staff[key] || save.money < d.hire) return;
   addMoney(-d.hire); save.staff[key] = true; persist();
   workers.push(new Worker(key, true));
-  toast(`${d.icon} ${d.name} börjar jobba hos Tisdag! 🎉`);
+  toast(`${d.name} börjar jobba hos Tisdag!`);
   if (strike && save.money < wageSum()) toast('Personalen strejkar fortfarande – du har inte råd med lönerna!');
   renderStaff();
 }
@@ -1026,10 +1029,10 @@ function updatePayroll(dt) {
   if (payT > 0) return;
   if (save.money >= sum) {
     addMoney(-sum); payT = PAY_PERIOD;
-    toast(strike ? `💸 Lönen betald (${sum} kr) – personalen jobbar igen!` : `💸 Löneutbetalning: −${sum} kr`);
+    toast(strike ? `Lönen betald (${sum} kr) – personalen jobbar igen!` : `Löneutbetalning: −${sum} kr`);
     strike = false;
   } else {
-    if (!strike) { toast(`😠 Pengarna räcker inte till lönen (${sum} kr) – personalen strejkar!`); showInfo(`<b>😠 Strejk!</b>Du har inte råd att betala lönerna (${sum} kr per minut). Personalen jobbar inte förrän de fått betalt. Tjäna ihop pengarna själv – eller säg upp någon under 👥 Personal.`); }
+    if (!strike) { toast(`Pengarna räcker inte till lönen (${sum} kr) – personalen strejkar!`); showInfo(`<b>Strejk!</b>Du har inte råd att betala lönerna (${sum} kr per minut). Personalen jobbar inte förrän de fått betalt. Tjäna ihop pengarna själv – eller säg upp någon under Personal.`); }
     strike = true; payT = 5; // försök igen om en stund
   }
   renderStaff();
@@ -1065,26 +1068,26 @@ function updateHint() {
   const done = inv.find(isDone);
   const work = inv.find(it => !isDone(it) && machines.some(m => m.owned && m.state === 'idle' && m.accepts(it)));
   const P = it => PRODUCTS[it.order.product];
-  if (done) t = done.order.sales ? `Ställ ${P(done).icon} ${P(done).name.toLowerCase()} på packbordet längst ned i maskinhallen!` : `Lämna ${P(done).icon} ${P(done).name.toLowerCase()} till kunden vid disken!`;
-  else if (designStation.state === 'printing' && !designStation.manned) t = '🎨 Stå vid designdatorn i kontoret tills designen är klar (eller anställ Fredrik)';
+  if (done) t = done.order.sales ? `Ställ ${P(done).name.toLowerCase()} på packbordet längst ned i maskinhallen!` : `Lämna ${P(done).name.toLowerCase()} till kunden vid disken!`;
+  else if (designStation.state === 'printing' && !designStation.manned) t = 'Stå vid designdatorn i kontoret tills designen är klar (eller anställ Fredrik)';
   else if (work) {
     const m = machines.filter(m => m.owned && m.state === 'idle' && m.accepts(work))
       .sort((a, b) => a.point.distanceTo(player.position) - b.point.distanceTo(player.position))[0];
-    t = work.step === 0 ? `Gå till ${m.name} med ordern (${P(work).icon} ${P(work).name})` : `${P(work).icon} ${P(work).name} ska vidare till ${m.name}`;
+    t = work.step === 0 ? `Gå till ${m.name} med ordern (${P(work).name})` : `${P(work).name} ska vidare till ${m.name}`;
   } else if (hasRoom() && machines.some(m => m.state === 'done' && !m.claim)) t = `Hämta från ${machines.find(m => m.state === 'done' && !m.claim).name}!`;
   else if (hasRoom() && customers.some(c => c.state === 'waiting')) t = 'En kund väntar vid disken – ta ordern';
   else if (hasRoom() && orderShelf.items.some(it => !it.claim && !deptStaffed(itemDept(it)))) t = 'Det ligger ordrar i orderhyllan – hämta dem!';
   else if (hasRoom() && table.items.some(it => !it.claim)) t = 'Du har saker kvar på avlastningsbordet';
-  else if (save.unbilled.length && !staffActive('linda')) t = `🧾 ${save.unbilled.length} fakturor väntar – skicka dem vid ekonomidatorn i kontoret`;
+  else if (save.unbilled.length && !staffActive('linda')) t = `${save.unbilled.length} fakturor väntar – skicka dem vid ekonomidatorn i kontoret`;
   else if (inv.length) t = 'Maskinerna du behöver är upptagna – vänta lite (eller lägg ifrån dig på avlastningsbordet)';
-  else if (strike) t = '😠 Personalen strejkar – tjäna ihop till lönerna!';
+  else if (strike) t = 'Personalen strejkar – tjäna ihop till lönerna!';
   else if (machines.some(m => m.state === 'printing') || workers.some(w => w.item)) t = 'Det jobbas för fullt… ta nästa kund under tiden!';
   else t = 'Väntar på kunder…';
   if (t !== lastHint) { $('#hint').textContent = t; lastHint = t; }
 }
 
 // ================== ORDERLISTA ==================
-const STEP_SHORT = { design: '🎨 Design', press: '🖨 Tryck', iridesse: '✨ Iridesse', cut: '✂ Skär', wide: '🖨 Storformat', flatbed: '🪧 Planprinter', heat: '👕 Värmepress', diecut: '✂ Colorcut', vinyl: '✂ Summa' };
+const STEP_SHORT = { design: 'Design', press: 'Tryck', iridesse: 'Iridesse', cut: 'Skär', wide: 'Storformat', flatbed: 'Planprinter', heat: 'Värmepress', diecut: 'Colorcut', vinyl: 'Summa' };
 let ordersSig = '';
 function locate(o) {
   let it = inv.find(i => i.order === o); if (it) return { it, where: 'hand' };
@@ -1095,23 +1098,23 @@ function locate(o) {
 }
 function orderInfo(o) {
   const p = PRODUCTS[o.product], c = o.customer;
-  if (c && (c.state === 'waiting' || c.state === 'enter')) return { p, step: -1, text: '🧍 Väntar vid disken – ta ordern', go: true, point: c.counterPoint };
+  if (c && (c.state === 'waiting' || c.state === 'enter')) return { p, step: -1, text: 'Väntar vid disken – ta ordern', go: true, point: c.counterPoint };
   const L0 = locate(o);
   if (!L0) return { p, step: o.steps.length, text: '…', point: c && c.counterPoint };
   const { it, where } = L0, done = isDone(it), claimer = it.claim && it.claim.def ? it.claim.def.name : null;
   if (where === 'hand') {
-    if (done) return o.sales ? { p, step: it.step, text: '🚚 Ställ på packbordet!', go: true, point: PACK } : { p, step: it.step, text: '📦 Lämna till kunden!', go: true, point: c.counterPoint };
+    if (done) return o.sales ? { p, step: it.step, text: 'Ställ på packbordet!', go: true, point: PACK } : { p, step: it.step, text: 'Lämna till kunden!', go: true, point: c.counterPoint };
     const target = machines.filter(mm => mm.owned && mm.accepts(it)).sort((a, b) => (a.state === 'idle' ? 0 : 1) - (b.state === 'idle' ? 0 : 1) || a.point.distanceTo(player.position) - b.point.distanceTo(player.position))[0];
-    return { p, step: it.step, text: `🎒 I famnen – gå till ${target ? target.name : CATS[nextCat(it)]}`, go: true, point: target && target.point };
+    return { p, step: it.step, text: `I famnen – gå till ${target ? target.name : CATS[nextCat(it)]}`, go: true, point: target && target.point };
   }
-  if (where === 'worker') return { p, step: it.step, active: true, text: `👷 ${L0.w.def.name} ${done ? (o.sales ? 'packar och skickar' : 'lämnar till kunden') : 'bär den till ' + (L0.w.job && L0.w.job.m ? L0.w.job.m.name : 'nästa maskin')}`, point: L0.w.mesh.position };
+  if (where === 'worker') return { p, step: it.step, active: true, text: `${L0.w.def.name} ${done ? (o.sales ? 'packar och skickar' : 'lämnar till kunden') : 'bär den till ' + (L0.w.job && L0.w.job.m ? L0.w.job.m.name : 'nästa maskin')}`, point: L0.w.mesh.position };
   if (where === 'machine') {
     const m = L0.m;
-    if (m.state === 'done') return { p, step: it.step, text: claimer ? `✅ Klar i ${m.name} – ${claimer} hämtar` : `✅ Klar i ${m.name} – hämta!`, go: !claimer, point: m.point };
-    if (!m.manned) return { p, step: it.step, text: '🎨 Stå vid designdatorn!', go: true, point: m.point };
-    return { p, step: it.step, active: true, text: `⏳ ${m.name} jobbar…`, prog: m, point: m.point };
+    if (m.state === 'done') return { p, step: it.step, text: claimer ? `Klar i ${m.name} – ${claimer} hämtar` : `Klar i ${m.name} – hämta!`, go: !claimer, point: m.point };
+    if (!m.manned) return { p, step: it.step, text: 'Stå vid designdatorn!', go: true, point: m.point };
+    return { p, step: it.step, active: true, text: `${m.name} jobbar…`, prog: m, point: m.point };
   }
-  return { p, step: it.step, text: `${L0.sh.icon} I ${L0.sh.key === 'table' ? 'avlastningsbordet' : 'orderhyllan'}${claimer ? ` – ${claimer} hämtar` : ''}`, go: !claimer, point: L0.sh.point };
+  return { p, step: it.step, text: `I ${L0.sh.key === 'table' ? 'avlastningsbordet' : 'orderhyllan'}${claimer ? ` – ${claimer} hämtar` : ''}`, go: !claimer, point: L0.sh.point };
 }
 function updateOrders() {
   const list = [...customers.filter(c => c.state === 'waiting').map(c => c.order), ...orders];
@@ -1121,13 +1124,12 @@ function updateOrders() {
   $('#oCount').textContent = infos.length ? `(${infos.length})` : '';
   if (sig !== ordersSig) {
     ordersSig = sig;
-    const bill = n ? `<div class="ord bill" data-i="bill"><div class="dot" style="background:#facc15"></div><div class="t">🧾 ${n} ${n === 1 ? 'faktura' : 'fakturor'} att skicka</div><div class="st ${staffActive('linda') ? '' : 'go'}">${staffActive('linda') ? '💼 Linda fakturerar…' : 'Gå till ekonomidatorn i kontoret'}</div></div>` : '';
+    const bill = n ? `<div class="ord bill" data-i="bill"><div class="dot" style="background:#facc15"></div><div class="t">${n} ${n === 1 ? 'faktura' : 'fakturor'} att skicka</div><div class="st ${staffActive('linda') ? '' : 'go'}">${staffActive('linda') ? 'Linda fakturerar…' : 'Gå till ekonomidatorn i kontoret'}</div></div>` : '';
     $('#oList').innerHTML = bill + (infos.length ? infos.map(([o, inf], i) => {
       const ns = o.steps.length;
-      const mark = j => j < inf.step ? '✓' : j === inf.step ? '▶' : '○';
-      const steps = o.steps.map((k, j) => `<span class="${j < inf.step ? 'ok' : j === inf.step ? 'now' : ''}">${mark(j)} ${STEP_SHORT[k]}</span>`).join('') +
-        `<span class="${inf.step >= ns ? 'now' : ''}">${inf.step >= ns ? '▶' : '○'} ${o.sales ? '🚚 Packbordet' : '📦 Till kunden'}</span>`;
-      return `<div class="ord" data-i="${i}"><div class="dot" style="background:${o.color}"></div><div class="t">${o.sales ? '📞 ' : ''}${inf.p.icon} ${inf.p.name}${o.design ? ' 🎨' : ''} <small>${o.price} kr</small></div><div class="steps">${steps}</div><div class="st ${inf.go ? 'go' : ''}">${inf.text}</div>${inf.prog ? '<div class="pb"><i></i></div>' : ''}</div>`;
+      const steps = o.steps.map((k, j) => `<span class="${j < inf.step ? 'ok' : j === inf.step ? 'now' : ''}">${STEP_SHORT[k]}</span>`).join('') +
+        `<span class="${inf.step >= ns ? 'now' : ''}">${o.sales ? 'Packbordet' : 'Till kunden'}</span>`;
+      return `<div class="ord" data-i="${i}"><div class="dot" style="background:${o.color}"></div><div class="t">${inf.p.name}${o.design ? ' + design' : ''}${o.sales ? ' <small>(sälj)</small>' : ''} <small>${o.price} kr</small></div><div class="steps">${steps}</div><div class="st ${inf.go ? 'go' : ''}">${inf.text}</div>${inf.prog ? '<div class="pb"><i></i></div>' : ''}</div>`;
     }).join('') : (n ? '' : '<div class="empty">Inga ordrar just nu – väntar på kunder…</div>'));
     ordersPoints = infos.map(([, inf]) => inf.point);
   }
@@ -1155,21 +1157,21 @@ const arrow = new THREE.Group();
 arrow.visible = false; scene.add(arrow);
 const mVersant = () => machines.find(m => m.key === 'versant'), mCut = () => machines.find(m => m.key === 'cut1');
 const TUT = [
-  { text: '👋 Hej och välkommen till Tisdag! Det här är du. Gå runt med <b>WASD / piltangenterna</b> eller <b>klicka på golvet</b> dit du vill gå.',
+  { text: 'Hej och välkommen till Tisdag! Det här är du. Gå runt med <b>WASD / piltangenterna</b> eller <b>klicka på golvet</b> dit du vill gå.',
     done: () => tut.moved > 2.5 },
-  { text: '🧍 En kund har kommit in genom entrén. Gå fram till <b>disken</b> och ta emot beställningen.',
+  { text: 'En kund har kommit in genom entrén. Gå fram till <b>disken</b> och ta emot beställningen.',
     target: () => tut.customer && tut.customer.counterPoint, done: () => tut.customer && tut.customer.state !== 'enter' && tut.customer.state !== 'waiting' },
-  { text: '🧾 Kunden vill ha visitkort! Visitkort trycks på vår <b>Versant 280</b>. Spring ut i maskinhallen – genom dörren i kontoret.',
+  { text: 'Kunden vill ha visitkort! Visitkort trycks på vår <b>Versant 280</b>. Spring ut i maskinhallen – genom dörren i kontoret.',
     target: () => mVersant().point, done: () => mVersant().state !== 'idle' || inv.some(i => i.step > 0) },
-  { text: '🖨️ Versant trycker visitkorten – många kort på varje ark. Vänta tills den är klar och <b>hämta trycket</b>.',
+  { text: 'Versant trycker visitkorten – många kort på varje ark. Vänta tills den är klar och <b>hämta trycket</b>.',
     target: () => mVersant().point, done: () => inv.some(i => i.step >= 1) },
-  { text: '✂️ Arken ska skäras till rätt storlek. Gå till <b>skärmaskinen</b> vid den sneda väggen.',
+  { text: 'Arken ska skäras till rätt storlek. Gå till <b>skärmaskinen</b> vid den sneda väggen.',
     target: () => mCut().point, done: () => mCut().state !== 'idle' || inv.some(isDone) },
-  { text: '✂️ Skärmaskinen jobbar. <b>Hämta de färdiga visitkorten</b> när den är klar.',
+  { text: 'Skärmaskinen jobbar. <b>Hämta de färdiga visitkorten</b> när den är klar.',
     target: () => mCut().point, done: () => inv.some(isDone) },
-  { text: '📦 Klart! Spring tillbaka till <b>disken</b> och lämna visitkorten till kunden.',
+  { text: 'Klart! Spring tillbaka till <b>disken</b> och lämna visitkorten till kunden.',
     target: () => tut.customer && tut.customer.counterPoint, done: () => tut.customer && tut.customer.state === 'leaving' },
-  { text: '🎉 Snyggt jobbat – så går det till hos oss! Tjäna pengar och <b>köp fler maskiner</b> på de streckade rutorna. Under <b>📖 Maskiner</b> kan du läsa mer om varje maskin och våra produkter.',
+  { text: 'Snyggt jobbat – så går det till hos oss! Tjäna pengar och <b>köp fler maskiner</b> på de streckade rutorna. Under <b>Maskiner</b> kan du läsa mer om varje maskin och våra produkter.',
     final: true },
 ];
 function startTutorial() {
@@ -1213,13 +1215,13 @@ function openBook(key) {
 function closeBook() { $('#book').style.display = 'none'; running = wasRunning && !paused; }
 function renderBook(key) {
   bookSel = key;
-  $('#bList').innerHTML = machines.filter(m => MSITE[m.key]).map(m => `<button data-k="${m.key}" class="${m.key === key ? 'on' : ''}"><span>${m.name}</span><small>${m.owned ? '✅' : m.info.price + ' kr'}</small></button>`).join('');
+  $('#bList').innerHTML = machines.filter(m => MSITE[m.key]).map(m => `<button data-k="${m.key}" class="${m.key === key ? 'on' : ''}"><span>${m.name}</span><small>${m.owned ? 'Köpt' : m.info.price + ' kr'}</small></button>`).join('');
   const m = machines.find(m => m.key === key), d = m.spot.def, site = MSITE[key];
   const games = Object.values(PRODUCTS).filter(p => p.steps.some(k => m.info.cats.includes(k)));
   $('#bDetail').innerHTML = `<h3>${d.name}</h3>
-    <span class="tag ${m.owned ? '' : 'no'}">${m.owned ? '✅ Finns i din maskinhall' : '🛒 Köp den i spelet för ' + m.info.price + ' kr'}</span>
+    <span class="tag ${m.owned ? '' : 'no'}">${m.owned ? 'Finns i din maskinhall' : 'Köp den i spelet för ' + m.info.price + ' kr'}</span>
     <p>${d.desc}</p>
-    <h4>Det här gör den i spelet</h4><div class="chips">${games.map(p => `<span>${p.icon} ${p.name}</span>`).join('')}</div>
+    <h4>Det här gör den i spelet</h4><div class="chips">${games.map(p => `<span>${p.name}</span>`).join('')}</div>
     <h4>Våra produkter som görs här</h4><div class="chips">${site.links.map(linkHtml).join('')}</div>
     <a class="more" href="maskiner.html#${site.model}" target="_blank" rel="noopener">Se maskinen i 3D ↗</a>`;
 }
@@ -1230,9 +1232,9 @@ $('#book').addEventListener('click', e => { if (e.target.id === 'book') closeBoo
 
 // ================== UI ==================
 function updateHud() {
-  $('#money').textContent = `💰 ${save.money} kr`;
-  $('#stats').innerHTML = `😊 ${save.served} &nbsp; ⭐ ${save.served ? save.stars.toFixed(1) : '–'} &nbsp; 🎒 ${inv.length}/${cap()}` +
-    (save.unbilled.length ? ` &nbsp; 🧾 ${save.unbilled.length}` : '') + (strike ? ' &nbsp; 😠 Strejk' : '');
+  $('#money').textContent = `${save.money} kr`;
+  $('#stats').innerHTML = [`Kunder ${save.served}`, `Betyg ${save.served ? save.stars.toFixed(1).replace('.', ',') : '–'}`, `Bär ${inv.length}/${cap()}`]
+    .concat(save.unbilled.length ? [`Fakturor ${save.unbilled.length}`] : [], strike ? ['<b style="color:#b91c1c">Strejk</b>'] : []).join(' · ');
   if ($('#shop').classList.contains('open')) renderShop();
   if ($('#staff').classList.contains('open') && typeof workers !== 'undefined') renderStaff();
 }
@@ -1245,7 +1247,7 @@ function renderShop() {
   for (const [key, u] of Object.entries(UPGRADES)) {
     const lvl = save.up[key], max = u.costs.length, cost = u.costs[lvl];
     const row = document.createElement('div'); row.className = 'up';
-    row.innerHTML = `<div class="ic">${u.icon}</div><div class="tx"><b>${u.name}</b>${u.desc}<br><small>Nivå ${lvl}/${max}</small></div>`;
+    row.innerHTML = `<div class="tx"><b>${u.name}</b>${u.desc}<br><small>Nivå ${lvl}/${max}</small></div>`;
     const b = document.createElement('button');
     if (lvl >= max) { b.textContent = 'Max'; b.disabled = true; }
     else { b.textContent = `${cost} kr`; b.disabled = save.money < cost; b.onclick = () => buyUpgrade(key); }
@@ -1255,7 +1257,7 @@ function renderShop() {
 function buyUpgrade(key) {
   const u = UPGRADES[key], cost = u.costs[save.up[key]];
   if (cost == null || save.money < cost) return;
-  save.up[key]++; addMoney(-cost); toast(`${u.icon} ${u.name} köpt!`);
+  save.up[key]++; addMoney(-cost); toast(`${u.name} köpt!`);
 }
 $('#shopBtn').onclick = () => { $('#staff').classList.remove('open'); $('#shop').classList.toggle('open'); renderShop(); };
 $('#staffBtn').onclick = () => { $('#shop').classList.remove('open'); $('#staff').classList.toggle('open'); renderStaff(); };
@@ -1267,7 +1269,7 @@ function renderStaff() {
     const on = !!save.staff[k];
     const note = d.dept === 'wide' && !has.wide ? '<br><i>Du har inga storformatsmaskiner än.</i>' : '';
     const btn = on ? `<button class="quit" data-fire="${k}">Säg upp</button>` : `<button data-hire="${k}" ${save.money < d.hire ? 'disabled' : ''}>${d.hire} kr</button>`;
-    return `<div class="st-row ${on ? 'hired' : ''}"><div class="av" style="background:${d.shirt}">${d.icon}</div><div class="tx"><b>${d.name}</b> <span class="role">· ${d.role}</span><br>${d.desc}${note}<span class="cost">Lön: ${d.wage} kr/min</span></div>${btn}</div>`;
+    return `<div class="st-row ${on ? 'hired' : ''}"><div class="av" style="background:${d.shirt}">${d.name[0]}</div><div class="tx"><b>${d.name}</b> <span class="role">· ${d.role}</span><br>${d.desc}${note}<span class="cost">Lön: ${d.wage} kr/min</span></div>${btn}</div>`;
   }).join('');
   updateStaffClock(true);
 }
@@ -1277,7 +1279,7 @@ function updateStaffClock(force) {
   if (!force && sig === staffClockSig) return; staffClockSig = sig;
   const el = $('#staffSum');
   el.className = 'sum' + (strike ? ' strike' : '');
-  el.innerHTML = !sum ? 'Inga anställda än – du gör allt själv!' : strike ? `😠 Strejk! Lönerna (${sum} kr) betalas så fort du har råd.` : `💸 Löner: ${sum} kr/min · nästa utbetalning om ${Math.max(0, Math.ceil(payT))} s`;
+  el.innerHTML = !sum ? 'Inga anställda än – du gör allt själv!' : strike ? `Strejk! Lönerna (${sum} kr) betalas så fort du har råd.` : `Löner: ${sum} kr/min · nästa utbetalning om ${Math.max(0, Math.ceil(payT))} s`;
 }
 $('#staffList').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || b.disabled) return;
@@ -1292,10 +1294,13 @@ $('#play').onclick = () => {
 };
 $('#replayGuide').onclick = e => { e.preventDefault(); save.tutorialDone = false; $('#play').click(); };
 let paused = false;
+const PAUSE_SVG = '<svg class="ic" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+const PLAY_SVG = '<svg class="ic" viewBox="0 0 24 24"><path d="M7 5v14l12-7z"/></svg>';
+$('#pauseBtn').innerHTML = PAUSE_SVG;
 $('#pauseBtn').onclick = () => {
   if ($('#start').style.display !== 'none') return;
   paused = !paused; running = !paused;
-  $('#pauseBtn').textContent = paused ? '▶' : '⏸'; $('#paused').style.display = paused ? '' : 'none';
+  $('#pauseBtn').innerHTML = paused ? PLAY_SVG : PAUSE_SVG; $('#paused').style.display = paused ? '' : 'none';
 };
 updateHud();
 
