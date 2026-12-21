@@ -86,6 +86,39 @@
   #book { position:fixed; inset:0; background:#2a2f3acc; display:flex; align-items:center; justify-content:center; padding:12px; z-index:9; }
   #book .bcard { position:relative; background:var(--paper); border:4px solid var(--ink); border-radius:20px; padding:18px; width:min(820px, 100%); max-height:calc(100% - 24px); overflow:auto; box-shadow:0 6px 0 rgba(0,0,0,.35); }
   #book h2 { margin:0 0 4px; }
+  #book .tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; border-bottom:3px solid var(--ink); padding-bottom:10px; }
+  #book .tabs button { font-family:inherit; font-weight:800; font-size:14px; border:3px solid var(--ink); border-radius:10px; background:#fff; padding:6px 12px; cursor:pointer; color:var(--ink); }
+  #book .tabs button.on { background:#fde68a; }
+  #book .tab { display:none; } #book .tab.open { display:block; }
+  #book .note { font-size:12px; margin-top:8px; color:#6b7280; }
+  #bDetail .buyM { font-family:inherit; font-weight:800; border:3px solid var(--ink); border-radius:10px; background:#fde68a; padding:6px 12px; cursor:pointer; color:var(--ink); margin-left:8px; }
+  #bDetail .buyM:disabled { background:#e5e7eb; color:#9ca3af; border-color:#9ca3af; cursor:default; }
+  #pGrid { display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:12px; }
+  .pcard { border:3px solid var(--ink); border-radius:14px; background:#fff; overflow:hidden; font-size:13px; line-height:1.4; }
+  .pcard .art { background:#efe9df; border-bottom:3px solid var(--ink); }
+  .pcard .art svg { display:block; width:100%; height:auto; }
+  .pcard .tx { padding:8px 10px 10px; }
+  .pcard b { font-size:15px; display:block; }
+  .pcard .meta { color:#6b7280; font-weight:700; font-size:12px; margin-top:4px; }
+  .pcard.locked .art { filter:grayscale(1); opacity:.6; }
+  .pcard a { color:#2563eb; font-weight:700; }
+  .chip.buy { background:#fde68a; }
+  #show { position:fixed; right:12px; bottom:76px; width:min(260px, calc(100% - 24px)); background:var(--paper); border:3px solid var(--ink); border-radius:16px; overflow:hidden; box-shadow:0 4px 0 rgba(0,0,0,.3); z-index:4; animation: slidein .35s ease-out; font-size:13px; line-height:1.35; cursor:pointer; }
+  #show .art { background:#efe9df; border-bottom:3px solid var(--ink); }
+  #show .art svg { display:block; width:100%; height:auto; }
+  #show .tx { padding:8px 10px 10px; }
+  #show .tx small { display:block; color:#6b7280; font-weight:700; }
+  #show .tx b { font-size:15px; }
+  #show a { color:#2563eb; font-weight:700; }
+  #show .x { position:absolute; top:4px; right:8px; font-weight:900; }
+  #info .art { margin:6px 0 2px; border:2px solid var(--ink); border-radius:10px; overflow:hidden; background:#efe9df; }
+  #info .art svg { display:block; width:100%; height:auto; }
+  #joy { display:none; position:fixed; left:18px; bottom:56px; width:120px; height:120px; border-radius:50%; background:#ffffff40; border:3px solid #2b211880; z-index:3; touch-action:none; }
+  #joy .knob { position:absolute; left:50%; top:50%; width:52px; height:52px; margin:-26px 0 0 -26px; border-radius:50%; background:var(--paper); border:3px solid var(--ink); box-shadow:0 3px 0 rgba(0,0,0,.3); }
+  body.touch #joy { display:block; }
+  body.touch #hint { left:auto; right:12px; transform:none; max-width:calc(100% - 170px); text-align:right; }
+  body.touch #info, body.touch #tablePanel, body.touch #guide, body.touch #show { bottom:186px; }
+  body.touch #show { width:min(220px, calc(100% - 24px)); }
   #book .bintro { margin:0 0 12px; font-size:14px; color:#4b4038; }
   #bookClose { position:absolute; top:10px; right:12px; border:none; background:none; font-size:20px; cursor:pointer; color:var(--ink); }
   #book .bwrap { display:grid; grid-template-columns: 220px 1fr; gap:14px; }
@@ -110,17 +143,11 @@
   @keyframes slidein { from { transform:translateY(20px); opacity:0; } to { transform:none; opacity:1; } }
   #paused { position:fixed; inset:0; background:#2a2f3a88; display:flex; align-items:center; justify-content:center; z-index:8; pointer-events:none; }
   #paused .card { background:var(--paper); border:4px solid var(--ink); border-radius:20px; padding:18px 28px; font-size:26px; font-weight:900; text-align:center; }
-  #shop { position:fixed; top:70px; right:12px; width:min(340px, calc(100% - 24px)); max-height:calc(100% - 150px); overflow:auto; background:var(--paper); border:3px solid var(--ink); border-radius:16px; padding:12px; box-shadow:0 4px 0 rgba(0,0,0,.3); display:none; z-index:5; }
-  #shop.open { display:block; }
-  #shop h3 { margin:0 0 8px; }
   .up { display:flex; gap:10px; align-items:center; padding:8px 0; border-top:2px dashed #0002; }
   .up .tx { flex:1; font-size:13px; }
   .up .tx b { font-size:15px; display:block; }
   .up button { font-family:inherit; font-weight:800; border:3px solid var(--ink); border-radius:10px; background:#fde68a; padding:6px 10px; cursor:pointer; color:var(--ink); }
   .up button:disabled { background:#e5e7eb; color:#9ca3af; border-color:#9ca3af; cursor:default; }
-  #staff { position:fixed; top:70px; right:12px; width:min(380px, calc(100% - 24px)); max-height:calc(100% - 150px); overflow:auto; background:var(--paper); border:3px solid var(--ink); border-radius:16px; padding:12px; box-shadow:0 4px 0 rgba(0,0,0,.3); display:none; z-index:5; }
-  #staff.open { display:block; }
-  #staff h3 { margin:0 0 4px; }
   #staff .sum { font-size:13px; font-weight:700; padding:6px 8px; border-radius:8px; background:#f1f1ee; margin-bottom:4px; }
   #staff .sum.strike { background:#fee2e2; color:#991b1b; }
   .st-row { display:flex; gap:10px; align-items:center; padding:8px 0; border-top:2px dashed #0002; }
@@ -174,6 +201,83 @@
   /* faktura */
   .invoice { width:290px; margin:0 auto 12px; background:#fff; border:3px solid var(--ink); border-radius:6px; padding:10px 14px; text-align:left; font-size:13px; }
   .invoice .row { display:flex; justify-content:space-between; border-bottom:1px solid #e5e7eb; padding:3px 0; }
+  #mini .mbtn.sm { font-size:15px; padding:8px 12px; }
+  #mini .grow { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; }
+  /* papper */
+  .drawers { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .drawer { font-family:inherit; font-weight:800; font-size:14px; padding:18px 8px 12px; border:3px solid var(--ink); border-radius:10px; background:#e9dfcf; cursor:pointer; color:var(--ink); position:relative; }
+  .drawer .lip { position:absolute; left:35%; right:35%; top:6px; height:6px; border-radius:3px; background:var(--ink); }
+  .feed { position:relative; width:300px; height:170px; margin:0 auto; }
+  .feed .tray { position:absolute; right:10px; top:14px; width:130px; height:70px; border:3px dashed #9ca3af; border-radius:8px; display:flex; align-items:flex-end; justify-content:center; font-size:12px; font-weight:700; color:#6b7280; padding-bottom:4px; }
+  .feed .ream { position:absolute; width:120px; height:56px; background:#fff; border:3px solid var(--ink); border-radius:4px; box-shadow:0 4px 0 #d6d3cc, 0 8px 0 #c9c4b8; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13px; cursor:grab; touch-action:none; }
+  .feed .ream.in { outline:3px solid #16a34a; }
+  /* register */
+  .reg { position:relative; width:280px; height:170px; margin:0 auto; background:#fff; border:3px solid var(--ink); border-radius:8px; overflow:hidden; touch-action:none; }
+  .reg .cross { position:absolute; width:40px; height:40px; margin:0; }
+  .reg .cross::before, .reg .cross::after { content:''; position:absolute; background:currentColor; }
+  .reg .cross::before { left:19px; top:0; width:3px; height:40px; } .reg .cross::after { top:19px; left:0; height:3px; width:40px; }
+  .reg .cross.c { color:#00aeef; } .reg .cross.c { border:3px solid #00aeef; border-radius:50%; box-sizing:border-box; }
+  .reg .cross.m { color:#ec008c; cursor:grab; touch-action:none; mix-blend-mode:multiply; }
+  .reg .cross.m.near { color:#16a34a; }
+  .reg .loupe { position:absolute; right:6px; bottom:4px; font-size:11px; color:#9ca3af; font-weight:700; }
+  .reg.ok { border-color:#16a34a; }
+  /* mått */
+  .gauge { position:relative; width:300px; height:60px; margin:0 auto 6px; background:#f1f1ee; border:3px solid var(--ink); border-radius:8px; touch-action:none; cursor:pointer; }
+  .gauge .ruler i { position:absolute; bottom:0; width:2px; height:10px; background:#6b7280; font-style:normal; font-size:10px; font-weight:700; }
+  .gauge .ruler i.big { height:18px; background:var(--ink); }
+  .gauge .ruler i.big { text-indent:4px; line-height:0; }
+  .gauge .stop { position:absolute; top:4px; width:10px; margin-left:-5px; height:34px; background:#ef4444; border:2px solid var(--ink); border-radius:3px; }
+  .gval { font-size:22px; font-weight:900; margin-bottom:8px; } .gval.ok { color:#16a34a; }
+  /* plagg */
+  .garment { position:relative; width:240px; height:190px; margin:0 auto 6px; touch-action:none; }
+  .garment svg { position:absolute; inset:0; width:100%; height:100%; }
+  .ptarget { position:absolute; width:56px; height:40px; border:3px dashed #9ca3af; border-radius:6px; }
+  .transfer { position:absolute; width:56px; height:40px; border:3px solid var(--ink); border-radius:6px; color:#fff; font-weight:900; font-size:11px; display:flex; align-items:center; justify-content:center; cursor:grab; touch-action:none; }
+  /* munstycken */
+  .nozzle { width:300px; margin:0 auto; background:#fff; border:3px solid var(--ink); border-radius:8px; padding:8px; }
+  .nozzle .nrow { display:flex; gap:6px; justify-content:center; height:34px; }
+  .nozzle i { position:relative; width:14px; height:14px; cursor:pointer; }
+  .nozzle i::before { content:''; position:absolute; left:5px; top:0; width:4px; height:14px; background:var(--c); }
+  .nozzle i.gap::before { background:transparent; }
+  .nozzle i.fixed::before { background:var(--c); box-shadow:0 0 0 2px #16a34a; }
+  /* matning */
+  .feedbox { position:relative; width:280px; height:150px; margin:0 auto 10px; background:#2f3440; border:3px solid var(--ink); border-radius:8px; overflow:hidden; touch-action:none; cursor:ew-resize; }
+  .feedbox .guide { position:absolute; top:0; bottom:0; width:3px; background:#4ade80; }
+  .feedbox .guide.l { left:72px; } .feedbox .guide.r { right:72px; }
+  .feedbox .media { position:absolute; left:75px; right:75px; top:0; bottom:0; background:repeating-linear-gradient(0deg,#fff 0 18px,#f1f5f9 18px 36px); border-left:3px solid #ef4444; border-right:3px solid #ef4444; }
+  .feedbox .media.ok { border-color:#16a34a; }
+  /* planbord */
+  .bed { position:relative; width:280px; height:170px; margin:0 auto; background:#d1d5db; border:3px solid var(--ink); border-radius:8px; background-image:radial-gradient(#9ca3af 1.5px, transparent 1.5px); background-size:14px 14px; touch-action:none; }
+  .bed .stops { position:absolute; left:8px; top:8px; width:120px; height:80px; border-left:6px solid #f97316; border-top:6px solid #f97316; }
+  .bed .board { position:absolute; width:110px; height:70px; border:3px solid var(--ink); border-radius:3px; color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; cursor:grab; touch-action:none; box-shadow:0 3px 0 rgba(0,0,0,.3); }
+  .bed.ok .board { outline:3px solid #16a34a; }
+  .vac { position:relative; display:grid; grid-template-columns:repeat(6, 1fr); gap:4px; width:288px; height:180px; margin:0 auto; padding:4px; background:#9ca3af; border:3px solid var(--ink); border-radius:8px; touch-action:none; }
+  .vac i { background:#d1d5db; border-radius:4px; cursor:pointer; position:relative; z-index:2; }
+  .vac i.on { background:#4ade80aa; }
+  .vac .vboard { position:absolute; margin:4px; background:var(--c); opacity:.55; border:3px dashed var(--ink); border-radius:4px; pointer-events:none; z-index:1; box-sizing:border-box; }
+  /* kontur */
+  .trace { width:300px; margin:0 auto; background:#fff; border:3px solid var(--ink); border-radius:8px; touch-action:none; }
+  .trace svg { display:block; width:100%; touch-action:none; }
+  .trace .guide { fill:none; stroke:#cbd5e1; stroke-width:10; stroke-dasharray:2 8; stroke-linecap:round; stroke-linejoin:round; }
+  .trace .done { fill:none; stroke:#16a34a; stroke-width:6; stroke-linecap:round; stroke-linejoin:round; }
+  .trace .start { fill:#16a34a; } .trace .end { fill:#ef4444; }
+  .weed { display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; width:280px; margin:0 auto; touch-action:none; }
+  .weed i { height:54px; border-radius:6px; border:3px solid var(--ink); font-style:normal; font-weight:900; font-size:26px; display:flex; align-items:center; justify-content:center; cursor:pointer; background:#fff; }
+  .weed i.w { background:repeating-linear-gradient(45deg,#9ca3af 0 6px,#b8bec7 6px 12px); }
+  .weed i.gone { visibility:hidden; }
+  .marks { position:relative; width:260px; height:184px; margin:0 auto; background:#fff; border:3px solid var(--ink); border-radius:6px; touch-action:none; }
+  .marks .lbl { position:absolute; width:48px; height:48px; border-radius:50%; opacity:.8; }
+  .marks b { position:absolute; width:26px; height:26px; background:#111; color:#fff; font-size:14px; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+  .marks b.ok { background:#16a34a; }
+  /* korrektur */
+  .proof { width:300px; margin:0 auto; background:#fff; border:3px solid var(--ink); border-radius:6px; padding:10px 12px; text-align:left; font-size:15px; line-height:1.7; }
+  .proof .big { font-size:19px; font-weight:900; }
+  .proof span { cursor:pointer; border-radius:4px; padding:0 2px; }
+  .proof span:hover { background:#fde68a; }
+  .proof span.fixed { background:#bbf7d0; }
+  .swatches .want { width:100%; font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center; gap:8px; }
+  .swatches .want span { display:inline-block; width:22px; height:22px; border-radius:6px; border:2px solid var(--ink); }
+  .swatches { flex-wrap:wrap; }
   .invoice canvas { display:block; width:100%; height:70px; margin-top:8px; border-bottom:3px solid var(--ink); background:repeating-linear-gradient(90deg,#fff 0 12px,#fafaf7 12px 24px); touch-action:none; cursor:crosshair; }
   #reset { margin-top:10px; font-size:12px; background:none; border:none; text-decoration:underline; cursor:pointer; color:#6b7280; font-family:inherit; }
   #tablePanel { position:fixed; bottom:76px; left:50%; transform:translateX(-50%); width:min(440px, calc(100% - 24px)); background:var(--paper); border:3px solid var(--ink); border-radius:16px; padding:10px 12px; box-shadow:0 4px 0 rgba(0,0,0,.3); font-size:14px; }
@@ -189,9 +293,11 @@
   #start .links { font-size:12px; margin-top:10px; text-align:center; }
   #start .links a { color:#6b7280; margin:0 6px; }
 </style>
-<script src="models.js?v=7"></script>
-<script src="lokal.js?v=7"></script>
-<script src="assets/logo.js?v=7"></script>
+<script src="models.js?v=8"></script>
+<script src="lokal.js?v=8"></script>
+<script src="assets/logo.js?v=8"></script>
+<script src="produkter.js?v=8"></script>
+<script src="minispel.js?v=8"></script>
 <script type="importmap">{ "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
@@ -206,29 +312,25 @@
     <div class="chip" id="stats"></div>
   </div>
   <div class="right">
-    <div class="zoom"><button class="chip" id="bookBtn" title="Maskiner"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg><span class="lt">Maskiner</span></button><button class="chip" id="staffBtn" title="Personal"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.2 5 2.6 5 5.8"/></svg><span class="lt">Personal</span></button><button class="chip" id="shopBtn" title="Uppgraderingar"><svg class="ic" viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 11h10.6L20.5 7H7"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><span class="lt">Uppgraderingar</span></button></div>
+    <div class="zoom"><button class="chip buy" id="menuBtn" title="Köp & uppgradera"><svg class="ic" viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 11h10.6L20.5 7H7"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><span class="lt">Köp &amp; uppgradera</span></button></div>
     <div class="zoom"><button class="chip" id="pauseBtn" title="Pausa"></button><button class="chip" id="zoomIn">＋</button><button class="chip" id="zoomOut">－</button></div>
   </div>
-</div>
-<div id="shop">
-  <h3>Uppgraderingar</h3>
-  <div id="upList"></div>
-  <div style="font-size:12px;margin-top:8px;color:#6b7280">Nya maskiner köper du genom att ställa dig på de streckade rutorna i maskinhallen.</div>
-  <button id="reset">Börja om från noll</button>
-</div>
-<div id="staff">
-  <h3>Personal</h3>
-  <div id="staffSum"></div>
-  <div id="staffList"></div>
-  <div style="font-size:12px;margin-top:8px;color:#6b7280">Lönen dras varje minut. Räcker inte pengarna strejkar personalen tills de fått betalt.</div>
 </div>
 <div id="tablePanel" style="display:none"></div>
 <div id="mini"><div class="mcard"><button id="miniClose" aria-label="Stäng">✕</button><h3 id="miniTitle"></h3><p class="mtext" id="miniText"></p><div id="miniArea"></div></div></div>
 <div class="chip" id="hint">…</div>
 <div id="toast"></div>
+<div id="show" style="display:none"></div>
+<div id="joy"><div class="knob"></div></div>
 <div id="orders"><div class="ohead" id="oHead">Ordrar <span id="oCount"></span><span class="tog">▾</span></div><div id="oList"></div></div>
 <div id="guide" style="display:none"><div class="gstep" id="gStep"></div><div id="gText"></div><div class="gbtns"><button id="gSkip">Hoppa över guiden</button><button id="gNext" style="display:none">Kör!</button></div></div>
-<div id="book" style="display:none"><div class="bcard"><button id="bookClose" aria-label="Stäng">✕</button><h2>Maskinboken</h2><p class="bintro">Det här är maskinerna i vår maskinhall – vad de gör och vilka av våra produkter som tillverkas på dem.</p><div class="bwrap"><div id="bList"></div><div id="bDetail"></div></div></div></div>
+<div id="book" style="display:none"><div class="bcard"><button id="bookClose" aria-label="Stäng">✕</button><h2>Köp &amp; uppgradera</h2><p class="bintro">Spelet står still medan du är här – ta det lugnt.</p>
+  <div class="tabs"><button data-tab="up">Uppgraderingar</button><button data-tab="staff">Personal</button><button data-tab="mach">Maskiner</button><button data-tab="prod">Produkter</button></div>
+  <div class="tab" id="shop" data-tab="up"><div id="upList"></div><button id="reset">Börja om från noll</button></div>
+  <div class="tab" id="staff" data-tab="staff"><div id="staffSum"></div><div id="staffList"></div><div class="note">Lönen dras varje minut. Räcker inte pengarna strejkar personalen tills de fått betalt.</div></div>
+  <div class="tab" id="mach" data-tab="mach"><div class="note" style="margin:0 0 10px">Det här är maskinerna i vår maskinhall – vad de gör och vilka av våra produkter som tillverkas på dem. Du kan köpa här eller genom att ställa dig på den streckade rutan.</div><div class="bwrap"><div id="bList"></div><div id="bDetail"></div></div></div>
+  <div class="tab" id="prod" data-tab="prod"><div class="note" style="margin:0 0 10px">Allt vi gör på Tisdag – med exempel på hur det kan se ut.</div><div id="pGrid"></div></div>
+</div></div>
 <div id="info" class="card" style="display:none"><button id="infoClose" aria-label="Stäng">✕</button><div id="infoBody"></div></div>
 <div id="paused" style="display:none"><div class="card">Pausat<br><small>Tryck på spela-knappen för att fortsätta</small></div></div>
 <div id="start">
@@ -240,7 +342,7 @@
       <li>Spring till rätt <b>maskin</b> i maskinhallen. Vissa jobb behöver flera steg, t.ex. tryck och sedan <b>skärmaskin</b>.</li>
       <li>Hämta det färdiga och <b>lämna till kunden</b>.</li>
       <li>Köp fler maskiner på de streckade rutorna. Du kan bära flera saker samtidigt!</li>
-      <li>Anställ <b>personal</b> under Personal – de designar, trycker, säljer och fakturerar. Men de vill ha lön varje minut!</li>
+      <li>Under <b>Köp &amp; uppgradera</b> anställer du personal, köper maskiner och uppgraderar – spelet pausas medan du är där. Personalen designar, trycker, säljer och fakturerar. Men de vill ha lön varje minut!</li>
     </ol>
     <div style="font-size:14px;color:#555"><b>Tryck</b> eller klicka där du vill gå – figuren hittar vägen själv. Tryck på en maskin eller kund för att gå dit. Zooma med två fingrar, scrollhjulet eller ＋/－. På dator funkar även WASD.</div>
     <button class="chip" id="play">Spela</button>
@@ -406,7 +508,7 @@ function resize() {
 }
 addEventListener('resize', resize); resize();
 const setZoom = z => { zoomH = clamp(z, 4.5, 15); resize(); };
-addEventListener('wheel', e => { if (e.target.closest && e.target.closest('#shop, #staff, #orders')) return; setZoom(zoomH * (1 + e.deltaY * 0.001)); }, { passive: true });
+addEventListener('wheel', e => { if (e.target.closest && e.target.closest('#book, #orders')) return; setZoom(zoomH * (1 + e.deltaY * 0.001)); }, { passive: true });
 $('#zoomIn').onclick = () => setZoom(zoomH * 0.8);
 $('#zoomOut').onclick = () => setZoom(zoomH * 1.25);
 
@@ -603,7 +705,7 @@ class Machine {
     solids.push(this.col); pushOut(player.position, PLAYER_R); buildNav();
     const fresh = availableProducts().filter(k => !before.includes(k)).map(k => PRODUCTS[k].name);
     toast(`${this.name} köpt!`);
-    showInfo(`<b>${this.spot.def.name}</b>${this.spot.def.desc}` + (fresh.length ? `<small>Nya jobb: ${fresh.join(', ')}</small>` : '') + `<small>Läs mer i Maskinboken</small>`);
+    showInfo(`<b>${this.spot.def.name}</b>${this.spot.def.desc}` + (fresh.length ? `<small>Nya jobb: ${fresh.join(', ')}</small>` : '') + `<small>Läs mer under Köp &amp; uppgradera → Maskiner</small>`);
     floatText('Köpt!', this.col.x, this.col.top + 0.8, this.col.z);
   }
   setHtml(h, cls) {
@@ -663,7 +765,7 @@ function freeColor() { const used = [...orders.map(o => o.color), ...customers.m
 function makeOrder(product, { customer = null, sales = false, design = null, color } = {}) {
   const p = PRODUCTS[product];
   if (design === null) design = save.served >= 3 && Math.random() < p.design;
-  return { id: ++orderSeq, product, customer, sales, design, color: color || freeColor(),
+  return { id: ++orderSeq, product, customer, sales, design, color: color || freeColor(), brand: pick(TisdagArt.BRANDS),
     steps: design ? ['design', ...p.steps] : [...p.steps],
     price: Math.round((p.price + (design ? DESIGN_PRICE : 0)) * (sales ? SALES_MULT : 1) / 10) * 10 };
 }
@@ -813,6 +915,16 @@ const near = (pt, r = 1.1) => Math.hypot(player.position.x - pt.x, player.positi
 const PACK = L.packPoint;
 const packLabel = makeLabel('mlabel'); packLabel.textContent = 'Packbord – säljordrar';
 // lämna en färdig order till kunden vid disken (du eller personalen)
+// visa hur jobbet blev – så man ser vad vi faktiskt gör
+let showT = null;
+function showcase(o) {
+  if (!window.TisdagArt) return;
+  const p = PRODUCTS[o.product], lk = PRODUCT_LINK[o.product], el = $('#show');
+  el.innerHTML = `<span class="x">✕</span><div class="art">${TisdagArt.svg(o.product, { brand: o.brand, color: o.color })}</div><div class="tx"><small>Levererat till ${o.brand ? o.brand.name : 'kunden'}</small><b>${p.name}</b>${lk ? `<br>${linkHtml(lk)} på tisdag.se` : ''}</div>`;
+  el.style.display = 'none'; void el.offsetWidth; el.style.display = '';
+  clearTimeout(showT); showT = setTimeout(() => { el.style.display = 'none'; }, 6000);
+}
+$('#show').addEventListener('click', e => { if (!e.target.closest('a')) { clearTimeout(showT); $('#show').style.display = 'none'; } });
 function deliverToCustomer(c, it) {
   const o = it.order, f = clamp(c.patience / c.patienceMax, 0, 1);
   const tip = Math.round(o.price * 0.5 * f), stars = f > 0.6 ? 5 : f > 0.3 ? 4 : f > 0 ? 3 : 2;
@@ -855,7 +967,6 @@ function updateEco(dt) {
 
 // ================== MINISPEL ==================
 // Små uppgifter vid stationerna. Klarar man uppgiften går maskinen dubbelt så fort. Personalen gör dem automatiskt.
-const MINI_KIND = { versant: 'press', iridesse: 'press', cut1: 'cut', cut2: 'cut', press: 'heat' };
 const MINI_FAST = 0.5;
 const Mini = {
   open: false, cleanup: null, snooze: null,
@@ -883,138 +994,15 @@ const Mini = {
 };
 $('#miniClose').onclick = () => Mini.close(false);
 addEventListener('keydown', e => { if (e.code === 'Escape' && Mini.open) Mini.close(false); });
-// dra med pekaren inuti ett element – ger position 0..1 i x och y
-function dragIn(el, fn, end) {
-  const at = e => { const r = el.getBoundingClientRect(); fn(clamp((e.clientX - r.left) / r.width, 0, 1), clamp((e.clientY - r.top) / r.height, 0, 1), e); };
-  const down = e => { e.preventDefault(); el.setPointerCapture(e.pointerId); el._drag = true; at(e); };
-  const move = e => { if (el._drag) at(e); };
-  const up = e => { if (!el._drag) return; el._drag = false; if (end) end(e); };
-  el.addEventListener('pointerdown', down); el.addEventListener('pointermove', move);
-  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
-}
-const MINIGAMES = {
-  press: {
-    title: 'Färgkalibrering', text: 'Dra varje färg till den streckade rutan.',
-    build(area, ctx, win) {
-      const chans = [['C', '#00aeef'], ['M', '#ec008c'], ['Y', '#ffd200'], ['K', '#2b2118']];
-      const wrap = document.createElement('div'); wrap.className = 'cmyk'; area.appendChild(wrap);
-      const st = chans.map(([n, col]) => {
-        const target = rand(0.15, 0.85); let v = target > 0.5 ? rand(0.02, 0.3) : rand(0.7, 0.98);
-        const box = document.createElement('div');
-        box.innerHTML = `<div class="trk"><div class="band" style="top:calc(${target * 100}% - 13px)"></div><div class="knob" style="background:${col}"></div></div><div class="lab">${n}</div>`;
-        wrap.appendChild(box);
-        const trk = box.querySelector('.trk'), knob = box.querySelector('.knob'), o = { target, v, knob };
-        const draw = () => { knob.style.top = (o.v * 100) + '%'; knob.classList.toggle('in', Math.abs(o.v - target) < 0.06); };
-        draw();
-        dragIn(trk, (x, y) => { o.v = y; draw(); }, () => { if (st.every(q => Math.abs(q.v - q.target) < 0.06)) win(); });
-        return o;
-      });
-    },
-  },
-  cut: {
-    title: 'Skär rakt', text: 'Tryck på Skär! när kniven är på den blå linjen. Tre snitt.',
-    build(area, ctx, win, fail) {
-      area.innerHTML = `<div class="sheet"></div><button class="mbtn">Skär!</button>`;
-      const sheet = area.querySelector('.sheet'), H = 200;
-      const ys = [0.25, 0.5, 0.75].map(f => Math.round(f * H + rand(-14, 14)));
-      const lines = ys.map(y => { const l = document.createElement('div'); l.className = 'cl'; l.style.top = y + 'px'; sheet.appendChild(l); return l; });
-      const blade = document.createElement('div'); blade.className = 'blade'; sheet.appendChild(blade);
-      let i = 0, pos = 10, dir = 1, speed = 135, raf, last = performance.now(), done = false;
-      lines[0].classList.add('now');
-      const tick = now => {
-        const dt = Math.min(0.05, (now - last) / 1000); last = now;
-        pos += dir * speed * dt; if (pos > H - 6) { pos = H - 6; dir = -1; } if (pos < 6) { pos = 6; dir = 1; }
-        blade.style.top = pos + 'px'; raf = requestAnimationFrame(tick);
-      };
-      raf = requestAnimationFrame(tick);
-      const chop = e => {
-        e.preventDefault(); if (done) return;
-        if (Math.abs(pos - ys[i]) <= 14) {
-          lines[i].classList.remove('now'); lines[i].classList.add('cut'); i++; speed += 30;
-          if (i >= ys.length) { done = true; cancelAnimationFrame(raf); win(); } else { lines[i].classList.add('now'); Mini.say(`Snyggt! ${ys.length - i} snitt kvar.`); }
-        } else fail('Snett! Vänta tills kniven är på linjen.');
-      };
-      area.querySelector('.mbtn').addEventListener('pointerdown', chop);
-      sheet.addEventListener('pointerdown', chop);
-      return () => cancelAnimationFrame(raf);
-    },
-  },
-  heat: {
-    title: 'Pressa lagom', text: 'Håll inne knappen och släpp när värmen är i det gröna fältet.',
-    build(area, ctx, win, fail) {
-      const z0 = rand(0.5, 0.72), z1 = z0 + 0.16;
-      area.innerHTML = `<div class="heat"><div class="zone" style="left:${z0 * 100}%;width:${(z1 - z0) * 100}%"></div><div class="fill"></div></div><button class="mbtn">Håll inne</button>`;
-      const fill = area.querySelector('.fill'), btn = area.querySelector('.mbtn');
-      let v = 0, holding = false, raf, last = performance.now(), done = false;
-      const tick = now => {
-        const dt = Math.min(0.05, (now - last) / 1000); last = now;
-        if (holding) { v += dt * 0.55; if (v >= 1) { holding = false; btn.classList.remove('down'); v = 0; fail('Bränt! Släpp tidigare.'); } }
-        fill.style.width = (v * 100) + '%'; raf = requestAnimationFrame(tick);
-      };
-      raf = requestAnimationFrame(tick);
-      btn.addEventListener('pointerdown', e => { e.preventDefault(); if (done) return; btn.setPointerCapture(e.pointerId); holding = true; v = 0; btn.classList.add('down'); Mini.say('Värmer…'); });
-      const release = () => {
-        if (!holding) return; holding = false; btn.classList.remove('down');
-        if (v >= z0 && v <= z1) { done = true; win(); } else { fail(v < z0 ? 'För kort – trycket fastnar inte.' : 'För länge!'); v = 0; }
-      };
-      btn.addEventListener('pointerup', release); btn.addEventListener('pointercancel', release);
-      return () => cancelAnimationFrame(raf);
-    },
-  },
-  design: {
-    title: 'Placera loggan', text: 'Dra loggan till den streckade rutan på trycket.',
-    build(area, ctx, win, fail) {
-      const color = ctx.order.color;
-      area.innerHTML = `<div class="dcanvas"><div class="dcard"></div><div class="dtarget"></div><div class="dlogo">LOGGA</div></div><div class="swatches" style="display:none"></div>`;
-      const cv = area.querySelector('.dcanvas'), tg = area.querySelector('.dtarget'), logo = area.querySelector('.dlogo'), sw = area.querySelector('.swatches');
-      const tx = 20 + rand(14, 260 - 84 - 14), ty = 8 + rand(12, 130 - 44 - 12);
-      tg.style.left = tx + 'px'; tg.style.top = ty + 'px';
-      let lx = 8, ly = 142, grab = null, placed = false;
-      const put = () => { logo.style.left = lx + 'px'; logo.style.top = ly + 'px'; };
-      put();
-      logo.addEventListener('pointerdown', e => {
-        if (placed) return; e.preventDefault(); logo.setPointerCapture(e.pointerId);
-        const r = cv.getBoundingClientRect(); grab = { dx: e.clientX - r.left - lx, dy: e.clientY - r.top - ly };
-      });
-      logo.addEventListener('pointermove', e => {
-        if (!grab) return; const r = cv.getBoundingClientRect();
-        lx = clamp(e.clientX - r.left - grab.dx, 0, 300 - 84); ly = clamp(e.clientY - r.top - grab.dy, 0, 190 - 44); put();
-      });
-      const drop = () => {
-        if (!grab) return; grab = null;
-        if (Math.abs(lx - tx) < 16 && Math.abs(ly - ty) < 16) {
-          placed = true; lx = tx; ly = ty; put(); tg.style.borderColor = '#16a34a'; logo.style.cursor = 'default';
-          Mini.say('Bra! Välj kundens färg på loggan.');
-          const opts = [color, ...ORDER_COLORS.filter(c => c !== color).sort(() => Math.random() - 0.5).slice(0, 3)].sort(() => Math.random() - 0.5);
-          sw.innerHTML = `<div style="width:100%;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px">Kundens färg: <span style="display:inline-block;width:22px;height:22px;border-radius:6px;border:2px solid var(--ink);background:${color}"></span></div>` +
-            opts.map(c => `<button data-c="${c}" style="background:${c}" aria-label="Färg"></button>`).join('');
-          sw.style.display = 'flex'; sw.style.flexWrap = 'wrap';
-        } else if (ly < 140) fail('Inte riktigt – lägg den i rutan.');
-      };
-      logo.addEventListener('pointerup', drop); logo.addEventListener('pointercancel', drop);
-      sw.addEventListener('click', e => {
-        const b = e.target.closest('button'); if (!b) return;
-        if (b.dataset.c === color) { logo.style.background = color; win(); } else fail('Fel färg – titta på kundens färg.');
-      });
-    },
-  },
-  invoice: {
-    title: 'Signera fakturan', text: 'Skriv under längs linjen och skicka fakturan.',
-    build(area, ctx, win, fail) {
-      area.innerHTML = `<div class="invoice"><b>Faktura</b><div class="row"><span>Till</span><span>Företagskund</span></div><div class="row"><span>Belopp</span><b>${ctx.amount} kr</b></div><div class="row"><span>Betalas inom</span><span>30 dagar</span></div><canvas width="560" height="140"></canvas></div><button class="mbtn" disabled>Skicka</button>`;
-      const c = area.querySelector('canvas'), g = c.getContext('2d'), btn = area.querySelector('.mbtn');
-      g.lineWidth = 5; g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = '#1e3a8a';
-      const hit = new Set(); let prev = null;
-      dragIn(c, (x, y, e) => {
-        const p = [x * c.width, y * c.height];
-        if (prev && e.type === 'pointermove') { g.beginPath(); g.moveTo(...prev); g.lineTo(...p); g.stroke(); }
-        prev = p; hit.add(Math.floor(x * 20));
-        if (hit.size >= 14) btn.disabled = false;
-      }, () => { prev = null; if (btn.disabled) Mini.say('Skriv hela namnet – längs hela linjen.'); });
-      btn.addEventListener('click', () => { if (!btn.disabled) win(); });
-    },
-  },
+const MINIGAMES = TisdagMinispel({ rand, clamp, say: t => Mini.say(t), colors: ORDER_COLORS });
+// vilka minispel varje station väljer mellan (slumpas, och samma spel kommer inte två gånger i rad)
+const MINI_POOL = {
+  versant: ['press', 'paper', 'register'], iridesse: ['register', 'paper', 'press'], cut1: ['cut', 'gauge'], cut2: ['cut', 'gauge'], press: ['heat', 'place'],
+  epson1: ['nozzle', 'feed'], epson2: ['nozzle', 'feed'], epson3: ['nozzle', 'feed'], hp: ['nozzle', 'feed'], flatbed: ['board', 'vacuum'],
+  summa: ['trace', 'weed'], colorcut: ['marks', 'diecut'], design: ['design', 'proof'], eco: ['invoice', 'sum'],
 };
+let lastMini = null;
+function pickMini(key) { const pool = MINI_POOL[key], opts = pool.filter(k => k !== lastMini); lastMini = pick(opts.length ? opts : pool); return lastMini; }
 
 // ================== INTERAKTION ==================
 const deptStaffed = dept => workers.some(w => w.def.dept === dept && w.ready);
@@ -1022,7 +1010,7 @@ function interact() {
   for (const c of customers) {
     if ((c.state !== 'waiting' && c.state !== 'ordered') || !near(c.counterPoint)) continue;
     const done = inv.find(it => it.order.customer === c && isDone(it));
-    if (done) { removeItem(done); deliverToCustomer(c, done); }
+    if (done) { removeItem(done); deliverToCustomer(c, done); showcase(done.order); }
     else if (c.state === 'waiting') {
       const p = PRODUCTS[c.product], toShelf = !tut.active && !strike && deptStaffed(p.dept) && orderShelf.free;
       if (toShelf || hasRoom()) {
@@ -1033,7 +1021,7 @@ function interact() {
         if (!save.seen[c.product]) {
           save.seen[c.product] = true; persist();
           const lk = PRODUCT_LINK[c.product];
-          showInfo(`<b>Nytt jobb: ${p.name}</b>${p.info}<small>Arbetsgång: ${p.steps.map(k => CATS[k]).join(' → ')} → kunden${lk ? `<br>${linkHtml(lk)} på tisdag.se` : ''}</small>`);
+          showInfo(`<b>Nytt jobb: ${p.name}</b>${p.info}${window.TisdagArt ? `<div class="art">${TisdagArt.svg(c.product, { brand: c.order.brand, color: c.order.color })}</div>` : ''}<small>Arbetsgång: ${p.steps.map(k => CATS[k]).join(' → ')} → kunden${lk ? `<br>${linkHtml(lk)} på tisdag.se` : ''}</small>`);
         }
         if (c.order.design && !save.seen._design) {
           save.seen._design = true; persist();
@@ -1044,18 +1032,18 @@ function interact() {
     }
   }
   // färdiga säljordrar lämnas på packbordet
-  if (near(PACK, 1.3)) for (const it of inv.filter(i => i.order.sales && isDone(i))) { removeItem(it); shipSales(it, PACK.x, PACK.z); }
+  if (near(PACK, 1.3)) for (const it of inv.filter(i => i.order.sales && isDone(i))) { removeItem(it); shipSales(it, PACK.x, PACK.z); showcase(it.order); }
   // fakturor: signera själv vid ekonomidatorn (om inte Linda gör det)
   if (save.unbilled.length && !staffActive('linda') && near(ECO.point, 1.2) && Mini.snooze !== ECO.point) {
-    Mini.start('invoice', { point: ECO.point, amount: save.unbilled[0] }, () => billOne(ECO.point.x + 1, ECO.point.z));
+    Mini.start(pickMini('eco'), { point: ECO.point, amount: save.unbilled[0], order: { color: '#577590', product: '' } }, () => billOne(ECO.point.x + 1, ECO.point.z));
     return;
   }
   for (const m of machines) {
     if (!m.owned || !near(m.point)) continue;
-    const kind = MINI_KIND[m.key], snoozed = Mini.snooze === m.point;
+    const kind = MINI_POOL[m.key] && !m.info.station ? m.key : null, snoozed = Mini.snooze === m.point;
     // personalen har lämnat ett jobb på designdatorn men Fredrik finns inte – gör designen själv
     if (m.info.station && m.state === 'printing' && !m.manned && !snoozed) {
-      Mini.start('design', { point: m.point, order: m.item.order }, () => { if (m.state === 'printing') m.t = m.dur; });
+      Mini.start(pickMini('design'), { point: m.point, order: m.item.order }, () => { if (m.state === 'printing') m.t = m.dur; });
       return;
     }
     if (m.state === 'done') {
@@ -1067,14 +1055,14 @@ function interact() {
       if (it && m.info.station && !m.manned) {
         // ingen designer – du gör designen själv direkt vid datorn
         if (snoozed) continue;
-        Mini.start('design', { point: m.point, order: it.order }, () => {
+        Mini.start(pickMini('design'), { point: m.point, order: it.order }, () => {
           if (!inv.includes(it)) return;
           it.step++; renderInv(); floatText('Design klar!', m.point.x, 2.2, m.point.z, '#7c3aed');
         });
         return;
       }
       if (it && kind && !snoozed) {
-        Mini.start(kind, { point: m.point, order: it.order }, () => {
+        Mini.start(pickMini(kind), { point: m.point, order: it.order }, () => {
           if (!inv.includes(it) || m.state !== 'idle') return toast(`${m.name} hann bli upptagen`);
           removeItem(it); m.start(it, MINI_FAST); floatText('Dubbel fart!', m.point.x, 2.4, m.point.z, '#2563eb');
         });
@@ -1264,7 +1252,7 @@ function updatePayroll(dt) {
     toast(strike ? `Lönen betald (${sum} kr) – personalen jobbar igen!` : `Löneutbetalning: −${sum} kr`);
     strike = false;
   } else {
-    if (!strike) { toast(`Pengarna räcker inte till lönen (${sum} kr) – personalen strejkar!`); showInfo(`<b>Strejk!</b>Du har inte råd att betala lönerna (${sum} kr per minut). Personalen jobbar inte förrän de fått betalt. Tjäna ihop pengarna själv – eller säg upp någon under Personal.`); }
+    if (!strike) { toast(`Pengarna räcker inte till lönen (${sum} kr) – personalen strejkar!`); showInfo(`<b>Strejk!</b>Du har inte råd att betala lönerna (${sum} kr per minut). Personalen jobbar inte förrän de fått betalt. Tjäna ihop pengarna själv – eller säg upp någon under Köp &amp; uppgradera → Personal.`); }
     strike = true; payT = 5; // försök igen om en stund
   }
   renderStaff();
@@ -1403,7 +1391,7 @@ const TUT = [
     target: () => mCut().point, done: () => inv.some(isDone) },
   { text: 'Klart! Spring tillbaka till <b>disken</b> och lämna visitkorten till kunden.',
     target: () => tut.customer && tut.customer.counterPoint, done: () => tut.customer && tut.customer.state === 'leaving' },
-  { text: 'Snyggt jobbat – så går det till hos oss! Tjäna pengar och <b>köp fler maskiner</b> på de streckade rutorna. Under <b>Maskiner</b> kan du läsa mer om varje maskin och våra produkter.',
+  { text: 'Snyggt jobbat – så går det till hos oss! Tjäna pengar och <b>köp fler maskiner</b> på de streckade rutorna. Under <b>Köp &amp; uppgradera</b> anställer du personal och läser om maskinerna och våra produkter – spelet pausas medan du är där.',
     final: true },
 ];
 function startTutorial() {
@@ -1439,26 +1427,49 @@ function updateTutorial(dt, time) {
 }
 
 // ================== MASKINBOKEN ==================
-let bookSel = null, wasRunning = false;
-function openBook(key) {
-  wasRunning = running; running = false;
-  $('#book').style.display = ''; renderBook(key || bookSel || 'versant');
+let bookSel = null, wasRunning = false, menuTab = 'up';
+function openBook(key) { openMenu('mach', key); }
+function openMenu(tab, key) {
+  if ($('#book').style.display === 'none') { wasRunning = running; running = false; }
+  $('#book').style.display = ''; setTab(tab || menuTab, key);
 }
-function closeBook() { $('#book').style.display = 'none'; running = wasRunning && !paused; }
+function setTab(tab, key) {
+  menuTab = tab;
+  document.querySelectorAll('#book .tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  document.querySelectorAll('#book .tab').forEach(t => t.classList.toggle('open', t.dataset.tab === tab));
+  if (tab === 'up') renderShop(); else if (tab === 'staff') renderStaff(); else if (tab === 'mach') renderBook(key || bookSel || 'versant'); else renderProducts();
+}
+function closeBook() { if ($('#book').style.display === 'none') return; $('#book').style.display = 'none'; running = wasRunning && !paused; }
+$('#book .tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setTab(b.dataset.tab); });
+function renderProducts() {
+  const avail = availableProducts();
+  $('#pGrid').innerHTML = Object.entries(PRODUCTS).map(([k, p], i) => {
+    const lk = PRODUCT_LINK[k], ok = avail.includes(k);
+    const art = window.TisdagArt ? TisdagArt.svg(k, { brand: TisdagArt.BRANDS[i % TisdagArt.BRANDS.length], color: ORDER_COLORS[i % ORDER_COLORS.length] }) : '';
+    return `<div class="pcard ${ok ? '' : 'locked'}"><div class="art">${art}</div><div class="tx"><b>${p.name}</b>${p.info}
+      <div class="meta">${p.steps.map(s => CATS[s]).join(' → ')} · ${p.price} kr${ok ? '' : ' · kräver ny maskin'}</div>${lk ? `<div>${linkHtml(lk)} på tisdag.se</div>` : ''}</div></div>`;
+  }).join('');
+}
 function renderBook(key) {
   bookSel = key;
   $('#bList').innerHTML = machines.filter(m => MSITE[m.key]).map(m => `<button data-k="${m.key}" class="${m.key === key ? 'on' : ''}"><span>${m.name}</span><small>${m.owned ? 'Köpt' : m.info.price + ' kr'}</small></button>`).join('');
   const m = machines.find(m => m.key === key), d = m.spot.def, site = MSITE[key];
   const games = Object.values(PRODUCTS).filter(p => p.steps.some(k => m.info.cats.includes(k)));
   $('#bDetail').innerHTML = `<h3>${d.name}</h3>
-    <span class="tag ${m.owned ? '' : 'no'}">${m.owned ? 'Finns i din maskinhall' : 'Köp den i spelet för ' + m.info.price + ' kr'}</span>
+    <span class="tag ${m.owned ? '' : 'no'}">${m.owned ? 'Finns i din maskinhall' : 'Inte köpt än – ' + m.info.price + ' kr'}</span>${m.owned ? '' : `<button class="buyM" data-buy="${m.key}" ${save.money < m.info.price ? 'disabled' : ''}>Köp för ${m.info.price} kr</button>`}
     <p>${d.desc}</p>
     <h4>Det här gör den i spelet</h4><div class="chips">${games.map(p => `<span>${p.name}</span>`).join('')}</div>
     <h4>Våra produkter som görs här</h4><div class="chips">${site.links.map(linkHtml).join('')}</div>
     <a class="more" href="maskiner.html#${site.model}" target="_blank" rel="noopener">Se maskinen i 3D ↗</a>`;
 }
 $('#bList').addEventListener('click', e => { const b = e.target.closest('button'); if (b) renderBook(b.dataset.k); });
-$('#bookBtn').onclick = () => openBook();
+$('#bDetail').addEventListener('click', e => {
+  const b = e.target.closest('[data-buy]'); if (!b || b.disabled) return;
+  const m = machines.find(x => x.key === b.dataset.buy); if (!m || m.owned || save.money < m.info.price) return;
+  m.buy(); renderBook(m.key);
+});
+$('#menuBtn').onclick = () => openMenu();
+addEventListener('keydown', e => { if (e.code === 'Escape' && $('#book').style.display !== 'none') closeBook(); });
 $('#bookClose').onclick = closeBook;
 $('#book').addEventListener('click', e => { if (e.target.id === 'book') closeBook(); });
 
@@ -1491,8 +1502,6 @@ function buyUpgrade(key) {
   if (cost == null || save.money < cost) return;
   save.up[key]++; addMoney(-cost); toast(`${u.name} köpt!`);
 }
-$('#shopBtn').onclick = () => { $('#staff').classList.remove('open'); $('#shop').classList.toggle('open'); renderShop(); };
-$('#staffBtn').onclick = () => { $('#shop').classList.remove('open'); $('#staff').classList.toggle('open'); renderStaff(); };
 function renderStaff() {
   if (!$('#staff').classList.contains('open')) return;
   const cats = new Set(machines.filter(m => m.owned).flatMap(m => m.info.cats));
@@ -1645,7 +1654,6 @@ function groundHit(e) {
 const touches = new Map(); let pinch = null, lastDrag = 0;
 renderer.domElement.addEventListener('pointerdown', e => {
   touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
-  $('#shop').classList.remove('open'); $('#staff').classList.remove('open');
   if (touches.size === 2) { const [a, b] = [...touches.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: zoomH }; pointerDown = false; return; }
   if (!running) return;
   pointerDown = true;
@@ -1659,8 +1667,26 @@ addEventListener('pointermove', e => {
 const endTouch = e => { touches.delete(e.pointerId); if (touches.size < 2) pinch = null; if (!touches.size) pointerDown = false; };
 addEventListener('pointerup', endTouch); addEventListener('pointercancel', endTouch);
 
+// joystick på mobilen
+const joy = { x: 0, y: 0, id: null };
+if (MOBILE) {
+  document.body.classList.add('touch');
+  const pad = $('#joy'), knob = pad.querySelector('.knob');
+  const set = e => {
+    const r = pad.getBoundingClientRect(), R = r.width / 2;
+    let dx = e.clientX - r.left - R, dy = e.clientY - r.top - R; const d = Math.hypot(dx, dy);
+    if (d > R) { dx *= R / d; dy *= R / d; }
+    knob.style.transform = `translate(${dx}px, ${dy}px)`;
+    const k = Math.hypot(dx, dy) / R; joy.x = k < 0.15 ? 0 : dx / R; joy.y = k < 0.15 ? 0 : dy / R;
+  };
+  pad.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); joy.id = e.pointerId; pad.setPointerCapture(e.pointerId); set(e); });
+  pad.addEventListener('pointermove', e => { if (e.pointerId === joy.id) set(e); });
+  const end = e => { if (e.pointerId !== joy.id) return; joy.id = null; joy.x = joy.y = 0; knob.style.transform = ''; };
+  pad.addEventListener('pointerup', end); pad.addEventListener('pointercancel', end);
+}
 function updatePlayer(dt) {
-  let mx = 0, mz = 0;
+  let mx = 0, mz = 0, analog = 1;
+  if (joy.x || joy.y) { const sx = joy.x, sy = -joy.y; mx = sx - sy; mz = -sx - sy; analog = Math.min(1, Math.hypot(joy.x, joy.y) * 1.25); }
   if (keys.KeyW || keys.ArrowUp) { mx -= 1; mz -= 1; }
   if (keys.KeyS || keys.ArrowDown) { mx += 1; mz += 1; }
   if (keys.KeyA || keys.ArrowLeft) { mx -= 1; mz += 1; }
@@ -1673,7 +1699,7 @@ function updatePlayer(dt) {
   const len = Math.hypot(mx, mz);
   let moving = false;
   if (len > 0) {
-    const sp = SHOE_SPEED[save.up.shoes] * dt, step = path.length ? Math.min(sp, len) : sp;
+    const sp = SHOE_SPEED[save.up.shoes] * dt * analog, step = path.length ? Math.min(sp, len) : sp;
     const bx = player.position.x, bz = player.position.z;
     player.position.x += mx / len * step; player.position.z += mz / len * step;
     pushOut(player.position, PLAYER_R);
@@ -1719,7 +1745,7 @@ camera.position.copy(camTarget).add(CAM_OFF); camera.lookAt(camTarget);
 buildNav();
 loop();
 // för felsökning i konsolen
-window.__game = { save, machines, customers, inv, player, L, loop, goTo, findPath, NAV, isFree, cellOf, workers, orders, shelves, hire, fire, addMoney, newSalesOrder, Mini, addItem, makeOrder, get strike() { return strike; }, setPay: t => { payT = t; } };
+window.__game = { showcase, openMenu, closeBook, save, machines, customers, inv, player, L, loop, goTo, findPath, NAV, isFree, cellOf, workers, orders, shelves, hire, fire, addMoney, newSalesOrder, Mini, addItem, makeOrder, get strike() { return strike; }, setPay: t => { payT = t; } };
 </script>
 </body>
 </html>
